@@ -14,6 +14,12 @@ struct TrajectoryPoint {
     ArmConfig Acceleration;     // Acceleration (d^2Q/dt^2)
 };
 
+struct CubicCoefficients {
+    double a2;
+    double a3;
+    double q0;
+};
+
 // Generates a smooth trajectory using a cubic polynomial
 // Assumes intial and final velocity to be zero for smoth start and stop
 class TrajectoryGenerator{
@@ -23,15 +29,17 @@ class TrajectoryGenerator{
         const ArmConfig& EndConfig,     // Final angle joint of arm
         double T,                       // Total time of trajectory [seconds]
         double dt                       // time step or sampling rate [0.01 for 100hz]
-    );
+    );  
 
 private:
+    // function to calculate coefficients once per joint move
+    CubicCoefficients CalculateCoefficients(double q0, double qf, double T);
     // function to calcualte postion at t: q(t)
-    double CubicPosition(double q0, double qf, double T, double t);
+    double CubicPosition(const CubicCoefficients& Coeffs, double T, double t);
     // function to calcualte velocity at t: v(t) = dq/dt
-    double CubicVelocity(double q0, double qf, double T, double t);
+    double CubicVelocity(const CubicCoefficients& Coeffs, double T, double t);
     // function to calcualte acceleration at t: a(t) = d^2q/dt^2
-    double CubicAcceleration(double q0, double qf, double T, double t);
+    double CubicAcceleration(const CubicCoefficients& Coeffs, double T, double t);
 };   
 
 }   // namespace Math

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(Robotic_Arm_Simulator)
+project(RoboticArmSim)
 
 # Setup C++ Standard
 set(CMAKE_CXX_STANDARD 17)
@@ -21,10 +21,11 @@ include_directories(
 file(GLOB_RECURSE SOURCE "src/*.cpp")
 
 # Add ImGui source files
-# <here>
+set(IMGUI_DIR "${PROJECT_SOURCE_DIR}/include/imgui")
+file(GLOB IMGUI_SOURCES "${IMGUI_DIR}/*.cpp" "${IMGUI_DIR}/backends/*.cpp")
 
 # Create the executable
-add_executable(RoboticArmSim ${Source} ${IMGUI_SOURCES})
+add_executable(RoboticArmSim ${SOURCE} ${IMGUI_SOURCES})
 
 #Link libraries
 target_link_libraries(RoboticArmSim
