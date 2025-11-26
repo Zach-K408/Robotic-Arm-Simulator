@@ -1,11 +1,11 @@
 // src/Utils.h
 #pragma once
 #include <vector>
-
+#define NumJoints 3 // The number of angles
 namespace Mech524 {
 
 struct ArmConfig {
-    double JointAngles[6]; // The 3 angles
+    double JointAngles[NumJoints]; 
 };
 
 struct Pose {
