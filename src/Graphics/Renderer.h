@@ -7,15 +7,18 @@
 #include <vector>
 #include <string>
 #include <glm/glm.hpp>
+#include <fstream> 
+#include <sstream> 
 #include "../Utils.h"
 
 namespace Mech524   {
 namespace Graphics  {
 
-struct Mesh{
-    std::vector<float> Vertices;
-    unsigned int VAO, VBO;
+struct RobotPart{
+    unsigned int VAO;
     int VertexCount;
+    float Length;
+    bool IsActive;
 };
 
 class Renderer{
@@ -36,23 +39,28 @@ public:
     //Clean up memory when closing
     void Close();
 
+    // Configuration for the arm
+    void SetupLink(int ID, std::string FileName, float Length);
+
 private:
     GLFWwindow* MWindow;
     const int WindowWidth = 1200;
     const int WindowHeight = 720;
 
     unsigned int ShaderProgram;     // ID of the compiled shader
-    unsigned int VAO;               // Vertex array object (mesh wrapper)
-    unsigned int VBO;               // Vertex buffer objecter (raw data)
+
+    std::vector<RobotPart> Parts;
 
     // Variables for fps
     double LastTime;
     int NbFrames;
 
-    void SetupMesh();
     void CompileShaders();
     // Function to print Shader errors
     void CheckCompileErrors(unsigned int Shader, std::string type);
+
+    // Function to load STL files in ASCII
+    std::vector<float> LoadSTL(const std::string& FileName);
 
 };
 } // namespace Graphics

@@ -7,7 +7,13 @@
 namespace Mech524   {
 namespace Graphics  {
 
-Renderer::Renderer() : MWindow(nullptr), LastTime(0.0), NbFrames(0){}
+Renderer::Renderer() : MWindow(nullptr), LastTime(0.0), NbFrames(0){
+    Parts.resize(6);
+    for(auto& p : Parts){
+        p.IsActive = false;
+    }
+
+}
 
 Renderer::~Renderer(){
     Close();
@@ -37,7 +43,7 @@ bool Renderer::Init(){
         return false;
     }
 
-    //Configure for OpenGL 4.6 Core Profile
+    //Configure for OpenGL 3.3 Core Profile
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -58,14 +64,75 @@ bool Renderer::Init(){
 
     //Stup Viewport
     glViewport(0, 0, WindowWidth, WindowHeight);
-
     CompileShaders();
-    SetupMesh();
 
     glfwSwapInterval(1);
-
     std::cout << "Graphics Initialized. OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
     return true;
+}
+
+void Renderer::SetupLink(int ID, std::string FileName, float Length){
+    if (ID < 0 || ID >= 6) {
+        std::cerr << "ERROR: Invalide link ID: " << ID << std::endl;
+        return;
+    }
+
+    // Load Vertices
+    std::vector<float> Vertices = LoadSTL(FileName);
+
+    // Setup OpenGL buffers
+    unsigned int VAO, VBO;
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
+    glBindVertexArray(VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER, Vertices.size() * sizeof(float), Vertices.data(), GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0); 
+    glBindVertexArray(0);
+
+    // Store in the vector
+    Parts[ID].VAO = VAO;
+    Parts[ID].VertexCount = Vertices.size() / 3;
+    Parts[ID].Length = Length;
+    Parts[ID].IsActive = true;
+
+    std::cout << "Configured link " << ID << ": " << FileName << " (Length: " << Length << "m)" << std::endl;
+}
+
+// Loading STL
+std::vector<float> Renderer::LoadSTL(const std::string& FileName) {
+    std::vector<float> Vertices;
+
+    //Constuct Full Path
+    std::string ModelDir = "../assets/models/";
+    std::string FullPath = ModelDir + FileName;
+    //Open the file using the Full Path
+    std::ifstream File(FullPath);
+
+    if(!File.is_open()){
+        std::cerr << "ERROR: Failed to open STD file: " << FullPath << std::endl;
+        return Vertices;
+    }
+
+    std::string Line;
+    while (std::getline(File,Line)){
+        std::stringstream SS(Line);
+        std::string Prefix;
+        SS >> Prefix;
+
+        // ASCII STL vertices
+        if (Prefix == "vertex") {
+            float x, y, z;
+            SS >> x >> y >> z;
+            Vertices.push_back(x);
+            Vertices.push_back(y);
+            Vertices.push_back(z);
+        }
+    }
+    std::cout << "Loaded STL: " << FullPath << " (" << Vertices.size() / 3 << " vertices)" << std::endl;
+    return Vertices;
 }
 
 void Renderer::Render(const ArmConfig& CurrentPose){
@@ -78,37 +145,53 @@ void Renderer::Render(const ArmConfig& CurrentPose){
 
     // Set camera fixed
     glm::mat4 View = glm::lookAt(
-        glm::vec3(2.0f, 2.0f, 2.0f), // Camera Position (High and to the right)
-        glm::vec3(0.0f, 0.0f, 0.0f), // Look at Origin (0,0,0)
-        glm::vec3(0.0f, 1.0f, 0.0f)  // Up Vector
+        glm::vec3(0.5f, 2.5f, 2.5f), // Camera position 
+        glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
+        glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
     );
 
     glm::mat4 Projection = glm::perspective(glm::radians(45.0f), (float)WindowWidth / (float)WindowHeight, 0.1f, 100.0f);
-
-    // Draw link 1 that is rotating
-    glm::mat4 Model = glm::mat4(1.0f); // Identity Matrix
-    
-    // Rotation Logic
-    // Note: JointAngles[0] is in Radians
-    // Rotate around the Z-axis (0,0,1) by the angle from your trajectory
-    Model = glm::rotate(Model, (float)CurrentPose.JointAngles[0], glm::vec3(0.0f, 0.0f, 1.0f));
-    // Rotate around the Y-axis (0,1,0) by the angle from your trajectory
-    Model = glm::rotate(Model, (float)CurrentPose.JointAngles[1], glm::vec3(0.0f, 1.0f, 0.0f));
-    // Rotate around the X-axis (1,0,0) by the angle from your trajectory
-    Model = glm::rotate(Model, (float)CurrentPose.JointAngles[2], glm::vec3(1.0f, 0.0f, 0.0f));
-
-    // Combine matrices: Projection * View * Model
-    glm::mat4 PVM = Projection * View * Model;
-
-    // Send Matrix to Shader
     unsigned int PVMLoc = glGetUniformLocation(ShaderProgram, "u_PVM");
-    glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
+ 
+    // BASE (ID 0)
+    glm::mat4 ModelBase = glm::mat4(1.0f); // Identity Matrix
+  
+    if (Parts[0].IsActive) {
+        glm::mat4 PVM = Projection * View * ModelBase;
+        glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
+        glBindVertexArray(Parts[0].VAO);
+        glDrawArrays(GL_TRIANGLES, 0, Parts[0].VertexCount);
+    }
 
-    //Bind the mesh
-    glBindVertexArray(VAO);
+    // Link 1 (ID 1) 
+    glm::mat4 ModelLink1 = ModelBase;
 
-    //Draw the trangles
-    glDrawArrays(GL_TRIANGLES, 0, 6);
+    // Joint 0 Rotation (Z-Axis)
+    ModelLink1 = glm::rotate(ModelLink1, (float)CurrentPose.JointAngles[0], glm::vec3(0.0f, 0.0f, 1.0f));
+
+    if (Parts[1].IsActive) {
+        glm::mat4 PVM = Projection * View * ModelLink1;
+        glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
+        glBindVertexArray(Parts[1].VAO);
+        glDrawArrays(GL_TRIANGLES, 0, Parts[1].VertexCount);
+    }
+    
+    // LINK 2 (ID 2)
+    glm::mat4 ModelLink2 = ModelLink1;
+
+    // We translate along Y assuming the mesh is vertical
+    float L1_Length = Parts[1].Length; 
+    ModelLink2 = glm::translate(ModelLink2, glm::vec3(0.0f, L1_Length, 0.0f));
+
+    // Joint 1 Rotation (X-Axis)
+    ModelLink2 = glm::rotate(ModelLink2, (float)CurrentPose.JointAngles[1], glm::vec3(1.0f, 0.0f, 0.0f));
+
+    if (Parts[2].IsActive) {
+        glm::mat4 PVM = Projection * View * ModelLink2;
+        glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
+        glBindVertexArray(Parts[2].VAO);
+        glDrawArrays(GL_TRIANGLES, 0, Parts[2].VertexCount);
+    }
 
     // FPS counter loop
     double CurrentTime = glfwGetTime();
@@ -149,20 +232,16 @@ void Renderer::CheckCompileErrors(unsigned int Shader, std::string type) {
     char infoLog[1024];
     
     if (type != "PROGRAM") {
-        // Check for Shader Compilation Errors
         glGetShaderiv(Shader, GL_COMPILE_STATUS, &Success);
         if (!Success) {
             glGetShaderInfoLog(Shader, 1024, NULL, infoLog);
-            std::cerr << "ERROR::SHADER_COMPILATION_ERROR of type: " << type << "\n" 
-                      << infoLog << "\n -- --------------------------------------------------- -- " << std::endl;
+            std::cerr << "ERROR::SHADER::" << type << "\n" << infoLog << "\n" << std::endl;
         }
     } else {
-        // Check for program linking errors
         glGetProgramiv(Shader, GL_LINK_STATUS, &Success);
         if (!Success) {
             glGetProgramInfoLog(Shader, 1024, NULL, infoLog);
-            std::cerr << "ERROR::PROGRAM_LINKING_ERROR of type: " << type << "\n" 
-                      << infoLog << "\n -- --------------------------------------------------- -- " << std::endl;
+            std::cerr << "ERROR::PROGRAM::" << type << "\n" << infoLog << "\n" << std::endl;
         }
     }
 }
@@ -179,50 +258,17 @@ void Renderer::CompileShaders(){
     glCompileShader(FragmentShader);
     CheckCompileErrors(FragmentShader, "FRAGMENT");
 
-    // 3. Link them into a Program
+    // Link them into a Program
     ShaderProgram = glCreateProgram();
     glAttachShader(ShaderProgram, VertexShader);
     glAttachShader(ShaderProgram, FragmentShader);
     glLinkProgram(ShaderProgram);
     CheckCompileErrors(ShaderProgram, "PROGRAM");
 
-    // 4. Cleanup (Delete the intermediates)
+    // Cleanup (Delete the intermediates)
     glDeleteShader(VertexShader);
     glDeleteShader(FragmentShader);
 }
 
-void Renderer::SetupMesh(){
-    float Vertices[] = {
-        // First triangle
-        -0.2f, -0.4f, 0.0f,  // Bottom-Left
-         0.2f, -0.4f, 0.0f,  // Bottom-Right
-         0.2f,  0.4f, 0.0f,  // Top-Right
-        
-        // Second triangle
-         0.2f,  0.4f, 0.0f,  // Top-Right
-        -0.2f,  0.4f, 0.0f,  // Top-Left
-        -0.2f, -0.4f, 0.0f   // Bottom-Left
-    };
-
-    // Generate Buffers
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-
-    // Bind VAO for our mesh settings
-    glBindVertexArray(VAO);
-
-    // Bind VBO (The actual data)
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(Vertices), Vertices, GL_STATIC_DRAW);
-
-    // Define attributes for OpenGL (X, Y, Z)
-    // "Index 0 has 3 floats, stride is 3*float, offset is 0"
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(0);
-
-    // Unbind
-    glBindBuffer(GL_ARRAY_BUFFER, 0); 
-    glBindVertexArray(0);
-}
 } // namespace Graphics
 } // namespace Mech524
