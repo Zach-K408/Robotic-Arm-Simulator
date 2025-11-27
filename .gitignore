@@ -1,2 +1,6 @@
+<<<<<<< HEAD
 *.exe
 *.vscode
+=======
+Build/
+>>>>>>> 42f16c87f37fa0a6d6b78435631b0572b9b733ba
