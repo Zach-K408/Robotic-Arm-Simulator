@@ -20,6 +20,6 @@
 
 # How to install CMake & OpenGL and run the simulator
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW)
-    - bash setup_env.sh
+    - bash SetupEnv.sh
 2. To compile and run the simulation
-    - bash run.sh
+    - bash Run.sh
