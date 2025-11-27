@@ -23,6 +23,7 @@ file(GLOB_RECURSE SHARED_SOURCES
     "src/Graphics/*.cpp"
     "src/glad.c"
     "src/Utils.h"
+    
 )
 
 # Add ImGui source files
@@ -31,8 +32,9 @@ file(GLOB IMGUI_SOURCES "${IMGUI_DIR}/*.cpp" "${IMGUI_DIR}/backends/*.cpp")
 
 # Create the executable
 add_executable(RoboticArmSim src/main.cpp ${SHARED_SOURCES} ${IMGUI_SOURCES})
-target_link_libraries(RoboticArmSim PUBLIC glfw OpenGL::GL)
-
-# Create a second executable called TestMath for Trajectory test
-add_executable(TestMath src/test_math.cpp ${SHARED_SOURCES})
-target_link_libraries(TestMath PUBLIC glfw OpenGL::GL)
+target_link_libraries(RoboticArmSim 
+    PUBLIC 
+    glfw 
+    OpenGL::GL
+    $<$<PLATFORM_ID:Linux>:dl>
+)

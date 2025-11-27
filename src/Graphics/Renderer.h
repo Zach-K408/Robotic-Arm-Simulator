@@ -62,6 +62,12 @@ private:
     // Function to load STL files in ASCII
     std::vector<float> LoadSTL(const std::string& FileName);
 
+    unsigned int DebugVAO, DebugVBO; 
+    
+    void SetupDebugAxes();
+    void DrawDebugAxes(const glm::mat4& ModelMatrix); 
+    
+
 };
 } // namespace Graphics
 } // namespace Mech524

@@ -9,14 +9,11 @@ namespace Graphics  {
 
 Renderer::Renderer() : MWindow(nullptr), LastTime(0.0), NbFrames(0){
     Parts.resize(6);
-    for(auto& p : Parts){
-        p.IsActive = false;
-    }
-
+    for(auto& p : Parts)p.IsActive = false;
 }
 
-Renderer::~Renderer(){
-    Close();
+Renderer::~Renderer(){ 
+    Close(); 
 }
 
 // Vertex Shader, to convert 3D points to 2D screen coordinates
@@ -31,6 +28,7 @@ const char* VertexShaderSource = "#version 330 core\n"
 // Fragment Shader, to set a color for the pixels
 const char* FragmentShaderSource = "#version 330 core\n"
     "out vec4 FragColor;\n"
+    "uniform vec4 u_Color;\n"
     "void main()\n"
     "{\n"
     "   FragColor = vec4(0.62f, 0.15f, 0.15f, 1.0f);\n" //Color red
@@ -62,9 +60,10 @@ bool Renderer::Init(){
         return false;
     }
 
-    //Stup Viewport
+    //Setup Viewport
     glViewport(0, 0, WindowWidth, WindowHeight);
     CompileShaders();
+    SetupDebugAxes();
 
     glfwSwapInterval(1);
     std::cout << "Graphics Initialized. OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
@@ -73,7 +72,7 @@ bool Renderer::Init(){
 
 void Renderer::SetupLink(int ID, std::string FileName, float Length){
     if (ID < 0 || ID >= 6) {
-        std::cerr << "ERROR: Invalide link ID: " << ID << std::endl;
+        std::cerr << "ERROR: Invalid link ID: " << ID << std::endl;
         return;
     }
 
@@ -145,52 +144,74 @@ void Renderer::Render(const ArmConfig& CurrentPose){
 
     // Set camera fixed
     glm::mat4 View = glm::lookAt(
-        glm::vec3(0.5f, 2.5f, 2.5f), // Camera position 
+        glm::vec3(0.0f, 1.5f, 4.0f), // Camera position 
         glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
         glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
     );
 
     glm::mat4 Projection = glm::perspective(glm::radians(45.0f), (float)WindowWidth / (float)WindowHeight, 0.1f, 100.0f);
     unsigned int PVMLoc = glGetUniformLocation(ShaderProgram, "u_PVM");
+    unsigned int ColorLoc = glGetUniformLocation(ShaderProgram, "u_Color");
  
-    // BASE (ID 0)
+    // Drawing the BASE that is STATIC (ID 0)
     glm::mat4 ModelBase = glm::mat4(1.0f); // Identity Matrix
-  
+
     if (Parts[0].IsActive) {
+        glUniform4f(ColorLoc, 0.7f, 0.7f, 0.7f, 1.0f);
         glm::mat4 PVM = Projection * View * ModelBase;
         glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
         glBindVertexArray(Parts[0].VAO);
         glDrawArrays(GL_TRIANGLES, 0, Parts[0].VertexCount);
     }
 
-    // Link 1 (ID 1) 
+    // Draw Axes 
+    // draw the axes at the origin of this part to see where it is pivoting
+    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);      // X Axis
+    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);      // Y Axis
+    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2);      // Z Axis
+
+    // Drawing the Link 1 that is STATIC (ID 1) 
     glm::mat4 ModelLink1 = ModelBase;
 
+    // We translate along Y assuming the mesh is vertical
+    ModelLink1 = glm::translate(ModelLink1, glm::vec3(0.0f, Parts[0].Length, 0.0f));
+
+    // Joint 0 Rotation (Y-Axis)
+    ModelLink1 = glm::rotate(ModelLink1, (float)CurrentPose.JointAngles[0], glm::vec3(0.0f, 1.0f, 0.0f));
     // Joint 0 Rotation (Z-Axis)
-    ModelLink1 = glm::rotate(ModelLink1, (float)CurrentPose.JointAngles[0], glm::vec3(0.0f, 0.0f, 1.0f));
+    ModelLink1 = glm::rotate(ModelLink1, (float)CurrentPose.JointAngles[1], glm::vec3(0.0f, 0.0f, 1.0f));
 
     if (Parts[1].IsActive) {
         glm::mat4 PVM = Projection * View * ModelLink1;
         glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
         glBindVertexArray(Parts[1].VAO);
         glDrawArrays(GL_TRIANGLES, 0, Parts[1].VertexCount);
+
+        // Draw Axes at Link 1 Pivot
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2); 
     }
     
-    // LINK 2 (ID 2)
+    // Drawing the Link 2 that is STATIC (ID 2) 
     glm::mat4 ModelLink2 = ModelLink1;
 
     // We translate along Y assuming the mesh is vertical
-    float L1_Length = Parts[1].Length; 
-    ModelLink2 = glm::translate(ModelLink2, glm::vec3(0.0f, L1_Length, 0.0f));
+    ModelLink2 = glm::translate(ModelLink2, glm::vec3(0.0f, Parts[1].Length, 0.0f));
 
-    // Joint 1 Rotation (X-Axis)
-    ModelLink2 = glm::rotate(ModelLink2, (float)CurrentPose.JointAngles[1], glm::vec3(1.0f, 0.0f, 0.0f));
+    // Joint 1 Rotation (Z-Axis)
+    ModelLink2 = glm::rotate(ModelLink2, (float)CurrentPose.JointAngles[2], glm::vec3(0.0f, 0.0f, 1.0f));
 
     if (Parts[2].IsActive) {
         glm::mat4 PVM = Projection * View * ModelLink2;
         glUniformMatrix4fv(PVMLoc, 1, GL_FALSE, glm::value_ptr(PVM));
         glBindVertexArray(Parts[2].VAO);
         glDrawArrays(GL_TRIANGLES, 0, Parts[2].VertexCount);
+
+        // Draw Axes at Link 2 Pivot
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
+        glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2); 
     }
 
     // FPS counter loop
@@ -268,6 +289,35 @@ void Renderer::CompileShaders(){
     // Cleanup (Delete the intermediates)
     glDeleteShader(VertexShader);
     glDeleteShader(FragmentShader);
+}
+
+void Renderer::SetupDebugAxes() {
+    float DebugVertices[] = {
+        // X Axis (Red)
+        0.0f, 0.0f, 0.0f,  1.0f, 0.0f, 0.0f,
+        // Y Axis (Green)
+        0.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f,
+        // Z Axis (Blue)
+        0.0f, 0.0f, 0.0f,  0.0f, 0.0f, 1.0f
+    };
+
+    glGenVertexArrays(1, &DebugVAO);
+    glGenBuffers(1, &DebugVBO);
+    glBindVertexArray(DebugVAO);
+    glBindBuffer(GL_ARRAY_BUFFER, DebugVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(DebugVertices), DebugVertices, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0); 
+    glBindVertexArray(0);
+}
+   // This function just draws the lines.
+void Renderer::DrawDebugAxes(const glm::mat4& ModelMatrix) {
+    unsigned int PVMLoc = glGetUniformLocation(ShaderProgram, "u_PVM");
+    unsigned int ColorLoc = glGetUniformLocation(ShaderProgram, "u_OverrideColor");
+    
+    glBindVertexArray(DebugVAO);
+    glDrawArrays(GL_LINES, 0, 6);
 }
 
 } // namespace Graphics

@@ -16,5 +16,4 @@
 3. Configure the project: type "cmake .."
 4. Compile the code: type "make"
 5. To run the program:
-    - Trajectory logic test: "./TestMath"
     - OpenGL Simulator: "./RoboticArmSim"

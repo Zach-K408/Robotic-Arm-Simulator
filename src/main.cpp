@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <vector>
 #include "Graphics/Renderer.h"
 #include "Math/Trajectory.h"
@@ -15,18 +16,35 @@ int main(){
         return -1;
     }
     // ID 0 (Base): Length doesn't matter (0.0)
-    //Test.SetupLink(0, "Base.stl", 1.0f);
-    // ID 1 (Link 1): Length 0.4 meters (Distance to Elbow)
-    Test.SetupLink(1, "Base.stl", 1.0f);
-    // ID 2 (Link 2): Length 0.3 meters (Distance to End Effector)
-    Test.SetupLink(2, "Base.stl", 1.0f);
+    Test.SetupLink(0, "Base.stl", 0.15f);
+    // ID 1 (Link 1): Length 1 meters (Distance to Elbow)
+    Test.SetupLink(1, "Link.stl", 1.0f);
+    // ID 2 (Link 2): Length 1 meters (Distance to End Effector)
+    Test.SetupLink(2, "Link.stl", 1.0f);
 
     //Setup Trajectory
     Math::TrajectoryGenerator Generator;
-    ArmConfig Start = {{0.0, 0.0, 0.0}};
-    ArmConfig End   = {{1.57, -2, 0.0}};
+    ArmConfig Start = {{0.0, 0.0, 0.0}};              // Joint Angles in Rad  {Joint 1, Joint 2, Joint 3}
+    ArmConfig End   = {{3*6.28, 1.57, -1.57}};        //
+    
+    double Duration = 10.0;      // seconds
+    double dt = 0.005;           // seconds
 
-    std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(Start, End, 10.0, 0.005);
+    std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(Start, End, Duration, dt);
+
+    std::cout << std::fixed << std::setprecision(4);
+    std::cout << "Time\t| Position\t| Velocity\t| Acceleration\t|" << std::endl;
+    std::cout << "-------------------------------------" << std::endl;
+
+    for (const auto& pt : Path){
+        std::cout << pt.Time << "\t| "
+                << pt.Position.JointAngles[0] << "\t| "
+                << pt.Velocity.JointAngles[0] << "\t| "
+                << pt.Acceleration.JointAngles[0] << "\t|" << std::endl;
+    }
+
+    std::cout << "-------------------------------------" << std::endl;
+    std::cout << "Test Complete. Generated " << Path.size() << " points." << std::endl;
 
     int FrameIndex = 0;
 
