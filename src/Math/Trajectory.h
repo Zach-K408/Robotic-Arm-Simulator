@@ -3,8 +3,8 @@
 #include <vector>
 #include "../Utils.h"   // Includes ArmConfig difinition
 
-namespace Mech524 {
-namespace Math {
+namespace Mech524   {
+namespace Math      {
 
 //Single point in time along the trajectory
 struct TrajectoryPoint {

@@ -9,3 +9,12 @@
 - Space above each comment section or line.
 - Max line length of 80 characters.
 - Header for include statements, class and function definitions. 
+
+# How to Compile and Run both programs Using CMakeList
+1. Open Git bash in the prject folder
+2. Go to build folder: type "cd build"
+3. Configure the project: type "cmake .."
+4. Compile the code: type "make"
+5. To run the program:
+    - Trajectory logic test: "./TestMath"
+    - OpenGL Simulator: "./RoboticArmSim"

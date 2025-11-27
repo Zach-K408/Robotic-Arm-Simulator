@@ -2,8 +2,8 @@
 #include <cmath>
 #include <iostream>
 
-namespace Mech524 {
-namespace Math {
+namespace Mech524   {
+namespace Math      {
 
 CubicCoefficients TrajectoryGenerator::CalculateCoefficients(double q0, double qf, double T) {
     CubicCoefficients Coeffs;
