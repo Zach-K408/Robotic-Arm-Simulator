@@ -1,5 +1,7 @@
+#define _USE_MATH_DEFINES
 #include <iostream>
 #include <vector>
+#include <cmath>
 #include <cmath> // Needed for std::abs if you use the max duration later
 #include "../header/Renderer.h"
 #include "../header/DataModel.h"
@@ -25,38 +27,30 @@ int main() {
     Simulator.SetupLink(0, "Base.stl", IK_Solver.UI.L0);
     Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
     Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);
-    /*
-    // Fine the motion in cartesian coordinates
-    struct PoseTarget { double x, y, z; };
-    
-    // Start Position {x, y, z} (y is up/down)
-    PoseTarget StartPos = { 0.0, -0.15, 1.5 }; 
-    
-    // End Position {x, y, z}}
-    PoseTarget EndPos   = { 0.0, -0.15, -1.5 }; 
+    //-------------------------------
+    //FOR TESTING WITH ANGLES IN DEG
+    //-------------------------------
+        struct PoseTarget { double a, b, c; };
+        
+        // Start angle {angle[1], angle[1], angle[2]
+        PoseTarget StartAngle = { 0.0, 10, 170 }; 
+        
+        // End angle {angle[1], angle[1], angle[2]
+        PoseTarget EndAngle   = { 0.0, 90, 0 }; 
 
-    // Solve Inverse Kinematic and generate the part 
-    // Solve for start angle
-    IK_Solver.UI.Position = ElbowConfiguration::Down;
-    IK_Solver.UI.Xe = StartPos.x; 
-    IK_Solver.UI.Ye = StartPos.y; 
-    IK_Solver.UI.Ze = StartPos.z;
-    IK_Solver.Execute();
-    ArmConfig StartConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
-
-    // Solve for end angles
-    IK_Solver.UI.Xe = EndPos.x; 
-    IK_Solver.UI.Ye = EndPos.y; 
-    IK_Solver.UI.Ze = EndPos.z;
-    IK_Solver.Execute();
-    ArmConfig EndConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
+        ArmConfig StartConfig = {{ StartAngle.a*M_PI/180, StartAngle.b*M_PI/180, StartAngle.c*M_PI/180 }};
+        ArmConfig EndConfig = {{ EndAngle.a*M_PI/180, EndAngle.b*M_PI/180, EndAngle.c*M_PI/180 }};
+    
+    /*-------------------------------
+    FOR TESTING WITH ANGLES IN RAD
+    /-------------------------------
+        ArmConfig StartConfig = {{ 0.0 , 1.40, 0.5}};
+        ArmConfig EndConfig = {{ 1.57, 0.4, 2.4 }};
     */
-    
-    ArmConfig StartConfig = {{ 0, 1.57, 0}};
-    ArmConfig EndConfig = {{ 3.14, 1.57, 0 }};
+
     // Define duration and time step
-    double Duration = 5.0; // second
-    double dt = 0.01;      // second
+    double Duration = 0.2; // second
+    double dt = 0.001;      // second
 
     std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
 
@@ -64,6 +58,7 @@ int main() {
     
     // Run simulation loop
     double StartTime = glfwGetTime();
+    bool MovingForward = true;
 
     // Check path for errors
     if (std::isnan(StartConfig.JointAngles[0]) || std::isnan(EndConfig.JointAngles[0])) {
@@ -76,9 +71,22 @@ int main() {
         double TimeElapsed = CurrentRealTime - StartTime;
 
         // Loop the animation
-        if (TimeElapsed > Duration + 2.0) { // +2.0s pause at end
-            StartTime = glfwGetTime();
-            TimeElapsed = 0.0;
+        if (TimeElapsed > Duration) {
+            if (TimeElapsed > Duration + 0.01) {    // + pause at end
+
+                //swap start and end points
+                ArmConfig temp = StartConfig;
+                StartConfig = EndConfig;
+                EndConfig = temp;
+                MovingForward = !MovingForward;
+                
+                // reset clock
+                StartTime = CurrentRealTime;
+                TimeElapsed = 0.0;
+                
+                // generate new path
+                Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
+            }
         }
 
         // Get Pose using time-based indexing
@@ -90,7 +98,6 @@ int main() {
         } else {
             CurrentPose = EndConfig; 
         }
-
         Simulator.Render(CurrentPose);
     }
 

@@ -143,8 +143,8 @@ void Renderer::Render(const ArmConfig& CurrentPose){
     glUseProgram(ShaderProgram);
 
     glm::mat4 View = glm::lookAt(
-        glm::vec3(0.0f, 0.5f, 3.0f), // Camera position 
-        glm::vec3(0.0f, 0.0f, 0.0f), // Camera direction
+        glm::vec3(0.0f, 0.5f, 4.0f), // Camera position 
+        glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
         glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
     );
 

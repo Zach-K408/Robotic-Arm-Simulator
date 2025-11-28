@@ -21,5 +21,7 @@
 # How to install CMake & OpenGL and run the simulator
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW)
     - bash SetupEnv.sh
-2. To compile and run the simulation
+2. To compile and run the simulation with IK + TrajGen + Render
     - bash Run.sh
+    To compile and run the simulation with TrajGen + Render only
+    - bash Run2.sh
