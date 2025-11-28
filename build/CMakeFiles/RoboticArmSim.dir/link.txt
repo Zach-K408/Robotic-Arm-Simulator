@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o CMakeFiles/RoboticArmSim.dir/source/main.cpp.o -o RoboticArmSim  /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 /usr/lib/x86_64-linux-gnu/libGL.so -ldl 

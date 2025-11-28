@@ -18,14 +18,24 @@
 
 namespace InverseKinematics {
   
+  JointAngles::JointAngles(){}
+  Workspace::Workspace(){}
+
   /*===========================================================================
-  * Method: Stores length of position vector from the origin to the 
+  * Method: Stores length of position vector from the shoulder to the 
   * end-effector.
   * Arguments: None.
   * Returns: None. 
   */
   void Workspace::PositionLength() {
-    EndEffector = sqrt(pow(UI.Xe, 2) + pow(UI.Ye, 2));
+    // calculate horizontal distance (r)
+    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ye, 2));
+    
+    // calculate vertical distance relative to shoulder (z')
+    double z_rel = UI.Ze - UI.L0;
+
+    // yotal distance from shoulder joint
+    EndEffector = sqrt(pow(r, 2) + pow(z_rel, 2));
   }
 
   /*===========================================================================
@@ -66,8 +76,16 @@ namespace InverseKinematics {
   Solution JointAngles::Compute(enum ElbowConfiguration Position) {
     Solution S;
     
+    // calculate Base Angle (Theta 0)
+    S.Theta0 = atan2(UI.Ye, UI.Xe);
+
+    // calculate planar distance (r) and height (z)
+    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ye, 2));
+    // vertical height relative to Shoulder
+    double z = UI.Ze - UI.L0;
+
     // calcuate cos(Theta2)
-    double c2 = (pow(UI.Xe, 2) + pow(UI.Ye, 2) - pow(UI.L1, 2) - pow(UI.L2, 2)) / 
+    double c2 = (pow(r, 2) + pow(z, 2) - pow(UI.L1, 2) - pow(UI.L2, 2)) /
                 (2 * UI.L1 * UI.L2);
     
     if (c2 < -1 || c2 > 1) {
@@ -89,7 +107,7 @@ namespace InverseKinematics {
     K2 = UI.L2 * s2;
     
     // calculate Theta1
-    S.Theta1 = atan2(UI.Ye, UI.Xe) - atan2(K2, K1);
+    S.Theta1 = atan2(z, r) - atan2(K2, K1);
 
     return S;
   }
@@ -111,9 +129,11 @@ namespace InverseKinematics {
       
       case ElbowConfiguration::Up:
         if (IsValid(ElbowUp)) {
+          S.Theta0 = ElbowUp.Theta0;
           S.Theta1 = ElbowUp.Theta1;
           S.Theta2 = ElbowUp.Theta2;
         } else if (IsValid(ElbowDown)) {
+          S.Theta0 = ElbowDown.Theta0;
           S.Theta1 = ElbowDown.Theta1;
           S.Theta2 = ElbowDown.Theta2;
         } else {
@@ -124,9 +144,11 @@ namespace InverseKinematics {
 
       case ElbowConfiguration::Down:
         if (IsValid(ElbowUp)) {
+          S.Theta0 = ElbowUp.Theta0;
           S.Theta1 = ElbowUp.Theta1;
           S.Theta2 = ElbowUp.Theta2;
         } else if (IsValid(ElbowDown)) {
+          S.Theta0 = ElbowDown.Theta0;
           S.Theta1 = ElbowDown.Theta1;
           S.Theta2 = ElbowDown.Theta2;
         } else {
@@ -135,8 +157,8 @@ namespace InverseKinematics {
         }
     }
 
-    std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << std::endl;
-    std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << std::endl;
-    std::cout << S.Theta1 << ", " << S.Theta2 << std::endl;
+    std::cout << ElbowUp.Theta0 << ", " << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << std::endl;
+    std::cout << ElbowDown.Theta0 << ", " << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << std::endl;
+    std::cout << S.Theta0 << ", " << S.Theta1 << ", " << S.Theta2 << std::endl;
   }
 };

@@ -10,10 +10,12 @@ enum class ElbowConfiguration {
 };
 
 struct UserInput {
-  double Xe = 2;
-  double Ye = 2;
-  double L1 = 2;
-  double L2 = 1.5;
+  double Xe;
+  double Ye;
+  double Ze;
+  double L0;
+  double L1;
+  double L2;
   ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 
@@ -23,13 +25,14 @@ struct WorkspaceConstraints {
   double MaxTheta1 = M_PI;
   double MinTheta1 = 0;
 
-  WorkspaceConstraints(UserInput &UI) {
+  void Update(const UserInput &UI){
     OuterRadius = UI.L1 + UI.L2;
-    InnerRadius = UI.L1 - UI.L2;
+    InnerRadius = std::abs(UI.L1 - UI.L2);
   }
 };
 
 struct Solution {
+  double Theta0 = 0;
   double Theta1 = 0;
   double Theta2 = 0;
 };

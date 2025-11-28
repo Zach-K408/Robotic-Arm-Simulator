@@ -7,12 +7,12 @@ namespace InverseKinematics {
 
   class Workspace {
     private:
-      UserInput UI;
       WorkspaceConstraints WC;
       bool IsReachable;
       double EndEffector;
 
     public:
+      UserInput UI;
       Workspace();
       
       /*===========================================================================
@@ -33,12 +33,14 @@ namespace InverseKinematics {
   
   class JointAngles {
     private:
-      UserInput UI;
+      
       WorkspaceConstraints WC;
       Solution S;
       double K1, K2;
     
     public:
+      UserInput UI;
+      
       // default constructor
       JointAngles();
       
