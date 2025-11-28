@@ -1,7 +1,7 @@
 CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o: \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/Renderer.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/Renderer.h \
+ /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header/Renderer.h \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include/glad/glad.h \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include/KHR/khrplatform.h \
  /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h /usr/include/stdint.h \
@@ -354,7 +354,7 @@ CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o: \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++io.h \
  /usr/include/c++/11/bits/fstream.tcc /usr/include/c++/11/sstream \
  /usr/include/c++/11/bits/sstream.tcc \
- /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/../Utils.h \
+ /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header/../header/Utils.h \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include/glm/gtc/matrix_transform.hpp \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include/glm/gtc/../ext/matrix_projection.hpp \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include/glm/gtc/../ext/../gtc/constants.hpp \

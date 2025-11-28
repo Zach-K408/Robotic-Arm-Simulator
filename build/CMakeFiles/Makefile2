@@ -64,6 +64,7 @@ CMAKE_BINARY_DIR = /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build
 
 # The main recursive "all" target.
 all: CMakeFiles/RoboticArmSim.dir/all
+all: CMakeFiles/TrajTest.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -72,6 +73,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/RoboticArmSim.dir/clean
+clean: CMakeFiles/TrajTest.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -81,12 +83,12 @@ clean: CMakeFiles/RoboticArmSim.dir/clean
 CMakeFiles/RoboticArmSim.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=1,2,3 "Built target RoboticArmSim"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target RoboticArmSim"
 .PHONY : CMakeFiles/RoboticArmSim.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/RoboticArmSim.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 6
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/RoboticArmSim.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 0
 .PHONY : CMakeFiles/RoboticArmSim.dir/rule
@@ -99,6 +101,32 @@ RoboticArmSim: CMakeFiles/RoboticArmSim.dir/rule
 CMakeFiles/RoboticArmSim.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/clean
 .PHONY : CMakeFiles/RoboticArmSim.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/TrajTest.dir
+
+# All Build rule for target.
+CMakeFiles/TrajTest.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=7,8,9,10,11,12 "Built target TrajTest"
+.PHONY : CMakeFiles/TrajTest.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/TrajTest.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 6
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/TrajTest.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 0
+.PHONY : CMakeFiles/TrajTest.dir/rule
+
+# Convenience name for target.
+TrajTest: CMakeFiles/TrajTest.dir/rule
+.PHONY : TrajTest
+
+# clean rule for target.
+CMakeFiles/TrajTest.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/clean
+.PHONY : CMakeFiles/TrajTest.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

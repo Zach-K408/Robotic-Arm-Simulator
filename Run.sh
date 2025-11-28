@@ -23,6 +23,3 @@ if [ $? -eq 0 ]; then
 else
   echo "=== Build Failed! Check errors above. ==="
 fi
-
-# Return to root folder
-cd ..

@@ -1,7 +1,7 @@
 CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o: \
  /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/Trajectory.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/Trajectory.h \
+ /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header/Trajectory.h \
  /usr/include/c++/11/vector /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -44,7 +44,7 @@ CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o: \
  /usr/include/c++/11/bits/hash_bytes.h \
  /usr/include/c++/11/bits/range_access.h \
  /usr/include/c++/11/bits/vector.tcc \
- /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/../Utils.h \
+ /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header/Utils.h \
  /usr/include/c++/11/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/x86_64-linux-gnu/bits/types.h \

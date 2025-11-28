@@ -129,53 +129,174 @@ RoboticArmSim/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/build
 .PHONY : RoboticArmSim/fast
 
-source/inverse_kinematics.o: source/inverse_kinematics.cpp.o
-.PHONY : source/inverse_kinematics.o
+#=============================================================================
+# Target rules for targets named TrajTest
+
+# Build rule for target.
+TrajTest: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 TrajTest
+.PHONY : TrajTest
+
+# fast build rule for target.
+TrajTest/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/build
+.PHONY : TrajTest/fast
+
+src/Graphics/Renderer.o: src/Graphics/Renderer.cpp.o
+.PHONY : src/Graphics/Renderer.o
 
 # target to build an object file
-source/inverse_kinematics.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o
-.PHONY : source/inverse_kinematics.cpp.o
+src/Graphics/Renderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Graphics/Renderer.cpp.o
+.PHONY : src/Graphics/Renderer.cpp.o
 
-source/inverse_kinematics.i: source/inverse_kinematics.cpp.i
-.PHONY : source/inverse_kinematics.i
+src/Graphics/Renderer.i: src/Graphics/Renderer.cpp.i
+.PHONY : src/Graphics/Renderer.i
 
 # target to preprocess a source file
-source/inverse_kinematics.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.i
-.PHONY : source/inverse_kinematics.cpp.i
+src/Graphics/Renderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Graphics/Renderer.cpp.i
+.PHONY : src/Graphics/Renderer.cpp.i
 
-source/inverse_kinematics.s: source/inverse_kinematics.cpp.s
-.PHONY : source/inverse_kinematics.s
+src/Graphics/Renderer.s: src/Graphics/Renderer.cpp.s
+.PHONY : src/Graphics/Renderer.s
 
 # target to generate assembly for a file
-source/inverse_kinematics.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.s
-.PHONY : source/inverse_kinematics.cpp.s
+src/Graphics/Renderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Graphics/Renderer.cpp.s
+.PHONY : src/Graphics/Renderer.cpp.s
 
-source/main.o: source/main.cpp.o
-.PHONY : source/main.o
+src/Math/InverseKinematics.o: src/Math/InverseKinematics.cpp.o
+.PHONY : src/Math/InverseKinematics.o
 
 # target to build an object file
-source/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/main.cpp.o
-.PHONY : source/main.cpp.o
+src/Math/InverseKinematics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/InverseKinematics.cpp.o
+.PHONY : src/Math/InverseKinematics.cpp.o
 
-source/main.i: source/main.cpp.i
-.PHONY : source/main.i
+src/Math/InverseKinematics.i: src/Math/InverseKinematics.cpp.i
+.PHONY : src/Math/InverseKinematics.i
 
 # target to preprocess a source file
-source/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/main.cpp.i
-.PHONY : source/main.cpp.i
+src/Math/InverseKinematics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/InverseKinematics.cpp.i
+.PHONY : src/Math/InverseKinematics.cpp.i
 
-source/main.s: source/main.cpp.s
-.PHONY : source/main.s
+src/Math/InverseKinematics.s: src/Math/InverseKinematics.cpp.s
+.PHONY : src/Math/InverseKinematics.s
 
 # target to generate assembly for a file
-source/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/source/main.cpp.s
-.PHONY : source/main.cpp.s
+src/Math/InverseKinematics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/InverseKinematics.cpp.s
+.PHONY : src/Math/InverseKinematics.cpp.s
+
+src/Math/Trajectory.o: src/Math/Trajectory.cpp.o
+.PHONY : src/Math/Trajectory.o
+
+# target to build an object file
+src/Math/Trajectory.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/Trajectory.cpp.o
+.PHONY : src/Math/Trajectory.cpp.o
+
+src/Math/Trajectory.i: src/Math/Trajectory.cpp.i
+.PHONY : src/Math/Trajectory.i
+
+# target to preprocess a source file
+src/Math/Trajectory.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/Trajectory.cpp.i
+.PHONY : src/Math/Trajectory.cpp.i
+
+src/Math/Trajectory.s: src/Math/Trajectory.cpp.s
+.PHONY : src/Math/Trajectory.s
+
+# target to generate assembly for a file
+src/Math/Trajectory.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/Math/Trajectory.cpp.s
+.PHONY : src/Math/Trajectory.cpp.s
+
+src/glad.o: src/glad.c.o
+.PHONY : src/glad.o
+
+# target to build an object file
+src/glad.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/glad.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/glad.c.o
+.PHONY : src/glad.c.o
+
+src/glad.i: src/glad.c.i
+.PHONY : src/glad.i
+
+# target to preprocess a source file
+src/glad.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/glad.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/glad.c.i
+.PHONY : src/glad.c.i
+
+src/glad.s: src/glad.c.s
+.PHONY : src/glad.s
+
+# target to generate assembly for a file
+src/glad.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/glad.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/glad.c.s
+.PHONY : src/glad.c.s
+
+src/main.o: src/main.cpp.o
+.PHONY : src/main.o
+
+# target to build an object file
+src/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.o
+.PHONY : src/main.cpp.o
+
+src/main.i: src/main.cpp.i
+.PHONY : src/main.i
+
+# target to preprocess a source file
+src/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.i
+.PHONY : src/main.cpp.i
+
+src/main.s: src/main.cpp.s
+.PHONY : src/main.s
+
+# target to generate assembly for a file
+src/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.s
+.PHONY : src/main.cpp.s
+
+src/main_trajectory_test.o: src/main_trajectory_test.cpp.o
+.PHONY : src/main_trajectory_test.o
+
+# target to build an object file
+src/main_trajectory_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/main_trajectory_test.cpp.o
+.PHONY : src/main_trajectory_test.cpp.o
+
+src/main_trajectory_test.i: src/main_trajectory_test.cpp.i
+.PHONY : src/main_trajectory_test.i
+
+# target to preprocess a source file
+src/main_trajectory_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/main_trajectory_test.cpp.i
+.PHONY : src/main_trajectory_test.cpp.i
+
+src/main_trajectory_test.s: src/main_trajectory_test.cpp.s
+.PHONY : src/main_trajectory_test.s
+
+# target to generate assembly for a file
+src/main_trajectory_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/main_trajectory_test.cpp.s
+.PHONY : src/main_trajectory_test.cpp.s
 
 # Help Target
 help:
@@ -186,12 +307,25 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... RoboticArmSim"
-	@echo "... source/inverse_kinematics.o"
-	@echo "... source/inverse_kinematics.i"
-	@echo "... source/inverse_kinematics.s"
-	@echo "... source/main.o"
-	@echo "... source/main.i"
-	@echo "... source/main.s"
+	@echo "... TrajTest"
+	@echo "... src/Graphics/Renderer.o"
+	@echo "... src/Graphics/Renderer.i"
+	@echo "... src/Graphics/Renderer.s"
+	@echo "... src/Math/InverseKinematics.o"
+	@echo "... src/Math/InverseKinematics.i"
+	@echo "... src/Math/InverseKinematics.s"
+	@echo "... src/Math/Trajectory.o"
+	@echo "... src/Math/Trajectory.i"
+	@echo "... src/Math/Trajectory.s"
+	@echo "... src/glad.o"
+	@echo "... src/glad.i"
+	@echo "... src/glad.s"
+	@echo "... src/main.o"
+	@echo "... src/main.i"
+	@echo "... src/main.s"
+	@echo "... src/main_trajectory_test.o"
+	@echo "... src/main_trajectory_test.i"
+	@echo "... src/main_trajectory_test.s"
 .PHONY : help
 
 

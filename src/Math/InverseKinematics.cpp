@@ -1,5 +1,5 @@
 /******************************************************************************
-* File: inverse_kinematics.cpp
+* File: InverseKinematics.cpp
 * Purpose: Compute the joint angles of a planar RR mechanism given an
 * end-effector position.
 * Description: Verifies that the given end-effector position is reachable 
@@ -9,8 +9,8 @@
 /*********************************** INCLUDES ********************************/
 #include <iostream>
 #include <cmath>
-#include "data_model.h"
-#include "inverse_kinematics.h"
+#include "DataModel.h"
+#include "InverseKinematics.h"
 
 #define NULL __null
 
@@ -29,13 +29,13 @@ namespace InverseKinematics {
   */
   void Workspace::PositionLength() {
     // calculate horizontal distance (r)
-    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ye, 2));
+    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ze, 2));
     
-    // calculate vertical distance relative to shoulder (z')
-    double z_rel = UI.Ze - UI.L0;
+    // calculate vertical distance relative to shoulder (y')
+    double y_rel = UI.Ye - UI.L0;
 
     // yotal distance from shoulder joint
-    EndEffector = sqrt(pow(r, 2) + pow(z_rel, 2));
+    EndEffector = sqrt(pow(r, 2) + pow(y_rel, 2));
   }
 
   /*===========================================================================
@@ -75,26 +75,32 @@ namespace InverseKinematics {
   */
   Solution JointAngles::Compute(enum ElbowConfiguration Position) {
     Solution S;
-    
     // calculate Base Angle (Theta 0)
-    S.Theta0 = atan2(UI.Ye, UI.Xe);
+    // if X and Z are both 0, keep base angle 0 (or previous angle)
+    if (std::abs(UI.Xe) < 1e-9 && std::abs(UI.Ze) < 1e-9) {
+        S.Theta0 = 0.0;
+    } else {
+        S.Theta0 = atan2(UI.Ze, UI.Xe);
+    }
 
-    // calculate planar distance (r) and height (z)
-    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ye, 2));
+    S.Theta0 = atan2(UI.Ze, UI.Xe);
+
+    // calculate planar distance (r) and height (y)
+    double r = sqrt(pow(UI.Xe, 2) + pow(UI.Ze, 2));
     // vertical height relative to Shoulder
-    double z = UI.Ze - UI.L0;
+    double y = UI.Ye - UI.L0;
 
     // calcuate cos(Theta2)
-    double c2 = (pow(r, 2) + pow(z, 2) - pow(UI.L1, 2) - pow(UI.L2, 2)) /
+    double c2 = (pow(r, 2) + pow(y, 2) - pow(UI.L1, 2) - pow(UI.L2, 2)) /
                 (2 * UI.L1 * UI.L2);
     
-    if (c2 < -1 || c2 > 1) {
-      // position is unreachable. Throw an error 
+    if (c2 < -1.0 || c2 > 1.0) {
+      std::cerr << "ERROR: Target is unreachable (out of the workspace)" << std::endl;
+      return {S.Theta0, NAN, NAN};
     }
 
     // calcuate sin(Theta2) 
-    double s2 = sqrt((1 - pow(c2, 2)));
-    
+    double s2 = sqrt(std::max(0.0, 1.0 - c2*c2));
     if (Position == ElbowConfiguration::Up) {
       s2 = -s2;
     }
@@ -107,7 +113,7 @@ namespace InverseKinematics {
     K2 = UI.L2 * s2;
     
     // calculate Theta1
-    S.Theta1 = atan2(z, r) - atan2(K2, K1);
+    S.Theta1 = atan2(y, r) - atan2(K2, K1);
 
     return S;
   }
@@ -122,43 +128,35 @@ namespace InverseKinematics {
   */
   void JointAngles::Execute() {
 
-    Solution ElbowUp = Compute(ElbowConfiguration::Up);
-    Solution ElbowDown = Compute(ElbowConfiguration::Down);
+    Solution SolUp = Compute(ElbowConfiguration::Up);
+    Solution SolDown = Compute(ElbowConfiguration::Down);
 
     switch (UI.Position) {
       
       case ElbowConfiguration::Up:
-        if (IsValid(ElbowUp)) {
-          S.Theta0 = ElbowUp.Theta0;
-          S.Theta1 = ElbowUp.Theta1;
-          S.Theta2 = ElbowUp.Theta2;
-        } else if (IsValid(ElbowDown)) {
-          S.Theta0 = ElbowDown.Theta0;
-          S.Theta1 = ElbowDown.Theta1;
-          S.Theta2 = ElbowDown.Theta2;
+        if (IsValid(SolUp)) {
+          S = SolUp;
+        } else if (IsValid(SolDown)) {
+          S = SolDown;
         } else {
-          S.Theta1 = NAN;
-          S.Theta2 = NAN;
+          S = {NAN, NAN, NAN};
         }
         break;
 
       case ElbowConfiguration::Down:
-        if (IsValid(ElbowUp)) {
-          S.Theta0 = ElbowUp.Theta0;
-          S.Theta1 = ElbowUp.Theta1;
-          S.Theta2 = ElbowUp.Theta2;
-        } else if (IsValid(ElbowDown)) {
-          S.Theta0 = ElbowDown.Theta0;
-          S.Theta1 = ElbowDown.Theta1;
-          S.Theta2 = ElbowDown.Theta2;
+        if (IsValid(SolDown)) {
+          S = SolDown;
+        } else if (IsValid(SolUp)) {
+          S = SolUp;
         } else {
-          S.Theta1 = NAN;
-          S.Theta2 = NAN;
+          S = {NAN, NAN, NAN};
         }
+        break;
     }
-
+    /*
     std::cout << ElbowUp.Theta0 << ", " << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << std::endl;
     std::cout << ElbowDown.Theta0 << ", " << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << std::endl;
+    */
     std::cout << S.Theta0 << ", " << S.Theta1 << ", " << S.Theta2 << std::endl;
   }
 };

@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "../Utils.h"   // Includes ArmConfig difinition
+#include "Utils.h"   // Includes ArmConfig difinition
 
 namespace Mech524   {
 namespace Math      {

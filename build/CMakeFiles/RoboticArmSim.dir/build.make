@@ -69,49 +69,97 @@ include CMakeFiles/RoboticArmSim.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/RoboticArmSim.dir/flags.make
 
-CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
-CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o: ../source/inverse_kinematics.cpp
-CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o -MF CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/inverse_kinematics.cpp
+CMakeFiles/RoboticArmSim.dir/src/main.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
+CMakeFiles/RoboticArmSim.dir/src/main.cpp.o: ../src/main.cpp
+CMakeFiles/RoboticArmSim.dir/src/main.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/RoboticArmSim.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/src/main.cpp.o -MF CMakeFiles/RoboticArmSim.dir/src/main.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/src/main.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/main.cpp
 
-CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/inverse_kinematics.cpp > CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.i
+CMakeFiles/RoboticArmSim.dir/src/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/src/main.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/main.cpp > CMakeFiles/RoboticArmSim.dir/src/main.cpp.i
 
-CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/inverse_kinematics.cpp -o CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.s
+CMakeFiles/RoboticArmSim.dir/src/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/src/main.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/main.cpp -o CMakeFiles/RoboticArmSim.dir/src/main.cpp.s
 
-CMakeFiles/RoboticArmSim.dir/source/main.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
-CMakeFiles/RoboticArmSim.dir/source/main.cpp.o: ../source/main.cpp
-CMakeFiles/RoboticArmSim.dir/source/main.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/RoboticArmSim.dir/source/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/source/main.cpp.o -MF CMakeFiles/RoboticArmSim.dir/source/main.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/source/main.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/main.cpp
+CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
+CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o: ../src/Graphics/Renderer.cpp
+CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o -MF CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/Renderer.cpp
 
-CMakeFiles/RoboticArmSim.dir/source/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/source/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/main.cpp > CMakeFiles/RoboticArmSim.dir/source/main.cpp.i
+CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/Renderer.cpp > CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.i
 
-CMakeFiles/RoboticArmSim.dir/source/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/source/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/source/main.cpp -o CMakeFiles/RoboticArmSim.dir/source/main.cpp.s
+CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Graphics/Renderer.cpp -o CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.s
+
+CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
+CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o: ../src/Math/InverseKinematics.cpp
+CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o -MF CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/InverseKinematics.cpp
+
+CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/InverseKinematics.cpp > CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.i
+
+CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/InverseKinematics.cpp -o CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.s
+
+CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o: CMakeFiles/RoboticArmSim.dir/flags.make
+CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o: ../src/Math/Trajectory.cpp
+CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o -MF CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o.d -o CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/Trajectory.cpp
+
+CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/Trajectory.cpp > CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.i
+
+CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/Math/Trajectory.cpp -o CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.s
+
+CMakeFiles/RoboticArmSim.dir/src/glad.c.o: CMakeFiles/RoboticArmSim.dir/flags.make
+CMakeFiles/RoboticArmSim.dir/src/glad.c.o: ../src/glad.c
+CMakeFiles/RoboticArmSim.dir/src/glad.c.o: CMakeFiles/RoboticArmSim.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/RoboticArmSim.dir/src/glad.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/RoboticArmSim.dir/src/glad.c.o -MF CMakeFiles/RoboticArmSim.dir/src/glad.c.o.d -o CMakeFiles/RoboticArmSim.dir/src/glad.c.o -c /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/glad.c
+
+CMakeFiles/RoboticArmSim.dir/src/glad.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing C source to CMakeFiles/RoboticArmSim.dir/src/glad.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/glad.c > CMakeFiles/RoboticArmSim.dir/src/glad.c.i
+
+CMakeFiles/RoboticArmSim.dir/src/glad.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/RoboticArmSim.dir/src/glad.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src/glad.c -o CMakeFiles/RoboticArmSim.dir/src/glad.c.s
 
 # Object files for target RoboticArmSim
 RoboticArmSim_OBJECTS = \
-"CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o" \
-"CMakeFiles/RoboticArmSim.dir/source/main.cpp.o"
+"CMakeFiles/RoboticArmSim.dir/src/main.cpp.o" \
+"CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o" \
+"CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o" \
+"CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o" \
+"CMakeFiles/RoboticArmSim.dir/src/glad.c.o"
 
 # External object files for target RoboticArmSim
 RoboticArmSim_EXTERNAL_OBJECTS =
 
-RoboticArmSim: CMakeFiles/RoboticArmSim.dir/source/inverse_kinematics.cpp.o
-RoboticArmSim: CMakeFiles/RoboticArmSim.dir/source/main.cpp.o
+RoboticArmSim: CMakeFiles/RoboticArmSim.dir/src/main.cpp.o
+RoboticArmSim: CMakeFiles/RoboticArmSim.dir/src/Graphics/Renderer.cpp.o
+RoboticArmSim: CMakeFiles/RoboticArmSim.dir/src/Math/InverseKinematics.cpp.o
+RoboticArmSim: CMakeFiles/RoboticArmSim.dir/src/Math/Trajectory.cpp.o
+RoboticArmSim: CMakeFiles/RoboticArmSim.dir/src/glad.c.o
 RoboticArmSim: CMakeFiles/RoboticArmSim.dir/build.make
 RoboticArmSim: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
 RoboticArmSim: /usr/lib/x86_64-linux-gnu/libGL.so
 RoboticArmSim: CMakeFiles/RoboticArmSim.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable RoboticArmSim"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable RoboticArmSim"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/RoboticArmSim.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

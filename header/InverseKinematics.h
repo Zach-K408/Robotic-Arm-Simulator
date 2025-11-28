@@ -1,7 +1,7 @@
 #ifndef INVERSE_KINEMATICS
 #define INVERSE_KINEMATICS
 
-#include "data_model.h"
+#include "DataModel.h"
 
 namespace InverseKinematics {
 
@@ -35,11 +35,11 @@ namespace InverseKinematics {
     private:
       
       WorkspaceConstraints WC;
-      Solution S;
-      double K1, K2;
+      double K1 = 0.0, K2 = 0.0;
     
     public:
       UserInput UI;
+      Solution S;
       
       // default constructor
       JointAngles();

@@ -63,7 +63,7 @@ bool Renderer::Init(){
     //Setup Viewport
     glViewport(0, 0, WindowWidth, WindowHeight);
     CompileShaders();
-    SetupDebugAxes();
+    // SetupDebugAxes();
 
     glfwSwapInterval(1);
     std::cout << "Graphics Initialized. OpenGL Version: " << glGetString(GL_VERSION) << std::endl;
@@ -142,10 +142,9 @@ void Renderer::Render(const ArmConfig& CurrentPose){
     //activate the shader
     glUseProgram(ShaderProgram);
 
-    // Set camera fixed
     glm::mat4 View = glm::lookAt(
-        glm::vec3(0.0f, 1.5f, 4.0f), // Camera position 
-        glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
+        glm::vec3(0.0f, 0.5f, 3.0f), // Camera position 
+        glm::vec3(0.0f, 0.0f, 0.0f), // Camera direction
         glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
     );
 
@@ -290,7 +289,7 @@ void Renderer::CompileShaders(){
     glDeleteShader(VertexShader);
     glDeleteShader(FragmentShader);
 }
-
+/*
 void Renderer::SetupDebugAxes() {
     float DebugVertices[] = {
         // X Axis (Red)
@@ -318,7 +317,7 @@ void Renderer::DrawDebugAxes(const glm::mat4& ModelMatrix) {
     
     glBindVertexArray(DebugVAO);
     glDrawArrays(GL_LINES, 0, 6);
-}
+}   */
 
 } // namespace Graphics
 } // namespace Mech524

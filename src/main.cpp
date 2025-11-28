@@ -1,85 +1,95 @@
 #include <iostream>
-#include <iomanip>
 #include <vector>
-#include "Graphics/Renderer.h"
-#include "Math/Trajectory.h"
-#include "Utils.h"
+#include <cmath> // Needed for std::abs if you use the max duration later
+#include "../header/Renderer.h"
+#include "../header/DataModel.h"
+#include "../header/InverseKinematics.h"
+#include "../header/Utils.h"
+#include "../header/Trajectory.h"
 
 using namespace Mech524;
 
-int main(){
-    // Create test renderer
-    Graphics::Renderer Test;
-
-    // Initialize
-    if(!Test.Init()){ return -1; }
-
-    // Setup Robot Links
-    Test.SetupLink(0, "Base.stl", 0.15f);
-    Test.SetupLink(1, "Link.stl", 1.0f);
-    Test.SetupLink(2, "Link.stl", 1.0f);
-
-    //Setup Trajectory
+int main() {
+    // Setup graphics and invese kinematics classes--- 1. SETUP GRAPHICS & IK CLASSES ---
+    Graphics::Renderer Simulator;
+    if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
-    ArmConfig Start = {{0.0, 0.0, 0.0}};              // Joint Angles in Rad  {Joint 1, Joint 2, Joint 3}
-    ArmConfig End   = {{3*6.28, 1.57, -1.57}};        //
+    InverseKinematics::JointAngles IK_Solver;
 
-    double Duration = 10.0;      // seconds
-    double dt = 0.005;           // seconds
+    // Configure Robot Dimensions
+    IK_Solver.UI.L0 = 0.15; // Base Height Offset
+    IK_Solver.UI.L1 = 1.0;  // Link 1 Length
+    IK_Solver.UI.L2 = 1.0;  // Link 2 Length
 
-    std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(Start, End, Duration, dt);
+    // Configure Renderer Links (GPU Buffers)
+    Simulator.SetupLink(0, "Base.stl", IK_Solver.UI.L0);
+    Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
+    Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);
 
-    std::cout << std::fixed << std::setprecision(4);
-    std::cout << "Time\t| Position 0\t| Position 1\t| Position 2\t| Velocity 0\t| Velocity 1\t| Velocity 2\t| Accel. 0\t| Accel. 1\t| Accel. 2\t|" << std::endl;
-    std::cout << "-------------------------------------------------------------------------------------------------------------------------------" << std::endl;
+    // Fine the motion in cartesian coordinates
+    struct PoseTarget { double x, y, z; };
+    
+    // Start Position {x, y, z} (y is up/down)
+    PoseTarget StartPos = { 0.0, -0.15, 1.5 }; 
+    
+    // End Position {x, y, z}}
+    PoseTarget EndPos   = { 0.0, -0.15, -1.5 }; 
 
-    for (const auto& pt : Path){
-        std::cout << pt.Time << "\t| "
-                << pt.Position.JointAngles[0] << "\t| "
-                << pt.Position.JointAngles[1] << "\t| "
-                << pt.Position.JointAngles[2] << "\t| "
-                << pt.Velocity.JointAngles[0] << "\t| "
-                << pt.Velocity.JointAngles[1] << "\t| "
-                << pt.Velocity.JointAngles[2] << "\t| "
-                << pt.Acceleration.JointAngles[0] << "\t|"
-                << pt.Acceleration.JointAngles[1] << "\t| "
-                << pt.Acceleration.JointAngles[2] << "\t| " << std::endl;
-    }
+    // Solve Inverse Kinematic and generate the part 
+    // Solve for start angle
+    IK_Solver.UI.Position = ElbowConfiguration::Down;
+    IK_Solver.UI.Xe = StartPos.x; 
+    IK_Solver.UI.Ye = StartPos.y; 
+    IK_Solver.UI.Ze = StartPos.z;
+    IK_Solver.Execute();
+    ArmConfig StartConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
 
-    std::cout << "-------------------------------------------------------------------------------------------------------------------------------" << std::endl;
-    std::cout << "Test Complete. Generated " << Path.size() << " points." << std::endl;
+    // Solve for end angles
+    IK_Solver.UI.Xe = EndPos.x; 
+    IK_Solver.UI.Ye = EndPos.y; 
+    IK_Solver.UI.Ze = EndPos.z;
+    IK_Solver.Execute();
+    ArmConfig EndConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
+    
+    // Define duration and time step
+    double Duration = 5.0; // second
+    double dt = 0.01;      // second
 
-    int FrameIndex = 0;
-    // Time tracking setup for controlled speed
+    std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
+
+    std::cout << "Path Generated. Duration: " << Duration << " seconds @ " << 1.0/dt << "Hz." << std::endl;
+    
+    // Run simulation loop
     double StartTime = glfwGetTime();
 
-    // Simulation Loop
-    while (Test.IsOpen()) {
-        
-        // Calculate how much Real Time has passed
+    // Check path for errors
+    if (std::isnan(StartConfig.JointAngles[0]) || std::isnan(EndConfig.JointAngles[0])) {
+        std::cerr << "CRITICAL ERROR: IK Solver failed to find a valid START or END position." << std::endl;
+        return -1;
+    }
+
+    while (Simulator.IsOpen()) {
         double CurrentRealTime = glfwGetTime();
         double TimeElapsed = CurrentRealTime - StartTime;
 
         // Loop the animation
-        if (TimeElapsed > Duration) {
-            StartTime = CurrentRealTime; // Reset clock
+        if (TimeElapsed > Duration + 2.0) { // +2.0s pause at end
+            StartTime = glfwGetTime();
             TimeElapsed = 0.0;
         }
 
-        // Calculate which index corresponds to this time
-        // Formula: Index = Time / dt
+        // Get Pose using time-based indexing
         int TargetIndex = (int)(TimeElapsed / dt);
-
-        // Get the current pose from our pre-calculated path
         ArmConfig CurrentPose;
+        
         if (TargetIndex < Path.size()) {
             CurrentPose = Path[TargetIndex].Position;
         } else {
-            CurrentPose = End; // Stay at the end
+            CurrentPose = EndConfig; 
         }
 
-        // Render the robot at this specific pose
-        Test.Render(CurrentPose);
+        Simulator.Render(CurrentPose);
     }
+
     return 0;
 }
