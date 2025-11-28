@@ -26,7 +26,7 @@ int main(){
     Math::TrajectoryGenerator Generator;
     ArmConfig Start = {{0.0, 0.0, 0.0}};              // Joint Angles in Rad  {Joint 1, Joint 2, Joint 3}
     ArmConfig End   = {{3*6.28, 1.57, -1.57}};        //
-    
+
     double Duration = 10.0;      // seconds
     double dt = 0.005;           // seconds
 
