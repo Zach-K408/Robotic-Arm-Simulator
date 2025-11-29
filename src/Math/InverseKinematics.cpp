@@ -72,8 +72,8 @@ namespace InverseKinematics {
   * Returns: Theta1 and Theta2 (Struct). 
   */
   void JointAngles::Compute() {
-
-    std::cout << "from IK.cpp (X, Z, Y): " << UI.Xe << ", " << UI.Ye << ", " << UI.Ze << std::endl;
+    // used for debuging the coordinates input to Compute()
+    // std::cout << "from IK.cpp (X, Z, Y): " << UI.Xe << ", " << UI.Ye << ", " << UI.Ze << std::endl;
 
     // calculate Base Angle (Theta 0)
     // if X and Z are both 0, keep base angle 0 (or previous angle)
@@ -125,8 +125,7 @@ namespace InverseKinematics {
     /*
     std::cout << ElbowUp.Theta0 << ", " << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << std::endl;
     std::cout << ElbowDown.Theta0 << ", " << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << std::endl;
-    */
     std::cout << "from IK.cpp (deg): " << S.Theta0*180/M_PI << ", " << S.Theta1*180/M_PI << ", " << S.Theta2*180/M_PI << std::endl;
-
+    */
   }
 };

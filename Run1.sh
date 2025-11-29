@@ -18,7 +18,7 @@ make -j$(nproc)
 
 # Check if compile succeeded
 if [ $? -eq 0 ]; then
-  echo "=== Build Successful. Launching Simulator... ==="
+  echo "=== Build Successful. Launching ik_test... ==="
   ./main_ik_test
 else
   echo "=== Build Failed! Check errors above. ==="

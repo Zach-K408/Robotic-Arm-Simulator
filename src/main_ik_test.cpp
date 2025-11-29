@@ -14,10 +14,6 @@ using namespace Mech524;
     struct PoseTargetXYZ { double x, y, z; };
 
 int main() {
-    // Setup graphics and invese kinematics classes
-    Graphics::Renderer Simulator;
-    if (!Simulator.Init()) return -1;
-    Math::TrajectoryGenerator Generator;
     InverseKinematics::JointAngles IK_Solver;
 
     // Configure Robot Dimensions
@@ -46,5 +42,4 @@ int main() {
                 << IK_Solver.S.Theta1*180/M_PI << ", " 
                 << IK_Solver.S.Theta2*180/M_PI << std::endl;
     }
-
 }
