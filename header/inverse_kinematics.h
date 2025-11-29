@@ -1,7 +1,7 @@
 #ifndef INVERSE_KINEMATICS
 #define INVERSE_KINEMATICS
 
-#include "data_model.h"
+#include "../header/data_model.h"
 
 namespace InverseKinematics {
 
@@ -11,24 +11,21 @@ namespace InverseKinematics {
       WorkspaceConstraints WC;
       bool IsReachable;
       double EndEffector;
+      double LengthXZ;
 
     public:
+      
+      // Default constructor
       Workspace();
       
-      /*===========================================================================
-      * Method: Stores length of position vector from the origin to the 
-      * end-effector.
-      * Arguments: None.
-      * Returns: None. 
-      */
+      // Stores length of position vector from the origin to the end-effector.
       void PositionLength();
 
-      /*===========================================================================
-      * Method: Checks if end-effector position is within workspace.
-      * Arguments: None.
-      * Returns: 0 if reachable, otherwise 1 (Bool). 
-      */
+      // Checks if end-effector position is within workspace.
       bool Validate();
+
+      // Getter function.
+      double GetLength();
   };
   
   class JointAngles {
@@ -42,28 +39,13 @@ namespace InverseKinematics {
       // default constructor
       JointAngles();
       
-      /*===========================================================================
-      * Method: Checks if Theta1 is within range of workspace.
-      * Arguments: Joint angles (Struct).
-      * Returns: 0 if valid, otherwise 1 (Bool). 
-      */
+      // Checks if Theta1 is within range of workspace.
       bool IsValid(Solution &S);
       
-      /*===========================================================================
-      * Method: Computes joint angles Theta1 and Theta2.
-      * Arguments: Elbow configuration (Enum).
-      * Returns: Theta1 and Theta2 (Struct). 
-      */
+      // Computes joint angles Theta1 and Theta2.
       Solution Compute(enum ElbowConfiguration Position);
 
-      /*===========================================================================
-      * Method: Computes both elbow up and down solutions using the Compute()
-      * method. Stores solution corresponding to the user specified elbow
-      * configuration if valid. Otherwise stores the other solution. If no
-      * solution is valid NULL is stored.
-      * Arguments: None.
-      * Returns: None. 
-      */
+      // Computes both elbow up and down solutions using the Compute() method.
       void Execute();
   };
 };

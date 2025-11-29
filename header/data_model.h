@@ -10,7 +10,10 @@ enum class ElbowConfiguration {
 };
 
 struct UserInput {
-  double Xe = 2;
+  double Xe = 2; 
+  double Ze = 0;
+
+  // Vertical Axis
   double Ye = 2;
   double L1 = 2;
   double L2 = 1.5;
@@ -32,6 +35,7 @@ struct WorkspaceConstraints {
 struct Solution {
   double Theta1 = 0;
   double Theta2 = 0;
+  double Theta0 = 0;
 };
 
 #endif
