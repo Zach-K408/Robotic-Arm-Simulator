@@ -2,7 +2,6 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
-#include <cmath> // Needed for std::abs if you use the max duration later
 #include "../header/Renderer.h"
 #include "../header/DataModel.h"
 #include "../header/InverseKinematics.h"
@@ -12,7 +11,7 @@
 using namespace Mech524;
 
 int main() {
-    // Setup graphics and invese kinematics classes--- 1. SETUP GRAPHICS & IK CLASSES ---
+    // Setup graphics and invese kinematics classes
     Graphics::Renderer Simulator;
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
@@ -23,7 +22,7 @@ int main() {
     IK_Solver.UI.L1 = 1.0;  // Link 1 Length
     IK_Solver.UI.L2 = 1.0;  // Link 2 Length
 
-    // Configure Renderer Links (GPU Buffers)
+    // Configure Renderer Links 
     Simulator.SetupLink(0, "Base.stl", IK_Solver.UI.L0);
     Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
     Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);

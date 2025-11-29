@@ -143,7 +143,7 @@ void Renderer::Render(const ArmConfig& CurrentPose){
     glUseProgram(ShaderProgram);
 
     glm::mat4 View = glm::lookAt(
-        glm::vec3(0.0f, 0.5f, 4.0f), // Camera position 
+        glm::vec3(0.0f, 1.0f, 4.0f), // Camera position 
         glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
         glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
     );
@@ -230,14 +230,15 @@ void Renderer::Render(const ArmConfig& CurrentPose){
         LastTime = CurrentTime; // Or LastTime += 1.0;
     }
 
-    //Show the new frame
+    // Show the new frame
     glfwSwapBuffers(MWindow);
     glfwSwapInterval(1);
 
-    //Check for inputs from mouse and keyboard
+    // Check for inputs from mouse and keyboard
     glfwPollEvents();
 }
 
+// checks if the simulation is still open
 bool Renderer::IsOpen(){
     return !glfwWindowShouldClose(MWindow);
 }
@@ -267,6 +268,7 @@ void Renderer::CheckCompileErrors(unsigned int Shader, std::string type) {
 }
 
 void Renderer::CompileShaders(){
+
     //Compile vertex shader
     unsigned int VertexShader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(VertexShader, 1, &VertexShaderSource, NULL);
@@ -290,6 +292,7 @@ void Renderer::CompileShaders(){
     glDeleteShader(FragmentShader);
 }
 /*
+// Functions used to setup axes, used to debug axis postions for each stl parts.
 void Renderer::SetupDebugAxes() {
     float DebugVertices[] = {
         // X Axis (Red)
@@ -310,7 +313,8 @@ void Renderer::SetupDebugAxes() {
     glBindBuffer(GL_ARRAY_BUFFER, 0); 
     glBindVertexArray(0);
 }
-   // This function just draws the lines.
+
+// This function draws the axis lines.
 void Renderer::DrawDebugAxes(const glm::mat4& ModelMatrix) {
     unsigned int PVMLoc = glGetUniformLocation(ShaderProgram, "u_PVM");
     unsigned int ColorLoc = glGetUniformLocation(ShaderProgram, "u_OverrideColor");

@@ -36,6 +36,17 @@ target_link_libraries(RoboticArmSim
 )
 
 # Create the final executable
+add_executable(main_ik_test src/main_ik_test.cpp ${SHARED_SOURCES} ${IMGUI_SOURCES})
+
+# Link all required libraries (GLFW for window, OpenGL for rendering)
+target_link_libraries(main_ik_test 
+    PUBLIC 
+    glfw 
+    OpenGL::GL
+    $<$<PLATFORM_ID:Linux>:dl> 
+)
+
+# Create the final executable
 add_executable(TrajTest src/main_trajectory_test.cpp ${SHARED_SOURCES} ${IMGUI_SOURCES})
 
 # Link all required libraries (GLFW for window, OpenGL for rendering)

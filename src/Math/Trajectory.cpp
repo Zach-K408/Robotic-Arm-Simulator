@@ -67,8 +67,8 @@ std::vector<TrajectoryPoint> TrajectoryGenerator::GenerateTrajectory(
             //Calculating coefficients
             CubicCoefficients Coeffs = CalculateCoefficients(q0, qf, T);
             Point.Position.JointAngles[j] = CubicPosition(Coeffs, T, t);
-            Point.Velocity.JointAngles[j] = CubicVelocity(Coeffs, T, t);
-            Point.Acceleration.JointAngles[j] = CubicAcceleration(Coeffs, T, t);
+            //Point.Velocity.JointAngles[j] = CubicVelocity(Coeffs, T, t);
+            //Point.Acceleration.JointAngles[j] = CubicAcceleration(Coeffs, T, t);
         }
         Trajectory.push_back(Point);
     }

@@ -23,5 +23,7 @@
     - bash SetupEnv.sh
 2. To compile and run the simulation with IK + TrajGen + Render
     - bash Run.sh
-    To compile and run the simulation with TrajGen + Render only
+    To compile and run the simulation with Inverse Kinematics + Render only
+    - bash Run1.sh
+    To compile and run the simulation with Trajectory Generation + Render only
     - bash Run2.sh

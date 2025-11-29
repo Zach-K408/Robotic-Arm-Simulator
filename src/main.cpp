@@ -1,6 +1,7 @@
+#define _USE_MATH_DEFINES
 #include <iostream>
 #include <vector>
-#include <cmath> // Needed for std::abs if you use the max duration later
+#include <cmath> 
 #include "../header/Renderer.h"
 #include "../header/DataModel.h"
 #include "../header/InverseKinematics.h"
@@ -9,8 +10,11 @@
 
 using namespace Mech524;
 
+// Fine the motion in cartesian coordinates
+    struct PoseTargetXYZ { double x, y, z; };
+
 int main() {
-    // Setup graphics and invese kinematics classes--- 1. SETUP GRAPHICS & IK CLASSES ---
+    // Setup graphics and invese kinematics classes
     Graphics::Renderer Simulator;
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
@@ -26,34 +30,38 @@ int main() {
     Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
     Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);
 
-    // Fine the motion in cartesian coordinates
-    struct PoseTarget { double x, y, z; };
+    std::vector<PoseTargetXYZ> TargetsXYZ = {
+        { 0.5, 1.15, 0.0 }, // Start Position (x, y, z)  y is UP
+        { -0.5, 1.15, 0.0 }  // End Position
+    };
     
-    // Start Position {x, y, z} (y is up/down)
-    PoseTarget StartPos = { 0.0, -0.15, 1.5 }; 
+    std::vector<ArmConfig> TargetsRAD(TargetsXYZ.size());;
     
-    // End Position {x, y, z}}
-    PoseTarget EndPos   = { 0.0, -0.15, -1.5 }; 
+    std::cout << "from main.cpp (x, y, z): " << TargetsXYZ[0].x << ", " << TargetsXYZ[0].y << ", " << TargetsXYZ[0].z << std::endl;
+    // std::cout << "from main.cpp (x, y, z): " << TargetsXYZ[1].x << ", " << TargetsXYZ[1].y << ", " << TargetsXYZ[1].z << std::endl;
 
     // Solve Inverse Kinematic and generate the part 
     // Solve for start angle
-    IK_Solver.UI.Position = ElbowConfiguration::Down;
-    IK_Solver.UI.Xe = StartPos.x; 
-    IK_Solver.UI.Ye = StartPos.y; 
-    IK_Solver.UI.Ze = StartPos.z;
-    IK_Solver.Execute();
-    ArmConfig StartConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
+    IK_Solver.UI.Position = ElbowConfiguration::Up;
 
-    // Solve for end angles
-    IK_Solver.UI.Xe = EndPos.x; 
-    IK_Solver.UI.Ye = EndPos.y; 
-    IK_Solver.UI.Ze = EndPos.z;
-    IK_Solver.Execute();
-    ArmConfig EndConfig = {{ IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2 }};
+    for (int i = 0; i < TargetsXYZ.size(); i++){
+        IK_Solver.UI.Xe = TargetsXYZ[i].x; 
+        IK_Solver.UI.Ye = TargetsXYZ[i].y; 
+        IK_Solver.UI.Ze = TargetsXYZ[i].z;   
+        IK_Solver.Compute();
+        TargetsRAD[i] = {{IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2}};
+        std::cout << "From For main.cpp " << i << " (deg): " 
+                << IK_Solver.S.Theta0*180/M_PI << ", " 
+                << IK_Solver.S.Theta1*180/M_PI << ", " 
+                << IK_Solver.S.Theta2*180/M_PI << std::endl;
+    }
     
+    ArmConfig StartConfig = TargetsRAD[0];
+    ArmConfig EndConfig = TargetsRAD[1];
+   
     // Define duration and time step
-    double Duration = 5.0; // second
-    double dt = 0.01;      // second
+    double Duration = 2.0; // seconds
+    double dt = 0.01;      // seconds
 
     std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
 
@@ -72,8 +80,8 @@ int main() {
         double CurrentRealTime = glfwGetTime();
         double TimeElapsed = CurrentRealTime - StartTime;
 
-        // Loop the animation
-        if (TimeElapsed > Duration + 2.0) { // +2.0s pause at end
+        //Loop the animation
+        if (TimeElapsed > Duration + 0.1) { // + pause at end
             StartTime = glfwGetTime();
             TimeElapsed = 0.0;
         }
@@ -90,6 +98,5 @@ int main() {
 
         Simulator.Render(CurrentPose);
     }
-
     return 0;
 }

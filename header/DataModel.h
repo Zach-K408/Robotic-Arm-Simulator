@@ -12,7 +12,7 @@ enum class ElbowConfiguration {
 struct UserInput {
   double Xe;
   double Ye; //This is the vertical axis
-  double Ze;
+  double Ze;  
   double L0;
   double L1;
   double L2;

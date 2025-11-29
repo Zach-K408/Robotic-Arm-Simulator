@@ -1,7 +1,9 @@
-#ifndef INVERSE_KINEMATICS
-#define INVERSE_KINEMATICS
+#ifndef INVERSE_KINEMATICS_H
+#define INVERSE_KINEMATICS_H
 
 #include "DataModel.h"
+#include <cmath>
+#include <iostream>
 
 namespace InverseKinematics {
 
@@ -33,9 +35,7 @@ namespace InverseKinematics {
   
   class JointAngles {
     private:
-      
       WorkspaceConstraints WC;
-      double K1 = 0.0, K2 = 0.0;
     
     public:
       UserInput UI;
@@ -49,14 +49,14 @@ namespace InverseKinematics {
       * Arguments: Joint angles (Struct).
       * Returns: 0 if valid, otherwise 1 (Bool). 
       */
-      bool IsValid(Solution &S);
+      bool IsValid(const Solution &S);
       
       /*===========================================================================
       * Method: Computes joint angles Theta1 and Theta2.
       * Arguments: Elbow configuration (Enum).
       * Returns: Theta1 and Theta2 (Struct). 
       */
-      Solution Compute(enum ElbowConfiguration Position);
+      void Compute();
 
       /*===========================================================================
       * Method: Computes both elbow up and down solutions using the Compute()
@@ -66,8 +66,7 @@ namespace InverseKinematics {
       * Arguments: None.
       * Returns: None. 
       */
-      void Execute();
   };
-};
+}
 
 #endif
