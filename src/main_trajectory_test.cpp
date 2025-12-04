@@ -29,41 +29,57 @@ int main() {
     //-------------------------------
     //FOR TESTING WITH ANGLES IN DEG
     //-------------------------------
-        struct PoseTarget { double a, b, c; };
-        
-        // Start angle {angle[1], angle[1], angle[2]
-        PoseTarget StartAngle = { 0.0, 10, 170 }; 
-        
-        // End angle {angle[1], angle[1], angle[2]
-        PoseTarget EndAngle   = { 0.0, 90, 0 }; 
-
-        ArmConfig StartConfig = {{ StartAngle.a*M_PI/180, StartAngle.b*M_PI/180, StartAngle.c*M_PI/180 }};
-        ArmConfig EndConfig = {{ EndAngle.a*M_PI/180, EndAngle.b*M_PI/180, EndAngle.c*M_PI/180 }};
     
-    /*-------------------------------
-    FOR TESTING WITH ANGLES IN RAD
-    /-------------------------------
-        ArmConfig StartConfig = {{ 0.0 , 1.40, 0.5}};
-        ArmConfig EndConfig = {{ 1.57, 0.4, 2.4 }};
-    */
+    std::vector<PoseTargetDeg> TargetsDEG = {
+        { 0.0   , 10  , 20   },   // Start Position ([0], [1], [2]),
+        { 90    , 75  , 20   },
+        { 90    , 10  , 20   },
+        { 180   , 75  , 20   },
+        { 180   , 10  , 20   },
+        { 270   , 75  , 20   },
+        { 270   , 10  , 20   },
+        { 360   , 75  , 20   },
+        { 360   , 10  , 20   },
+        { 270   , 75  , 20   },
+        { 270   , 10  , 20   },
+        { 180   , 75  , 20   },
+        { 180   , 10  , 20   },
+        { 90    , 75  , 20   },
+        { 90    , 10  , 20   },
+        { 0.0   , 75  , 20   } // End Position
+    };
+    std::vector<ArmConfig> TargetsRAD(TargetsDEG.size());;
+    
+    for (int i = 0; i < TargetsDEG.size(); i++){
+        IK_Solver.S.Theta0 = TargetsDEG[i].a * M_PI/180; 
+        IK_Solver.S.Theta1 = TargetsDEG[i].b * M_PI/180; 
+        IK_Solver.S.Theta2 = TargetsDEG[i].c * M_PI/180;   
+        TargetsRAD[i] = {{IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2}};
+        std::cout << "From For main.cpp " << i << " (deg): " << IK_Solver.S.Theta0*180/M_PI << ", " << IK_Solver.S.Theta1*180/M_PI << ", " << IK_Solver.S.Theta2*180/M_PI << std::endl;
+    }
+
+    // initialize first and last config
+    ArmConfig StartConfig;
+    ArmConfig EndConfig = TargetsRAD[0]; 
 
     // Define duration and time step
-    double Duration = 0.2; // second
+    double Duration = 0.5;  // second
     double dt = 0.001;      // second
-
-    std::vector<Math::TrajectoryPoint> Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
+    
+    std::vector<Math::TrajectoryPoint> Path;
 
     std::cout << "Path Generated. Duration: " << Duration << " seconds @ " << 1.0/dt << "Hz." << std::endl;
     
+    // Check path for errors
+    //if (std::isnan(StartConfig.JointAngles[0]) || std::isnan(EndConfig.JointAngles[0])) {
+    //    std::cerr << "CRITICAL ERROR: IK Solver failed to find a valid START or END position." << std::endl;
+    //    return -1;
+    //}
     // Run simulation loop
     double StartTime = glfwGetTime();
     bool MovingForward = true;
-
-    // Check path for errors
-    if (std::isnan(StartConfig.JointAngles[0]) || std::isnan(EndConfig.JointAngles[0])) {
-        std::cerr << "CRITICAL ERROR: IK Solver failed to find a valid START or END position." << std::endl;
-        return -1;
-    }
+    int LoopSize = TargetsDEG.size()-1;
+    int LoopCount = 0;
 
     while (Simulator.IsOpen()) {
         double CurrentRealTime = glfwGetTime();
@@ -72,17 +88,24 @@ int main() {
         // Loop the animation
         if (TimeElapsed > Duration) {
             if (TimeElapsed > Duration + 0.01) {    // + pause at end
+                if (LoopCount == LoopSize){
+                    LoopCount = 0;
+                } else {
+                    LoopCount++;
+                }
 
-                //swap start and end points
-                ArmConfig temp = StartConfig;
+                // connect start and end points to loop
                 StartConfig = EndConfig;
-                EndConfig = temp;
-                MovingForward = !MovingForward;
+                EndConfig = TargetsRAD[LoopCount];
                 
                 // reset clock
                 StartTime = CurrentRealTime;
                 TimeElapsed = 0.0;
                 
+                // reset clock
+                StartTime = CurrentRealTime;
+                TimeElapsed = 0.0;
+                std::cout << "main.cpp: LoopCount: " << LoopCount << " && LoopSize: " << LoopSize << std::endl;
                 // generate new path
                 Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
             }
@@ -99,6 +122,5 @@ int main() {
         }
         Simulator.Render(CurrentPose);
     }
-
     return 0;
 }

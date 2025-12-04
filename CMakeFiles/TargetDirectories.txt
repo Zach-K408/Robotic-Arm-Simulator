@@ -1,0 +1,5 @@
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/CMakeFiles/RoboticArmSim.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/CMakeFiles/main_ik_test.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/CMakeFiles/TrajTest.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/CMakeFiles/edit_cache.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/CMakeFiles/rebuild_cache.dir

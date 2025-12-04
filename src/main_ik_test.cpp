@@ -10,10 +10,10 @@
 
 using namespace Mech524;
 
-// Fine the motion in cartesian coordinates
-    struct PoseTargetXYZ { double x, y, z; };
-
 int main() {
+    Graphics::Renderer Simulator;
+    if (!Simulator.Init()) return -1;
+    Math::TrajectoryGenerator Generator;
     InverseKinematics::JointAngles IK_Solver;
 
     // Configure Robot Dimensions
@@ -23,7 +23,7 @@ int main() {
 
     std::vector<PoseTargetXYZ> TargetsXYZ = {
         { 0.0, 2.15, 0.0 }, // Start Position (x, y, z)  y is UP
-        //{ 2.0, 0.15, 0.0 }  // End Position
+        { 2.0, 0.15, 0.0 }  // End Position
     };
 
     std::vector<ArmConfig> TargetsRAD(TargetsXYZ.size());;

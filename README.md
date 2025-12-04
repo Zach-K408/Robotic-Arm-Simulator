@@ -22,8 +22,8 @@
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW)
     - bash SetupEnv.sh
 2. To compile and run the simulation with IK + TrajGen + Render
-    - bash Run.sh
+    - bash run.sh
     To compile and run the simulation with Inverse Kinematics + Render only
-    - bash Run1.sh
+    - bash run1.sh
     To compile and run the simulation with Trajectory Generation + Render only
-    - bash Run2.sh
+    - bash run2.sh

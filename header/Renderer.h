@@ -1,7 +1,13 @@
-// Renderer.h
-// Handles drawing of the robotic arm using OpenGL
+/******************************************************************************
+* File: Renderer.h
+* Purpose: OpenGL Rendering Engine.
+* Description: Handles window creation, shader compilation, STL loading, 
+* and the main rendering loop for the robot arm.
+******************************************************************************/
 
 #pragma once
+
+/*********************************** INCLUDES ********************************/
 #include <glad/glad.h> 
 #include <GLFW/glfw3.h>
 #include <vector>
@@ -11,63 +17,92 @@
 #include <sstream> 
 #include "../header/Utils.h"
 
+/******************************* OBJECT DEFINITIONS **************************/
+
 namespace Mech524   {
-namespace Graphics  {
+    namespace Graphics  {
+        
+        // Struct representing a single link mesh and its properties
+        struct RobotPart{
+            unsigned int VAO;   // Vertex Array Object ID
+            int VertexCount;    // Number of vertices in the mesh
+            float Length;       // Physical length of link
+            bool IsActive;      // Render state
+        };
 
-struct RobotPart{
-    unsigned int VAO;
-    int VertexCount;
-    float Length;
-    bool IsActive;
-};
+        class Renderer{
+        public:
+            Renderer();
+            ~Renderer();
 
-class Renderer{
-public:
-    Renderer();
-    ~Renderer();
+            /*===========================================================================
+            * Method: Initializes GLFW, GLAD, and creates the window.
+            * Arguments: None.
+            * Returns: True if successful, False otherwise. 
+            */
+            bool Init();
 
-    // Initializes GLFW, creates window, loads shaders, loads OpenGL with GLAD
-    bool Init();
+            /*===========================================================================
+            * Method: Renders a single frame based on the current robot pose.
+            * Arguments: CurrentPose (ArmConfig).
+            * Returns: None. 
+            */
+            void Render(const ArmConfig& CurrentPose);
 
-    // loop: clears screen and pools events
-    // Will return false if the user closes the window
-    void Render(const ArmConfig& CurrentPose);
+            /*===========================================================================
+            * Method: Checks if the window close flag has been set.
+            * Arguments: None.
+            * Returns: True if window is open. 
+            */
+            bool IsOpen();
 
-    //Check if user closed the window
-    bool IsOpen();
+            /*===========================================================================
+            * Method: Cleans up OpenGL resources and terminates GLFW.
+            * Arguments: None.
+            * Returns: None. 
+            */
+            void Close();
 
-    //Clean up memory when closing
-    void Close();
+            /*===========================================================================
+            * Method: Configures a specific link with an STL file and length.
+            * Arguments: ID (Index), FileName (String), Length (Float).
+            * Returns: None. 
+            */
+            void SetupLink(int ID, std::string FileName, float Length);
 
-    // Configuration for the arm
-    void SetupLink(int ID, std::string FileName, float Length);
+        private:
+            GLFWwindow* MWindow;
+            const int WindowWidth = 1200;
+            const int WindowHeight = 720;
+            unsigned int ShaderProgram;         // ID of the compiled shader
+            std::vector<RobotPart> Parts;
 
-private:
-    GLFWwindow* MWindow;
-    const int WindowWidth = 1200;
-    const int WindowHeight = 720;
+            // Variables for FPS calculation
+            double LastTime;
+            int NbFrames;
 
-    unsigned int ShaderProgram;     // ID of the compiled shader
+            // Internal helper functions
+            void CompileShaders();
+            // Used to print Shader errors
+            void CheckCompileErrors(unsigned int Shader, std::string type);
+            // Function to load STL files in ASCII
+            std::vector<float> LoadSTL(const std::string& FileName);
 
-    std::vector<RobotPart> Parts;
-
-    // Variables for fps
-    double LastTime;
-    int NbFrames;
-
-    void CompileShaders();
-    // Function to print Shader errors
-    void CheckCompileErrors(unsigned int Shader, std::string type);
-
-    // Function to load STL files in ASCII
-    std::vector<float> LoadSTL(const std::string& FileName);
-
-    unsigned int DebugVAO, DebugVBO; 
-    
-    void SetupDebugAxes();
-    void DrawDebugAxes(const glm::mat4& ModelMatrix); 
-    
-
-};
-} // namespace Graphics
+            // Debugging helpers
+            unsigned int DebugVAO, DebugVBO; 
+            /*===========================================================================
+            * Method: Generates the VBO/VAO for the debug axes (called once in Init).
+            * Arguments: None.
+            * Returns: None. 
+            */
+            void SetupDebugAxes();
+            
+            /*===========================================================================
+            * Method: Draws RGB debug axes at the origin of a specific model matrix.
+            * Arguments: Model Matrix, View Matrix, Projection Matrix.
+            * Returns: None. 
+            */
+            void DrawDebugAxes(const glm::mat4& ModelMatrix, const glm::mat4& View, const glm::mat4& Projection); 
+        };
+    } // namespace Graphics
 } // namespace Mech524

@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/TrajTest.dir/src/main_trajectory_test.cpp.o CMakeFiles/TrajTest.dir/src/Graphics/Renderer.cpp.o CMakeFiles/TrajTest.dir/src/Math/InverseKinematics.cpp.o CMakeFiles/TrajTest.dir/src/Math/Trajectory.cpp.o CMakeFiles/TrajTest.dir/src/glad.c.o -o TrajTest  /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 /usr/lib/x86_64-linux-gnu/libGL.so -ldl 
