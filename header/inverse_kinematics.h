@@ -1,49 +1,53 @@
 #ifndef INVERSE_KINEMATICS
 #define INVERSE_KINEMATICS
 
-#include "../header/data_model.h"
+/*********************************** INCLUDES ********************************/
+#include "../header/model.h"
 
+/******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {
 
   class Workspace {
     private:
-      UserInput UI;
-      WorkspaceConstraints WC;
+      Model &model;
+      Parameters &P = model.GetParameters();
+      WorkspaceConstraints &WC = model.GetConstraints();
       bool IsReachable;
-      double EndEffector;
-      double LengthXZ;
+      double DistanceXYZ;
+      double DistanceXZ;
 
     public:
       
-      // Default constructor
-      Workspace();
+      // Creates Workspace object and intializes member variables.
+      Workspace(Model &m) : model(m) {};
       
-      // Stores length of position vector from the origin to the end-effector.
-      void PositionLength();
+      // Stores distance to end-effector from origin (base).
+      void Distance();
 
-      // Checks if end-effector position is within workspace.
+      // Verifies whether the end-effector position is within workspace.
       bool Validate();
 
-      // Getter function.
-      double GetLength();
+      // Gets distance to end-effector projected onto XZ plane.
+      double GetDistance();
   };
   
   class JointAngles {
     private:
-      UserInput UI;
-      WorkspaceConstraints WC;
-      Solution S;
+      Model &model;
+      Parameters &P = model.GetParameters();
+      WorkspaceConstraints &WC = model.GetConstraints();
+      Solution &S = model.GetSolution();
       double K1, K2;
     
     public:
-      // default constructor
-      JointAngles();
+      // Creates JointAngles object and intializes member variables.
+      JointAngles(Model &m);
       
       // Checks if Theta1 is within range of workspace.
-      bool IsValid(Solution &S);
+      bool IsValid(Solution &J);
       
       // Computes joint angles Theta1 and Theta2.
-      Solution Compute(enum ElbowConfiguration Position);
+      Solution Compute(ElbowConfiguration E);
 
       // Computes both elbow up and down solutions using the Compute() method.
       void Execute();
