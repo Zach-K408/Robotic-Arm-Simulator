@@ -153,6 +153,54 @@ app.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/app.cpp.s
 .PHONY : app.cpp.s
 
+imgui/backends/imgui_impl_glfw.o: imgui/backends/imgui_impl_glfw.cpp.o
+.PHONY : imgui/backends/imgui_impl_glfw.o
+
+# target to build an object file
+imgui/backends/imgui_impl_glfw.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_glfw.cpp.o
+.PHONY : imgui/backends/imgui_impl_glfw.cpp.o
+
+imgui/backends/imgui_impl_glfw.i: imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : imgui/backends/imgui_impl_glfw.i
+
+# target to preprocess a source file
+imgui/backends/imgui_impl_glfw.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_glfw.cpp.i
+.PHONY : imgui/backends/imgui_impl_glfw.cpp.i
+
+imgui/backends/imgui_impl_glfw.s: imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : imgui/backends/imgui_impl_glfw.s
+
+# target to generate assembly for a file
+imgui/backends/imgui_impl_glfw.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_glfw.cpp.s
+.PHONY : imgui/backends/imgui_impl_glfw.cpp.s
+
+imgui/backends/imgui_impl_opengl3.o: imgui/backends/imgui_impl_opengl3.cpp.o
+.PHONY : imgui/backends/imgui_impl_opengl3.o
+
+# target to build an object file
+imgui/backends/imgui_impl_opengl3.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_opengl3.cpp.o
+.PHONY : imgui/backends/imgui_impl_opengl3.cpp.o
+
+imgui/backends/imgui_impl_opengl3.i: imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : imgui/backends/imgui_impl_opengl3.i
+
+# target to preprocess a source file
+imgui/backends/imgui_impl_opengl3.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_opengl3.cpp.i
+.PHONY : imgui/backends/imgui_impl_opengl3.cpp.i
+
+imgui/backends/imgui_impl_opengl3.s: imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : imgui/backends/imgui_impl_opengl3.s
+
+# target to generate assembly for a file
+imgui/backends/imgui_impl_opengl3.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/backends/imgui_impl_opengl3.cpp.s
+.PHONY : imgui/backends/imgui_impl_opengl3.cpp.s
+
 imgui/imgui.o: imgui/imgui.cpp.o
 .PHONY : imgui/imgui.o
 
@@ -177,30 +225,6 @@ imgui/imgui.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui.cpp.s
 .PHONY : imgui/imgui.cpp.s
 
-imgui/imgui_demo.o: imgui/imgui_demo.cpp.o
-.PHONY : imgui/imgui_demo.o
-
-# target to build an object file
-imgui/imgui_demo.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_demo.cpp.o
-.PHONY : imgui/imgui_demo.cpp.o
-
-imgui/imgui_demo.i: imgui/imgui_demo.cpp.i
-.PHONY : imgui/imgui_demo.i
-
-# target to preprocess a source file
-imgui/imgui_demo.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_demo.cpp.i
-.PHONY : imgui/imgui_demo.cpp.i
-
-imgui/imgui_demo.s: imgui/imgui_demo.cpp.s
-.PHONY : imgui/imgui_demo.s
-
-# target to generate assembly for a file
-imgui/imgui_demo.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_demo.cpp.s
-.PHONY : imgui/imgui_demo.cpp.s
-
 imgui/imgui_draw.o: imgui/imgui_draw.cpp.o
 .PHONY : imgui/imgui_draw.o
 
@@ -224,54 +248,6 @@ imgui/imgui_draw.s: imgui/imgui_draw.cpp.s
 imgui/imgui_draw.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_draw.cpp.s
 .PHONY : imgui/imgui_draw.cpp.s
-
-imgui/imgui_impl_glfw.o: imgui/imgui_impl_glfw.cpp.o
-.PHONY : imgui/imgui_impl_glfw.o
-
-# target to build an object file
-imgui/imgui_impl_glfw.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_glfw.cpp.o
-.PHONY : imgui/imgui_impl_glfw.cpp.o
-
-imgui/imgui_impl_glfw.i: imgui/imgui_impl_glfw.cpp.i
-.PHONY : imgui/imgui_impl_glfw.i
-
-# target to preprocess a source file
-imgui/imgui_impl_glfw.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_glfw.cpp.i
-.PHONY : imgui/imgui_impl_glfw.cpp.i
-
-imgui/imgui_impl_glfw.s: imgui/imgui_impl_glfw.cpp.s
-.PHONY : imgui/imgui_impl_glfw.s
-
-# target to generate assembly for a file
-imgui/imgui_impl_glfw.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_glfw.cpp.s
-.PHONY : imgui/imgui_impl_glfw.cpp.s
-
-imgui/imgui_impl_opengl3.o: imgui/imgui_impl_opengl3.cpp.o
-.PHONY : imgui/imgui_impl_opengl3.o
-
-# target to build an object file
-imgui/imgui_impl_opengl3.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_opengl3.cpp.o
-.PHONY : imgui/imgui_impl_opengl3.cpp.o
-
-imgui/imgui_impl_opengl3.i: imgui/imgui_impl_opengl3.cpp.i
-.PHONY : imgui/imgui_impl_opengl3.i
-
-# target to preprocess a source file
-imgui/imgui_impl_opengl3.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_opengl3.cpp.i
-.PHONY : imgui/imgui_impl_opengl3.cpp.i
-
-imgui/imgui_impl_opengl3.s: imgui/imgui_impl_opengl3.cpp.s
-.PHONY : imgui/imgui_impl_opengl3.s
-
-# target to generate assembly for a file
-imgui/imgui_impl_opengl3.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_impl_opengl3.cpp.s
-.PHONY : imgui/imgui_impl_opengl3.cpp.s
 
 imgui/imgui_tables.o: imgui/imgui_tables.cpp.o
 .PHONY : imgui/imgui_tables.o
@@ -321,6 +297,30 @@ imgui/imgui_widgets.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/imgui/imgui_widgets.cpp.s
 .PHONY : imgui/imgui_widgets.cpp.s
 
+src/model.o: src/model.cpp.o
+.PHONY : src/model.o
+
+# target to build an object file
+src/model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/src/model.cpp.o
+.PHONY : src/model.cpp.o
+
+src/model.i: src/model.cpp.i
+.PHONY : src/model.i
+
+# target to preprocess a source file
+src/model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/src/model.cpp.i
+.PHONY : src/model.cpp.i
+
+src/model.s: src/model.cpp.s
+.PHONY : src/model.s
+
+# target to generate assembly for a file
+src/model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/src/model.cpp.s
+.PHONY : src/model.cpp.s
+
 src/user_input.o: src/user_input.cpp.o
 .PHONY : src/user_input.o
 
@@ -357,27 +357,27 @@ help:
 	@echo "... app.o"
 	@echo "... app.i"
 	@echo "... app.s"
+	@echo "... imgui/backends/imgui_impl_glfw.o"
+	@echo "... imgui/backends/imgui_impl_glfw.i"
+	@echo "... imgui/backends/imgui_impl_glfw.s"
+	@echo "... imgui/backends/imgui_impl_opengl3.o"
+	@echo "... imgui/backends/imgui_impl_opengl3.i"
+	@echo "... imgui/backends/imgui_impl_opengl3.s"
 	@echo "... imgui/imgui.o"
 	@echo "... imgui/imgui.i"
 	@echo "... imgui/imgui.s"
-	@echo "... imgui/imgui_demo.o"
-	@echo "... imgui/imgui_demo.i"
-	@echo "... imgui/imgui_demo.s"
 	@echo "... imgui/imgui_draw.o"
 	@echo "... imgui/imgui_draw.i"
 	@echo "... imgui/imgui_draw.s"
-	@echo "... imgui/imgui_impl_glfw.o"
-	@echo "... imgui/imgui_impl_glfw.i"
-	@echo "... imgui/imgui_impl_glfw.s"
-	@echo "... imgui/imgui_impl_opengl3.o"
-	@echo "... imgui/imgui_impl_opengl3.i"
-	@echo "... imgui/imgui_impl_opengl3.s"
 	@echo "... imgui/imgui_tables.o"
 	@echo "... imgui/imgui_tables.i"
 	@echo "... imgui/imgui_tables.s"
 	@echo "... imgui/imgui_widgets.o"
 	@echo "... imgui/imgui_widgets.i"
 	@echo "... imgui/imgui_widgets.s"
+	@echo "... src/model.o"
+	@echo "... src/model.i"
+	@echo "... src/model.s"
 	@echo "... src/user_input.o"
 	@echo "... src/user_input.i"
 	@echo "... src/user_input.s"
