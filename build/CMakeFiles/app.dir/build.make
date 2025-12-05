@@ -222,6 +222,9 @@ app: CMakeFiles/app.dir/imgui/backends/imgui_impl_opengl3.cpp.o
 app: CMakeFiles/app.dir/build.make
 app: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
 app: /usr/lib/x86_64-linux-gnu/libGL.so
+app: /usr/lib/x86_64-linux-gnu/libgtest.a
+app: /usr/lib/x86_64-linux-gnu/libgtest_main.a
+app: /usr/lib/x86_64-linux-gnu/libgtest.a
 app: CMakeFiles/app.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable app"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=$(VERBOSE)
