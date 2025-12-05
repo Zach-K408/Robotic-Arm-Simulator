@@ -19,7 +19,7 @@ namespace InverseKinematics {
     public:
       
       // Creates Workspace object and intializes member variables.
-      Workspace(Model &m) : model(m) {};
+      Workspace(Model &m);
       
       // Stores distance to end-effector from origin (base).
       void Distance();

@@ -7,7 +7,3 @@ The workspace class defines the reachable X,Y,Z positions of the end-effector, a
 
 Note: It is assumed that link 1 (L1) is greater than link 2 (L2) or else the second link can collide with the base.
 
-
-
-
-
