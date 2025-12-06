@@ -124,6 +124,9 @@ test: CMakeFiles/test.dir/src/unit_test.cpp.o
 test: CMakeFiles/test.dir/src/inverse_kinematics.cpp.o
 test: CMakeFiles/test.dir/src/model.cpp.o
 test: CMakeFiles/test.dir/build.make
+test: /usr/lib/x86_64-linux-gnu/libgtest.a
+test: /usr/lib/x86_64-linux-gnu/libgtest_main.a
+test: /usr/lib/x86_64-linux-gnu/libgtest.a
 test: CMakeFiles/test.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable test"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test.dir/link.txt --verbose=$(VERBOSE)

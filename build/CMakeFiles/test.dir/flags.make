@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I"/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/C:/msys64/mingw64/include"
 
-CXX_FLAGS = -std=c++17
+CXX_FLAGS = -DGTEST_HAS_PTHREAD=1 -std=c++17
 

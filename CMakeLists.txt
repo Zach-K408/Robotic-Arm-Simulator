@@ -32,3 +32,9 @@ GTest::gtest
 GTest::gtest_main
 pthread
 )
+
+target_link_libraries(test PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    pthread
+)
