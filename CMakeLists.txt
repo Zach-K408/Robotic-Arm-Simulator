@@ -1,35 +1,34 @@
 cmake_minimum_required(VERSION 3.10)
-project(RoboticArmSim)
+project(robotic_arm_simulator_ LANGUAGES CXX) 
 
-# Setup C++ Standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# External Libraries (OpenGL and GLFW)
-# Both need to be installed locally
-find_package(OpenGL REQUIRED)
-find_package(glfw3 3.3 REQUIRED)
+include_directories("C:/msys64/mingw64/include")
 
-# Include Directories
-include_directories(
-    ${PROJECT_SOURCE_DIR}/src
-    ${PROJECT_SOURCE_DIR}/include
-    ${PROJECT_SOURCE_DIR}/assets
+link_directories("C:/msys64/mingw64/lib")
+
+add_executable(main
+    src/main.cpp
+    src/inverse_kinematics.cpp
+    src/model.cpp
 )
 
-# Gather all source files
-file(GLOB_RECURSE SOURCE "src/*.cpp")
+add_executable(test
+    src/unit_test.cpp
+    src/inverse_kinematics.cpp
+    src/model.cpp
+)
 
-# Add ImGui source files
-set(IMGUI_DIR "${PROJECT_SOURCE_DIR}/include/imgui")
-file(GLOB IMGUI_SOURCES "${IMGUI_DIR}/*.cpp" "${IMGUI_DIR}/backends/*.cpp")
+# --------------------------------- Linux -------------------------------------
 
-# Create the executable
-add_executable(RoboticArmSim ${SOURCE} ${IMGUI_SOURCES})
+find_package(GTest REQUIRED)
 
-#Link libraries
-target_link_libraries(RoboticArmSim
-    PUBLIC
-    glfw
-    OpenGL::GL
+target_include_directories(main PRIVATE)
+
+target_link_libraries(main PRIVATE
+GTest::gtest
+GTest::gtest_main
+pthread
 )
