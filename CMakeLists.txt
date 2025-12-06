@@ -23,65 +23,17 @@ add_executable(app
     imgui/backends/imgui_impl_opengl3.cpp
 )
 
-# --------------------------------- Linux -------------------------------------
-if (UNIX AND NOT APPLE)
-  
-  find_package(glfw3 REQUIRED)
-  find_package(OpenGL REQUIRED)
-  find_package(GTest REQUIRED)
+find_package(glfw3 REQUIRED)
+find_package(OpenGL REQUIRED)
+find_package(GTest REQUIRED)
 
-  target_include_directories(app PRIVATE
-    usr/include/GLFW
-  )
+target_include_directories(app PRIVATE
+usr/include/GLFW
+)
 
-  target_link_libraries(app PRIVATE
-    glfw
-    OpenGL::GL
-    GTest::gtest GTest::gtest_main pthread
-  )
+target_link_libraries(app PRIVATE
+glfw
+OpenGL::GL
+GTest::gtest GTest::gtest_main pthread
+)
 
-# -------------------------- Windows (MinGW-w64) ------------------------------
-elseif (WIN32 AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-
-  set(GLFW_ROOT "C:/GLFW/glfw-3.4.bin.WIN64")
-
-  target_include_directories(app PRIVATE
-    ${GLFW_ROOT}/include
-  )
-
-  target_link_directories(app PRIVATE
-    ${GLFW_ROOT}/lib-mingw-w64
-  )
-
-  target_link_libraries(app
-    ${GLFW_ROOT}/lib-mingw-w64/libglfw3.a          
-    opengl32       
-  )
-
-# -------------------------------- MacOS --------------------------------------
-elseif(APPLE)
-
-  find_library(COCOA_LIBRARY Cocoa)
-  find_library(IOKIT_LIBRARY IOKit)
-  find_library(COREVIDEO_LIBRARY CoreVideo)
-  find_library(OPENGL_LIBRARY OpenGL)
-
-  set(GLFW_ROOT "/opt/homebrew")
-
-  target_include_directories(app PRIVATE
-    ${GLFW_ROOT}/include
-  )
-
-  target_link_directories(app PRIVATE
-    ${GLFW_ROOT}/lib
-  )
-
-  target_link_libraries(app
-    glfw
-    ${COCOA_LIBRARY}
-    ${IOKIT_LIBRARY}
-    ${COREVIDEO_LIBRARY}
-    ${OPENGL_LIBRARY}
-  )
-
-endif()
