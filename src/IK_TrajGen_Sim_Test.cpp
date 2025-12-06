@@ -1,9 +1,9 @@
 /******************************************************************************
-* File:         main.cpp
+* File:         IK_TrajGen_Sim_Test.cpp
 * Purpose:      Entry point for the Robotic Arm Simulator.
 * Description:  Sets up the simulation environment, defines Cartesian targets,
 *               solves Inverse Kinematics, generates trajectories, and runs
-*                   the main rendering loop.
+*               the main rendering loop.
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
@@ -50,14 +50,14 @@ int main() {
 
     // Define Waypoints in Cartesian Targets, (x, y, z)
     std::vector<PoseTargetXYZ> TargetsXYZ = {
-        { 0.0   , 2.15  , 0.0   }, // Start Position 
-        { 2.0   , 0.15  , 0.0   },  
-        { 0.0   , 2.15  , 0.0   },
-        { 0.0   , 0.15  , 2.0   },
-        { 0.0   , 2.15  , 0.0   },
-        { -2.0  , 0.15  , 0.0   },
-        { 0.0   , 2.15  , 0.0   },
-        { 0.0   , 0.15  , -2.0  }  // End Position
+        { 0.0   , 2.0  , 0.0   }, // Start Position 
+        { 2.0   , 0.0  , 0.0   },  
+        { 0.0   , 2.0  , 0.0   },
+        { 0.0   , 0.0  , 2.0   },
+        { 0.0   , 2.0  , 0.0   },
+        { -2.0  , 0.0  , 0.0   },
+        { 0.0   , 2.0  , 0.0   },
+        { 0.0   , 0.0  , -2.0  }  // End Position
     };
     
     std::vector<ArmConfig> TargetsRAD(TargetsXYZ.size());

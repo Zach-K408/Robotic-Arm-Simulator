@@ -1,4 +1,4 @@
-#include "../header/model.h" // Ensure path matches your folder structure
+#include "Model.h" // Ensure path matches your folder structure
 #include <cmath>
 #include <algorithm>
 

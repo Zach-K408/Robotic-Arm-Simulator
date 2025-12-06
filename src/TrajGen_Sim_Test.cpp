@@ -17,12 +17,13 @@ int main() {
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
 
-    // 1. Create Model
+    // Create Model
     Model RobotModel;
-    // 2. Initialize Solver with Model
+
+    // Initialize Solver with Model
     JointAngles IK_Solver(RobotModel);
     
-    // 3. Get Parameters reference
+    // Get Parameters reference
     auto& Params = RobotModel.GetParameters();
 
     // Configure Robot Dimensions
@@ -35,9 +36,7 @@ int main() {
     Simulator.SetupLink(1, "Link.stl", Params.L1);
     Simulator.SetupLink(2, "Link.stl", Params.L2);
 
-    //-------------------------------
     // FOR TESTING WITH ANGLES IN DEG
-    //-------------------------------
     
     std::vector<PoseTargetDeg> TargetsDEG = {
         { 0.0   , 10   , 20   },   // Start Position ([0], [1], [2]),

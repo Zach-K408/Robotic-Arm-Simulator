@@ -1,0 +1,7 @@
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/IK_TrajGen_Sim_Test.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/IK_Test.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/TrajGen_Sim_Test.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/run_tests.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/test.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/edit_cache.dir
+/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles/rebuild_cache.dir

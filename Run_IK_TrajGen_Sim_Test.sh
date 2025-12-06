@@ -18,8 +18,8 @@ make -j$(nproc)
 
 # Check if compile succeeded
 if [ $? -eq 0 ]; then
-  echo "=== Build Successful. Launching RoboticArmSim... ==="
-  ./RoboticArmSim
+  echo "=== Build Successful. Launching IK_TrajGen_Sim_Test... ==="
+  ./IK_TrajGen_Sim_Test
 else
   echo "=== Build Failed! Check errors above. ==="
 fi
