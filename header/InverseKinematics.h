@@ -1,8 +1,8 @@
-#ifndef INVERSE_KINEMATICS_H
-#define INVERSE_KINEMATICS_H
+#ifndef INVERSEKINEMATICS_H
+#define INVERSEKINEMATICS_H
 
 /*********************************** INCLUDES ********************************/
-#include "../header/model.h"
+#include "Model.h"
 
 /******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {

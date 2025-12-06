@@ -19,22 +19,23 @@ Note: It is assumed that link 1 (L1) is greater than link 2 (L2) or else the sec
 - Max line length of 80 characters.
 - Header for include statements, class and function definitions. 
 
-# How to Compile and Run both programs Using CMakeList
+# How to Compile the programs Using CMakeList
 1. Open Git bash in the prject folder
-2. Go to build folder: type "cd build"
-3. Configure the project: type "cmake .."
-4. Compile the code: type "make"
-5. To run the program:
-    - OpenGL Simulator: "./RoboticArmSim"
+2. Go to build folder:
+    - cd build
+3. Configure the project:
+    - cmake ..
+4. Compile the code:
+    - make
 
 # How to install CMake & OpenGL and run the simulator
-1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW)
+1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
     - bash SetupEnv.sh
-2. To compile and run the simulation with IK + TrajGen + Render
+2. To compile and run the simulation with IK + TrajGen + Render:
     - bash run.sh
-    To compile and run the simulation with Inverse Kinematics + Render only
+    To compile and run the simulation with Inverse Kinematics + Render only:
     - bash run1.sh
-    To compile and run the simulation with Trajectory Generation + Render only
+    To compile and run the simulation with Trajectory Generation + Render only:
     - bash run2.sh
 
 

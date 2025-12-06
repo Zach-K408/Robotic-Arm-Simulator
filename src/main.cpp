@@ -1,9 +1,9 @@
 /******************************************************************************
-* File: main.cpp
-* Purpose: Entry point for the Robotic Arm Simulator.
-* Description: Sets up the simulation environment, defines Cartesian targets,
-* solves Inverse Kinematics, generates trajectories, and runs
-* the main rendering loop.
+* File:         main.cpp
+* Purpose:      Entry point for the Robotic Arm Simulator.
+* Description:  Sets up the simulation environment, defines Cartesian targets,
+*               solves Inverse Kinematics, generates trajectories, and runs
+*                   the main rendering loop.
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
@@ -11,38 +11,44 @@
 #include <iostream>
 #include <vector>
 #include <cmath> 
-#include "../header/Renderer.h"
-#include "../header/DataModel.h"
-#include "../header/InverseKinematics.h"
-#include "../header/Utils.h"
-#include "../header/Trajectory.h"
+#include "Renderer.h"
+#include "Model.h"
+#include "InverseKinematics.h"
+#include "Utils.h"
+#include "Trajectory.h"
 
 using namespace Mech524;
-
-/******************************* OBJECT DEFINITIONS **************************/
-
-// Target position in terms of Cartesian coordinates
-    //struct PoseTargetXYZ { double x, y, z; };
+using namespace InverseKinematics;
 
 /********************************** MAIN *************************************/
+
 int main() {
+
     // Initialize Graphics and Kinematics Modules
     Graphics::Renderer Simulator;
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
-    InverseKinematics::JointAngles IK_Solver;
+
+    // Create Model
+    Model RobotModel;
+
+    // Initialize Solver
+    JointAngles IK_Solver(RobotModel);
+    
+    // Get Parameters Accessor
+    auto& Params = RobotModel.GetParameters();
 
     // Configure Robot Dimensions
-    IK_Solver.UI.L0 = 0.15; // Base Height Offset
-    IK_Solver.UI.L1 = 1.0;  // Link 1 Length
-    IK_Solver.UI.L2 = 1.0;  // Link 2 Length
+    Params.L0 = 0.15; // Base Height Offset
+    Params.L1 = 1.0;  // Link 1 Length
+    Params.L2 = 1.0;  // Link 2 Length
 
     // Configure Renderer Links (Map geometry to Links)
-    Simulator.SetupLink(0, "Base.stl", IK_Solver.UI.L0);
-    Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
-    Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);
+    Simulator.SetupLink(0, "Base.stl", Params.L0);
+    Simulator.SetupLink(1, "Link.stl", Params.L1);
+    Simulator.SetupLink(2, "Link.stl", Params.L2);
 
-    // Define Waypoints in Cartesian Targets, (x, y, z) and y is vertical
+    // Define Waypoints in Cartesian Targets, (x, y, z)
     std::vector<PoseTargetXYZ> TargetsXYZ = {
         { 0.0   , 2.15  , 0.0   }, // Start Position 
         { 2.0   , 0.15  , 0.0   },  
@@ -54,26 +60,33 @@ int main() {
         { 0.0   , 0.15  , -2.0  }  // End Position
     };
     
-    std::vector<ArmConfig> TargetsRAD(TargetsXYZ.size());;
+    std::vector<ArmConfig> TargetsRAD(TargetsXYZ.size());
     
-    // std::cout << "from main.cpp (x, y, z): " << TargetsXYZ[0].x << ", " << TargetsXYZ[0].y << ", " << TargetsXYZ[0].z << std::endl;
-    // std::cout << "from main.cpp (x, y, z): " << TargetsXYZ[1].x << ", " << TargetsXYZ[1].y << ", " << TargetsXYZ[1].z << std::endl;
-
     // Solve Inverse Kinematic
-    IK_Solver.UI.Position = ElbowConfiguration::Up;
+    Params.Position = ElbowConfiguration::Up;
 
     for (int i = 0; i < TargetsXYZ.size(); i++){
-        IK_Solver.UI.Xe = TargetsXYZ[i].x; 
-        IK_Solver.UI.Ye = TargetsXYZ[i].y; 
-        IK_Solver.UI.Ze = TargetsXYZ[i].z;   
-        IK_Solver.Compute();
-        TargetsRAD[i] = {{IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2}};
+        // Update Model Parameters
+        Params.Xe = TargetsXYZ[i].x; 
+        Params.Ye = TargetsXYZ[i].y; 
+        Params.Ze = TargetsXYZ[i].z;   
+        
+        // Execute Solver
+        IK_Solver.Execute();
+        
+        // Get Solution
+        auto& Sol = RobotModel.GetSolution();
+
+        TargetsRAD[i] = {{Sol.Theta0, Sol.Theta1, Sol.Theta2}};
+        
         // Debug output for solved angles
-        std::cout << "From For main.cpp " << i << " (deg): " << IK_Solver.S.Theta0*180/M_PI << ", " << IK_Solver.S.Theta1*180/M_PI << ", " << IK_Solver.S.Theta2*180/M_PI << std::endl;
+        std::cout << "Target " << i << " (deg): " 
+                  << Sol.Theta0*180/M_PI << ", " 
+                  << Sol.Theta1*180/M_PI << ", " 
+                  << Sol.Theta2*180/M_PI << std::endl;
     }
 
     // Simulation Loop Setup
-    // Initialize First Step
     ArmConfig StartConfig = TargetsRAD[0];
     ArmConfig EndConfig = TargetsRAD[1];
    
@@ -82,6 +95,9 @@ int main() {
     double dt = 0.001;      // seconds
 
     std::vector<Math::TrajectoryPoint> Path;
+
+    // Initial Path
+    Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
 
     std::cout << "Path Generated. Duration: " << Duration << " seconds @ " << 1.0/dt << "Hz." << std::endl;
     
@@ -93,9 +109,8 @@ int main() {
 
     // Run simulation loop
     double StartTime = glfwGetTime();
-    bool MovingForward = true;
-    int LoopSize = TargetsXYZ.size() - 1;
-    int LoopCount = 0;      // Current Target Index
+    int LoopSize = TargetsXYZ.size();
+    int LoopCount = 1;                  // Start moving to index 1
 
     while (Simulator.IsOpen()) {
         double CurrentRealTime = glfwGetTime();
@@ -103,24 +118,22 @@ int main() {
 
         // Loop the animation
         if (TimeElapsed > Duration) {       
-            if (TimeElapsed > Duration + 0){    // + pause at end
+            if (TimeElapsed > Duration + 0.1){    // + pause at end
                 
-                // Reset loop if we exceed the number of targets
-                if (LoopCount == LoopSize){
+                // Logic to cycle through targets
+                LoopCount++;
+                if (LoopCount >= LoopSize){
                     LoopCount = 0;
-                } else {
-                    LoopCount++;
                 }
               
                 // connect start and end points to loop
                 StartConfig = EndConfig;
                 EndConfig = TargetsRAD[LoopCount];
-                MovingForward = !MovingForward;
 
                 // reset clock
                 StartTime = CurrentRealTime;
                 TimeElapsed = 0.0;
-                std::cout << "main.cpp: LoopCount: " << LoopCount << " && LoopSize: " << LoopSize << std::endl;
+                std::cout << "Moving to Target: " << LoopCount << std::endl;
 
                 // generate new path
                 Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
@@ -136,7 +149,6 @@ int main() {
         } else {
             CurrentPose = EndConfig; 
         }
-
         Simulator.Render(CurrentPose);
     }
     return 0;

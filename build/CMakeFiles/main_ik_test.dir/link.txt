@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/main_ik_test.dir/src/main_ik_test.cpp.o CMakeFiles/main_ik_test.dir/src/Graphics/Renderer.cpp.o CMakeFiles/main_ik_test.dir/src/Math/InverseKinematics.cpp.o CMakeFiles/main_ik_test.dir/src/Math/Trajectory.cpp.o CMakeFiles/main_ik_test.dir/src/glad.c.o -o main_ik_test  /usr/lib/x86_64-linux-gnu/libglfw.so.3.3 /usr/lib/x86_64-linux-gnu/libGL.so -ldl 

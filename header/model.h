@@ -1,9 +1,11 @@
 #ifndef MODEL_H
 #define MODEL_H
+
 #define _USE_MATH_DEFINES
 #include <cmath>
+#include <algorithm> // for std::abs
 
-// forward declaration of Model class (so WorkspaceConstraints can use model)
+// Forward declaration
 class Model;
 
 // Encodes the elbow up configuration as "Up" and elbow down as "Down".
@@ -14,50 +16,53 @@ enum class ElbowConfiguration {
 
 // Stores the parameters used in the model.
 struct Parameters {
-  double Xe = 2;
-  double Ye = 0;
-  double Ze = 2;
-  float SimTime = 5;
-  double L1 = 2;
-  double L2 = 1.5;
-  ElbowConfiguration Position = ElbowConfiguration::Up;
+    double Xe;
+    double Ye; // Vertical axis
+    double Ze;
+    double L0; 
+    double L1;
+    double L2;
+    float SimTime = 5.0;
+    ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 
 // Stores the planar constraints of the model.
 struct WorkspaceConstraints {
-  double OuterRadius = 0;
-  double InnerRadius = 0;
-  double MaxTheta1 = M_PI;
-  double MinTheta1 = 0;
+    double OuterRadius;
+    double InnerRadius;
+    double MaxTheta1 = M_PI;
+    double MinTheta1 = 0;
 
-  WorkspaceConstraints() = default;
+    WorkspaceConstraints() = default;
+    
+    // Declaration for the constructor defined in Model.cpp
+    WorkspaceConstraints(Model &model);
 
-  WorkspaceConstraints(Model &model);
+    // Keep Update logic inline as it's useful for dynamic updates
+    void Update(const Parameters &P) {
+        OuterRadius = P.L1 + P.L2;
+        InnerRadius = std::abs(P.L1 - P.L2);
+    }
 };
 
-// Stores the solution of joint angles. (Change in joint angles to achieve
-// desired end-effector position)
+// Stores the solution of joint angles.
 struct Solution {
-  double Theta1 = 0;
-  double Theta2 = 0;
-  double Theta0 = 0;
+    double Theta0 = 0;
+    double Theta1 = 0;
+    double Theta2 = 0;
 };
 
 // Stores data about the model, including the joint angles solution.
 class Model {
-  private: 
+private: 
     Parameters P;
     WorkspaceConstraints WC;
     Solution S;
   
-  public:
-    // Gets the model parameters.
+public:
+    // PROTOTYPES ONLY (Definitions moved to Model.cpp)
     Parameters& GetParameters();
-
-    // Gets the workspace constraints.
     WorkspaceConstraints& GetConstraints();
-
-    // Gets the joint angles solution.
     Solution& GetSolution();
 };
 

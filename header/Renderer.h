@@ -15,7 +15,7 @@
 #include <glm/glm.hpp>
 #include <fstream> 
 #include <sstream> 
-#include "../header/Utils.h"
+#include "Utils.h"
 
 /******************************* OBJECT DEFINITIONS **************************/
 

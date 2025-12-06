@@ -2,60 +2,71 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
-#include "../header/Renderer.h"
-#include "../header/DataModel.h"
-#include "../header/InverseKinematics.h"
-#include "../header/Utils.h"
-#include "../header/Trajectory.h"
+#include "Renderer.h"
+#include "Model.h"
+#include "InverseKinematics.h"
+#include "Utils.h"
+#include "Trajectory.h"
 
 using namespace Mech524;
+using namespace InverseKinematics;
 
 int main() {
     // Setup graphics and invese kinematics classes
     Graphics::Renderer Simulator;
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
-    InverseKinematics::JointAngles IK_Solver;
+
+    // 1. Create Model
+    Model RobotModel;
+    // 2. Initialize Solver with Model
+    JointAngles IK_Solver(RobotModel);
+    
+    // 3. Get Parameters reference
+    auto& Params = RobotModel.GetParameters();
 
     // Configure Robot Dimensions
-    IK_Solver.UI.L0 = 0.15; // Base Height Offset
-    IK_Solver.UI.L1 = 1.0;  // Link 1 Length
-    IK_Solver.UI.L2 = 1.0;  // Link 2 Length
+    Params.L0 = 0.15; // Base Height Offset
+    Params.L1 = 1.0;  // Link 1 Length
+    Params.L2 = 1.0;  // Link 2 Length
 
     // Configure Renderer Links 
-    Simulator.SetupLink(0, "Base.stl", IK_Solver.UI.L0);
-    Simulator.SetupLink(1, "Link.stl", IK_Solver.UI.L1);
-    Simulator.SetupLink(2, "Link.stl", IK_Solver.UI.L2);
+    Simulator.SetupLink(0, "Base.stl", Params.L0);
+    Simulator.SetupLink(1, "Link.stl", Params.L1);
+    Simulator.SetupLink(2, "Link.stl", Params.L2);
+
     //-------------------------------
-    //FOR TESTING WITH ANGLES IN DEG
+    // FOR TESTING WITH ANGLES IN DEG
     //-------------------------------
     
     std::vector<PoseTargetDeg> TargetsDEG = {
-        { 0.0   , 10  , 20   },   // Start Position ([0], [1], [2]),
-        { 90    , 75  , 20   },
-        { 90    , 10  , 20   },
-        { 180   , 75  , 20   },
-        { 180   , 10  , 20   },
-        { 270   , 75  , 20   },
-        { 270   , 10  , 20   },
-        { 360   , 75  , 20   },
-        { 360   , 10  , 20   },
-        { 270   , 75  , 20   },
-        { 270   , 10  , 20   },
-        { 180   , 75  , 20   },
-        { 180   , 10  , 20   },
-        { 90    , 75  , 20   },
-        { 90    , 10  , 20   },
-        { 0.0   , 75  , 20   } // End Position
+        { 0.0   , 10   , 20   },   // Start Position ([0], [1], [2]),
+        { 90    , 75   , 20   },
+        { 90    , 10   , 20   },
+        { 180   , 75   , 20   },
+        { 180   , 10   , 20   },
+        { 270   , 75   , 20   },
+        { 270   , 10   , 20   },
+        { 360   , 75   , 20   },
+        { 360   , 10   , 20   },
+        { 270   , 75   , 20   },
+        { 270   , 10   , 20   },
+        { 180   , 75   , 20   },
+        { 180   , 10   , 20   },
+        { 90    , 75   , 20   },
+        { 90    , 10   , 20   },
+        { 0.0   , 75   , 20   } // End Position
     };
+    
     std::vector<ArmConfig> TargetsRAD(TargetsDEG.size());;
     
+    // Convert DEG to RAD directly (No IK needed since we have joint angles)
     for (int i = 0; i < TargetsDEG.size(); i++){
-        IK_Solver.S.Theta0 = TargetsDEG[i].a * M_PI/180; 
-        IK_Solver.S.Theta1 = TargetsDEG[i].b * M_PI/180; 
-        IK_Solver.S.Theta2 = TargetsDEG[i].c * M_PI/180;   
-        TargetsRAD[i] = {{IK_Solver.S.Theta0, IK_Solver.S.Theta1, IK_Solver.S.Theta2}};
-        std::cout << "From For main.cpp " << i << " (deg): " << IK_Solver.S.Theta0*180/M_PI << ", " << IK_Solver.S.Theta1*180/M_PI << ", " << IK_Solver.S.Theta2*180/M_PI << std::endl;
+        double t0 = TargetsDEG[i].a * M_PI/180; 
+        double t1 = TargetsDEG[i].b * M_PI/180; 
+        double t2 = TargetsDEG[i].c * M_PI/180;   
+        TargetsRAD[i] = {{t0, t1, t2}};
+        std::cout << "Target " << i << " (deg): " << TargetsDEG[i].a << ", " << TargetsDEG[i].b << ", " << TargetsDEG[i].c << std::endl;
     }
 
     // initialize first and last config
@@ -70,15 +81,9 @@ int main() {
 
     std::cout << "Path Generated. Duration: " << Duration << " seconds @ " << 1.0/dt << "Hz." << std::endl;
     
-    // Check path for errors
-    //if (std::isnan(StartConfig.JointAngles[0]) || std::isnan(EndConfig.JointAngles[0])) {
-    //    std::cerr << "CRITICAL ERROR: IK Solver failed to find a valid START or END position." << std::endl;
-    //    return -1;
-    //}
     // Run simulation loop
     double StartTime = glfwGetTime();
-    bool MovingForward = true;
-    int LoopSize = TargetsDEG.size()-1;
+    int LoopSize = TargetsDEG.size();
     int LoopCount = 0;
 
     while (Simulator.IsOpen()) {
@@ -88,7 +93,9 @@ int main() {
         // Loop the animation
         if (TimeElapsed > Duration) {
             if (TimeElapsed > Duration + 0.01) {    // + pause at end
-                if (LoopCount == LoopSize){
+                
+                // Logic to cycle through targets
+                if (LoopCount >= LoopSize - 1){
                     LoopCount = 0;
                 } else {
                     LoopCount++;
@@ -101,11 +108,8 @@ int main() {
                 // reset clock
                 StartTime = CurrentRealTime;
                 TimeElapsed = 0.0;
-                
-                // reset clock
-                StartTime = CurrentRealTime;
-                TimeElapsed = 0.0;
-                std::cout << "main.cpp: LoopCount: " << LoopCount << " && LoopSize: " << LoopSize << std::endl;
+                std::cout << "Moving to Target: " << LoopCount << std::endl;
+
                 // generate new path
                 Path = Generator.GenerateTrajectory(StartConfig, EndConfig, Duration, dt);
             }
