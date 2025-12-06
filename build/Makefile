@@ -95,6 +95,51 @@ rebuild_cache:
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
 
+# Special rule for the target list_install_components
+list_install_components:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Available install components are: \"gmock\" \"gtest\""
+.PHONY : list_install_components
+
+# Special rule for the target list_install_components
+list_install_components/fast: list_install_components
+.PHONY : list_install_components/fast
+
+# Special rule for the target install
+install: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install
+
+# Special rule for the target install
+install/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install/fast
+
+# Special rule for the target install/local
+install/local: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local
+
+# Special rule for the target install/local
+install/local/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local/fast
+
+# Special rule for the target install/strip
+install/strip: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip
+
+# Special rule for the target install/strip
+install/strip/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip/fast
+
 # The main all target
 all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build//CMakeFiles/progress.marks
@@ -166,17 +211,69 @@ TrajGen_Sim_Test/fast:
 .PHONY : TrajGen_Sim_Test/fast
 
 #=============================================================================
-# Target rules for targets named run_tests
+# Target rules for targets named Unit_Tests
 
 # Build rule for target.
-run_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 run_tests
-.PHONY : run_tests
+Unit_Tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 Unit_Tests
+.PHONY : Unit_Tests
 
 # fast build rule for target.
-run_tests/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/build
-.PHONY : run_tests/fast
+Unit_Tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/build
+.PHONY : Unit_Tests/fast
+
+#=============================================================================
+# Target rules for targets named gmock
+
+# Build rule for target.
+gmock: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gmock
+.PHONY : gmock
+
+# fast build rule for target.
+gmock/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build
+.PHONY : gmock/fast
+
+#=============================================================================
+# Target rules for targets named gmock_main
+
+# Build rule for target.
+gmock_main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gmock_main
+.PHONY : gmock_main
+
+# fast build rule for target.
+gmock_main/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build
+.PHONY : gmock_main/fast
+
+#=============================================================================
+# Target rules for targets named gtest
+
+# Build rule for target.
+gtest: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gtest
+.PHONY : gtest
+
+# fast build rule for target.
+gtest/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build
+.PHONY : gtest/fast
+
+#=============================================================================
+# Target rules for targets named gtest_main
+
+# Build rule for target.
+gtest_main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gtest_main
+.PHONY : gtest_main
+
+# fast build rule for target.
+gtest_main/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build
+.PHONY : gtest_main/fast
 
 src/Graphics/Renderer.o: src/Graphics/Renderer.cpp.o
 .PHONY : src/Graphics/Renderer.o
@@ -186,7 +283,7 @@ src/Graphics/Renderer.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Graphics/Renderer.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Graphics/Renderer.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Graphics/Renderer.cpp.o
 .PHONY : src/Graphics/Renderer.cpp.o
 
 src/Graphics/Renderer.i: src/Graphics/Renderer.cpp.i
@@ -197,7 +294,7 @@ src/Graphics/Renderer.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Graphics/Renderer.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Graphics/Renderer.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Graphics/Renderer.cpp.i
 .PHONY : src/Graphics/Renderer.cpp.i
 
 src/Graphics/Renderer.s: src/Graphics/Renderer.cpp.s
@@ -208,7 +305,7 @@ src/Graphics/Renderer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Graphics/Renderer.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Graphics/Renderer.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Graphics/Renderer.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Graphics/Renderer.cpp.s
 .PHONY : src/Graphics/Renderer.cpp.s
 
 src/IK_Test.o: src/IK_Test.cpp.o
@@ -267,7 +364,7 @@ src/Math/InverseKinematics.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/InverseKinematics.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/InverseKinematics.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/InverseKinematics.cpp.o
 .PHONY : src/Math/InverseKinematics.cpp.o
 
 src/Math/InverseKinematics.i: src/Math/InverseKinematics.cpp.i
@@ -278,7 +375,7 @@ src/Math/InverseKinematics.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/InverseKinematics.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/InverseKinematics.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/InverseKinematics.cpp.i
 .PHONY : src/Math/InverseKinematics.cpp.i
 
 src/Math/InverseKinematics.s: src/Math/InverseKinematics.cpp.s
@@ -289,7 +386,7 @@ src/Math/InverseKinematics.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/InverseKinematics.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/InverseKinematics.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/InverseKinematics.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/InverseKinematics.cpp.s
 .PHONY : src/Math/InverseKinematics.cpp.s
 
 src/Math/Trajectory.o: src/Math/Trajectory.cpp.o
@@ -300,7 +397,7 @@ src/Math/Trajectory.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/Trajectory.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/Trajectory.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/Trajectory.cpp.o
 .PHONY : src/Math/Trajectory.cpp.o
 
 src/Math/Trajectory.i: src/Math/Trajectory.cpp.i
@@ -311,7 +408,7 @@ src/Math/Trajectory.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/Trajectory.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/Trajectory.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/Trajectory.cpp.i
 .PHONY : src/Math/Trajectory.cpp.i
 
 src/Math/Trajectory.s: src/Math/Trajectory.cpp.s
@@ -322,7 +419,7 @@ src/Math/Trajectory.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Math/Trajectory.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Math/Trajectory.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Math/Trajectory.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Math/Trajectory.cpp.s
 .PHONY : src/Math/Trajectory.cpp.s
 
 src/Model.o: src/Model.cpp.o
@@ -333,7 +430,7 @@ src/Model.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Model.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Model.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Model.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Model.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Model.cpp.o
 .PHONY : src/Model.cpp.o
 
 src/Model.i: src/Model.cpp.i
@@ -344,7 +441,7 @@ src/Model.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Model.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Model.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Model.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Model.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Model.cpp.i
 .PHONY : src/Model.cpp.i
 
 src/Model.s: src/Model.cpp.s
@@ -355,7 +452,7 @@ src/Model.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/Model.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/Model.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/Model.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/Model.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Model.cpp.s
 .PHONY : src/Model.cpp.s
 
 src/TrajGen_Sim_Test.o: src/TrajGen_Sim_Test.cpp.o
@@ -382,6 +479,30 @@ src/TrajGen_Sim_Test.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/TrajGen_Sim_Test.cpp.s
 .PHONY : src/TrajGen_Sim_Test.cpp.s
 
+src/Unit_Tests.o: src/Unit_Tests.cpp.o
+.PHONY : src/Unit_Tests.o
+
+# target to build an object file
+src/Unit_Tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Unit_Tests.cpp.o
+.PHONY : src/Unit_Tests.cpp.o
+
+src/Unit_Tests.i: src/Unit_Tests.cpp.i
+.PHONY : src/Unit_Tests.i
+
+# target to preprocess a source file
+src/Unit_Tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Unit_Tests.cpp.i
+.PHONY : src/Unit_Tests.cpp.i
+
+src/Unit_Tests.s: src/Unit_Tests.cpp.s
+.PHONY : src/Unit_Tests.s
+
+# target to generate assembly for a file
+src/Unit_Tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/Unit_Tests.cpp.s
+.PHONY : src/Unit_Tests.cpp.s
+
 src/glad.o: src/glad.c.o
 .PHONY : src/glad.o
 
@@ -390,7 +511,7 @@ src/glad.c.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/glad.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/glad.c.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/glad.c.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/glad.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/glad.c.o
 .PHONY : src/glad.c.o
 
 src/glad.i: src/glad.c.i
@@ -401,7 +522,7 @@ src/glad.c.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/glad.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/glad.c.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/glad.c.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/glad.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/glad.c.i
 .PHONY : src/glad.c.i
 
 src/glad.s: src/glad.c.s
@@ -412,32 +533,8 @@ src/glad.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_TrajGen_Sim_Test.dir/build.make CMakeFiles/IK_TrajGen_Sim_Test.dir/src/glad.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/IK_Test.dir/build.make CMakeFiles/IK_Test.dir/src/glad.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajGen_Sim_Test.dir/build.make CMakeFiles/TrajGen_Sim_Test.dir/src/glad.c.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/glad.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Unit_Tests.dir/build.make CMakeFiles/Unit_Tests.dir/src/glad.c.s
 .PHONY : src/glad.c.s
-
-src/unit_test.o: src/unit_test.cpp.o
-.PHONY : src/unit_test.o
-
-# target to build an object file
-src/unit_test.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/unit_test.cpp.o
-.PHONY : src/unit_test.cpp.o
-
-src/unit_test.i: src/unit_test.cpp.i
-.PHONY : src/unit_test.i
-
-# target to preprocess a source file
-src/unit_test.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/unit_test.cpp.i
-.PHONY : src/unit_test.cpp.i
-
-src/unit_test.s: src/unit_test.cpp.s
-.PHONY : src/unit_test.s
-
-# target to generate assembly for a file
-src/unit_test.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/run_tests.dir/build.make CMakeFiles/run_tests.dir/src/unit_test.cpp.s
-.PHONY : src/unit_test.cpp.s
 
 # Help Target
 help:
@@ -446,12 +543,20 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
+	@echo "... install"
+	@echo "... install/local"
+	@echo "... install/strip"
+	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... IK_Test"
 	@echo "... IK_TrajGen_Sim_Test"
 	@echo "... TrajGen_Sim_Test"
-	@echo "... run_tests"
+	@echo "... Unit_Tests"
+	@echo "... gmock"
+	@echo "... gmock_main"
+	@echo "... gtest"
+	@echo "... gtest_main"
 	@echo "... src/Graphics/Renderer.o"
 	@echo "... src/Graphics/Renderer.i"
 	@echo "... src/Graphics/Renderer.s"
@@ -473,12 +578,12 @@ help:
 	@echo "... src/TrajGen_Sim_Test.o"
 	@echo "... src/TrajGen_Sim_Test.i"
 	@echo "... src/TrajGen_Sim_Test.s"
+	@echo "... src/Unit_Tests.o"
+	@echo "... src/Unit_Tests.i"
+	@echo "... src/Unit_Tests.s"
 	@echo "... src/glad.o"
 	@echo "... src/glad.i"
 	@echo "... src/glad.s"
-	@echo "... src/unit_test.o"
-	@echo "... src/unit_test.i"
-	@echo "... src/unit_test.s"
 .PHONY : help
 
 

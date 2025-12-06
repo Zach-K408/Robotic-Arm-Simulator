@@ -5,13 +5,13 @@
 # compile CXX with /usr/bin/c++
 C_DEFINES = 
 
-C_INCLUDES = -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src
+C_INCLUDES = -I/googletest/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src
 
 C_FLAGS = 
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src
+CXX_INCLUDES = -I/googletest/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/header -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/include -I/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/src
 
 CXX_FLAGS = -std=gnu++17
 

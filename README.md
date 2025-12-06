@@ -31,11 +31,13 @@ Note: It is assumed that link 1 (L1) is greater than link 2 (L2) or else the sec
 # How to install CMake & OpenGL and run the simulator
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
     - bash SetupEnv.sh
-2. To compile and run the simulation with IK + TrajGen + Render:
-    - bash run.sh
-    To compile and run the simulation with Inverse Kinematics + Render only:
-    - bash run1.sh
-    To compile and run the simulation with Trajectory Generation + Render only:
-    - bash run2.sh
+2. To compile and run the simulation with IK + TrajGen + Simulation:
+    - bash Run_IK_TrajGen_Sim_Test.sh
+    To compile and run the simulation with IK only:
+    - bash Run_IK_Test.sh
+    To compile and run the simulation with Trajectory Generation + Simulation:
+    - bash Run_TrajGen_Sim_Test.sh
+    To compile and run the unit tests:
+    - bash Run_UnitTests.sh
 
 

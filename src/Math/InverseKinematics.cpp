@@ -100,7 +100,7 @@ namespace InverseKinematics {
     double c2 = (pow(W.GetDistance(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
                  pow(P.L2, 2)) / (2 * P.L1 * P.L2);
     if (c2 < -1 || c2 > 1) {
-      std::cout << "Position is unreachable" << std::endl;
+      //std::cout << "Position is unreachable" << std::endl;
     }
 
     // Calcuate sin(Theta2) 
@@ -175,8 +175,8 @@ namespace InverseKinematics {
     }
 
     // for testing
-    std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << ", " << ElbowUp.Theta0 << std::endl;
-    std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << ", " << ElbowDown.Theta0<< std::endl;
-    std::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
+    // std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << ", " << ElbowUp.Theta0 << std::endl;
+    // std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << ", " << ElbowDown.Theta0<< std::endl;
+    // bstd::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
   }
 }

@@ -4,6 +4,21 @@ project(RoboticArmSim)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# SETUP GOOGLE TEST (DOWNLOAD AUTOMATICALLY)
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/heads/main.zip
+)
+# EXPLICITLY ADD GTEST INCLUDES
+include_directories(
+    ${googletest_SOURCE_DIR}/googletest/include
+)
+
+# Prevent GTest from overriding compiler settings 
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
 # FIND PACKAGES
 find_package(OpenGL REQUIRED)
 find_package(glfw3 3.3 REQUIRED)
@@ -17,7 +32,7 @@ include_directories(
 )
 
 # DEFINE SHARED LOGIC
-file(GLOB CORE_SOURCES 
+file(GLOB CORE_SOURCES
     "src/Math/*.cpp" 
     "src/Graphics/*.cpp"
     "src/Model.cpp"
@@ -76,21 +91,19 @@ target_link_libraries(TrajGen_Sim_Test
 # =========================================================
 # EXECUTABLE 4: Unit Tests (GTest)
 # =========================================================
-add_executable(run_tests 
-    src/unit_test.cpp 
+add_executable(Unit_Tests 
+    src/Unit_Tests.cpp 
     ${CORE_SOURCES}
 )
 
-target_link_libraries(run_tests 
+target_link_libraries(Unit_Tests  
     PRIVATE 
-    GTest::gtest 
-    GTest::gtest_main
+    gtest_main
     glfw 
     OpenGL::GL 
     dl 
     pthread
 )
     
-# run "make test"
 enable_testing()
-add_test(NAME GoogleTests COMMAND run_tests)
+add_test(NAME GoogleTests COMMAND UnitTests)
