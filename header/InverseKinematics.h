@@ -1,71 +1,56 @@
 #ifndef INVERSE_KINEMATICS_H
 #define INVERSE_KINEMATICS_H
 
-#include "DataModel.h"
-#include <cmath>
-#include <iostream>
+/*********************************** INCLUDES ********************************/
+#include "../header/model.h"
 
+/******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {
 
   class Workspace {
     private:
-      WorkspaceConstraints WC;
+      Model &model;
+      Parameters &P = model.GetParameters();
+      WorkspaceConstraints &WC = model.GetConstraints();
       bool IsReachable;
-      double EndEffector;
+      double DistanceXYZ;
+      double DistanceXZ;
 
     public:
-      UserInput UI;
-      Workspace();
       
-      /*===========================================================================
-      * Method: Stores length of position vector from the origin to the 
-      * end-effector.
-      * Arguments: None.
-      * Returns: None. 
-      */
-      void PositionLength();
+      // Creates Workspace object and intializes member variables.
+      Workspace(Model &m);
+      
+      // Stores distance to end-effector from origin (base).
+      void Distance();
 
-      /*===========================================================================
-      * Method: Checks if end-effector position is within workspace.
-      * Arguments: None.
-      * Returns: 0 if reachable, otherwise 1 (Bool). 
-      */
+      // Verifies whether the end-effector position is within workspace.
       bool Validate();
+
+      // Gets distance to end-effector projected onto XZ plane.
+      double GetDistance();
   };
   
   class JointAngles {
     private:
-      WorkspaceConstraints WC;
+      Model &model;
+      Parameters &P = model.GetParameters();
+      WorkspaceConstraints &WC = model.GetConstraints();
+      Solution &S = model.GetSolution();
+      double K1, K2;
     
     public:
-      UserInput UI;
-      Solution S;
+      // Creates JointAngles object and intializes member variables.
+      JointAngles(Model &m);
       
-      // default constructor
-      JointAngles();
+      // Checks if Theta1 is within range of workspace.
+      bool IsValid(Solution &J);
       
-      /*===========================================================================
-      * Method: Checks if Theta1 is within range of workspace.
-      * Arguments: Joint angles (Struct).
-      * Returns: 0 if valid, otherwise 1 (Bool). 
-      */
-      bool IsValid(const Solution &S);
-      
-      /*===========================================================================
-      * Method: Computes joint angles Theta1 and Theta2.
-      * Arguments: Elbow configuration (Enum).
-      * Returns: Theta1 and Theta2 (Struct). 
-      */
-      void Compute();
+      // Computes joint angles Theta1 and Theta2.
+      Solution Compute(ElbowConfiguration E);
 
-      /*===========================================================================
-      * Method: Computes both elbow up and down solutions using the Compute()
-      * method. Stores solution corresponding to the user specified elbow
-      * configuration if valid. Otherwise stores the other solution. If no
-      * solution is valid NULL is stored.
-      * Arguments: None.
-      * Returns: None. 
-      */
+      // Computes both elbow up and down solutions using the Compute() method.
+      void Execute();
   };
 }
 

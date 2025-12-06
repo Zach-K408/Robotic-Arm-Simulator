@@ -23,6 +23,23 @@ file(GLOB_RECURSE SHARED_SOURCES
     "src/glad.c"
     "src/Utils.h"
 )
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include_directories("C:/msys64/mingw64/include")
+
+link_directories("C:/msys64/mingw64/lib")
+
+add_executable(main
+    src/main.cpp
+    src/inverse_kinematics.cpp
+    src/model.cpp
+)
+
+add_executable(test
+    src/unit_test.cpp
+    src/inverse_kinematics.cpp
+    src/model.cpp
+)
 
 # Create the final executable
 add_executable(RoboticArmSim src/main.cpp ${SHARED_SOURCES} ${IMGUI_SOURCES})
@@ -55,4 +72,15 @@ target_link_libraries(TrajTest
     glfw 
     OpenGL::GL
     $<$<PLATFORM_ID:Linux>:dl> 
+    
+# --------------------------------- Linux -------------------------------------
+
+find_package(GTest REQUIRED)
+
+target_include_directories(main PRIVATE)
+
+target_link_libraries(main PRIVATE
+GTest::gtest
+GTest::gtest_main
+pthread
 )

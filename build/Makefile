@@ -57,10 +57,17 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
+<<<<<<< HEAD
 CMAKE_SOURCE_DIR = /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_
 
 # The top-level build directory on which CMake was run.
 CMAKE_BINARY_DIR = /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build
+=======
+CMAKE_SOURCE_DIR = "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_"
+
+# The top-level build directory on which CMake was run.
+CMAKE_BINARY_DIR = "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build"
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +94,15 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
+<<<<<<< HEAD
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
 	$(CMAKE_COMMAND) -E cmake_progress_start /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/CMakeFiles 0
+=======
+	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build//CMakeFiles/progress.marks"
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" 0
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 .PHONY : all
 
 # The main clean target
@@ -117,6 +130,7 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+<<<<<<< HEAD
 # Target rules for targets named RoboticArmSim
 
 # Build rule for target.
@@ -274,13 +288,70 @@ src/glad.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/main_ik_test.dir/build.make CMakeFiles/main_ik_test.dir/src/glad.c.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/glad.c.s
 .PHONY : src/glad.c.s
+=======
+# Target rules for targets named main
+
+# Build rule for target.
+main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 main
+.PHONY : main
+
+# fast build rule for target.
+main/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/build
+.PHONY : main/fast
+
+#=============================================================================
+# Target rules for targets named test
+
+# Build rule for target.
+test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test
+.PHONY : test
+
+# fast build rule for target.
+test/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/build
+.PHONY : test/fast
+
+src/inverse_kinematics.o: src/inverse_kinematics.cpp.o
+.PHONY : src/inverse_kinematics.o
+
+# target to build an object file
+src/inverse_kinematics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.o
+.PHONY : src/inverse_kinematics.cpp.o
+
+src/inverse_kinematics.i: src/inverse_kinematics.cpp.i
+.PHONY : src/inverse_kinematics.i
+
+# target to preprocess a source file
+src/inverse_kinematics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.i
+.PHONY : src/inverse_kinematics.cpp.i
+
+src/inverse_kinematics.s: src/inverse_kinematics.cpp.s
+.PHONY : src/inverse_kinematics.s
+
+# target to generate assembly for a file
+src/inverse_kinematics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.s
+.PHONY : src/inverse_kinematics.cpp.s
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
 # target to build an object file
 src/main.cpp.o:
+<<<<<<< HEAD
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.o
+=======
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.o
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 .PHONY : src/main.cpp.o
 
 src/main.i: src/main.cpp.i
@@ -288,7 +359,11 @@ src/main.i: src/main.cpp.i
 
 # target to preprocess a source file
 src/main.cpp.i:
+<<<<<<< HEAD
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.i
+=======
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.i
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 .PHONY : src/main.cpp.i
 
 src/main.s: src/main.cpp.s
@@ -296,6 +371,7 @@ src/main.s: src/main.cpp.s
 
 # target to generate assembly for a file
 src/main.cpp.s:
+<<<<<<< HEAD
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/RoboticArmSim.dir/build.make CMakeFiles/RoboticArmSim.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
@@ -346,6 +422,61 @@ src/main_trajectory_test.s: src/main_trajectory_test.cpp.s
 src/main_trajectory_test.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TrajTest.dir/build.make CMakeFiles/TrajTest.dir/src/main_trajectory_test.cpp.s
 .PHONY : src/main_trajectory_test.cpp.s
+=======
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.s
+.PHONY : src/main.cpp.s
+
+src/model.o: src/model.cpp.o
+.PHONY : src/model.o
+
+# target to build an object file
+src/model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.o
+.PHONY : src/model.cpp.o
+
+src/model.i: src/model.cpp.i
+.PHONY : src/model.i
+
+# target to preprocess a source file
+src/model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.i
+.PHONY : src/model.cpp.i
+
+src/model.s: src/model.cpp.s
+.PHONY : src/model.s
+
+# target to generate assembly for a file
+src/model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.s
+.PHONY : src/model.cpp.s
+
+src/unit_test.o: src/unit_test.cpp.o
+.PHONY : src/unit_test.o
+
+# target to build an object file
+src/unit_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.o
+.PHONY : src/unit_test.cpp.o
+
+src/unit_test.i: src/unit_test.cpp.i
+.PHONY : src/unit_test.i
+
+# target to preprocess a source file
+src/unit_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.i
+.PHONY : src/unit_test.cpp.i
+
+src/unit_test.s: src/unit_test.cpp.s
+.PHONY : src/unit_test.s
+
+# target to generate assembly for a file
+src/unit_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.s
+.PHONY : src/unit_test.cpp.s
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 
 # Help Target
 help:
@@ -355,6 +486,7 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
+<<<<<<< HEAD
 	@echo "... RoboticArmSim"
 	@echo "... TrajTest"
 	@echo "... main_ik_test"
@@ -379,6 +511,22 @@ help:
 	@echo "... src/main_trajectory_test.o"
 	@echo "... src/main_trajectory_test.i"
 	@echo "... src/main_trajectory_test.s"
+=======
+	@echo "... main"
+	@echo "... test"
+	@echo "... src/inverse_kinematics.o"
+	@echo "... src/inverse_kinematics.i"
+	@echo "... src/inverse_kinematics.s"
+	@echo "... src/main.o"
+	@echo "... src/main.i"
+	@echo "... src/main.s"
+	@echo "... src/model.o"
+	@echo "... src/model.i"
+	@echo "... src/model.s"
+	@echo "... src/unit_test.o"
+	@echo "... src/unit_test.i"
+	@echo "... src/unit_test.s"
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 .PHONY : help
 
 

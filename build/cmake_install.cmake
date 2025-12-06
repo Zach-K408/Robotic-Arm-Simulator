@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Install script for directory: /mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_
+=======
+# Install script for directory: /mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -50,5 +54,9 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
+<<<<<<< HEAD
 file(WRITE "/mnt/c/Sam/Uni/UBC/MASTER/524/robotic_arm_simulator_/build/${CMAKE_INSTALL_MANIFEST}"
+=======
+file(WRITE "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/${CMAKE_INSTALL_MANIFEST}"
+>>>>>>> bc130c7b51fa20bf7112c4f4884847a0f8934448
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
