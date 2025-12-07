@@ -37,6 +37,5 @@ Solution& Model::GetSolution() {
 WorkspaceConstraints::WorkspaceConstraints(Model &model) {
     Parameters &P = model.GetParameters();
     OuterRadius = P.L1 + P.L2;
-    // Use abs to ensure radius is never negative
     InnerRadius = P.L1 - P.L2; 
 }
