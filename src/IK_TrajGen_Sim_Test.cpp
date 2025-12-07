@@ -39,7 +39,7 @@ int main() {
     auto& Params = RobotModel.GetParameters();
 
     // Configure Robot Dimensions
-    Params.L0 = 0.15; // Base Height Offset
+    Params.L0 = 0.0; // Base Height Offset
     Params.L1 = 1.0;  // Link 1 Length
     Params.L2 = 1.0;  // Link 2 Length
 

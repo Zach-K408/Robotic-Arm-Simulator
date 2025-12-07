@@ -27,7 +27,7 @@ int main() {
     auto& Params = RobotModel.GetParameters();
 
     // Configure Robot Dimensions via the Parameters reference
-    Params.L0 = 0.15; 
+    Params.L0 = 0.0; 
     Params.L1 = 1.0;  
     Params.L2 = 1.0;  
     

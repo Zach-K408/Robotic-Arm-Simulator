@@ -89,14 +89,30 @@ target_link_libraries(TrajGen_Sim_Test
 
 
 # =========================================================
-# EXECUTABLE 4: Unit Tests (GTest)
+# EXECUTABLE 4: Unit Tests for IK (GTest)
 # =========================================================
-add_executable(Unit_Tests 
-    src/Unit_Tests.cpp 
+add_executable(UnitTestsIK
+    src/UnitTestsIK.cpp 
     ${CORE_SOURCES}
 )
 
-target_link_libraries(Unit_Tests  
+target_link_libraries(UnitTestsIK 
+    PRIVATE 
+    gtest_main
+    glfw 
+    OpenGL::GL 
+    dl 
+    pthread
+)
+# =========================================================
+# EXECUTABLE 5: Unit Test for TrajGen (GTest)
+# =========================================================
+add_executable(UnitTestsTrajGen
+    src/UnitTestsTrajGen.cpp
+    ${CORE_SOURCES}
+)
+
+target_link_libraries(UnitTestsTrajGen 
     PRIVATE 
     gtest_main
     glfw 

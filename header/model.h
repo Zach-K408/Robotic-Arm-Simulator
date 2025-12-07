@@ -16,12 +16,12 @@ enum class ElbowConfiguration {
 
 // Stores the parameters used in the model.
 struct Parameters {
-    double Xe;
-    double Ye; // Vertical axis
-    double Ze;
-    double L0; 
-    double L1;
-    double L2;
+    double Xe = 0;
+    double Ye = 2; // Vertical axis
+    double Ze = 0;
+    double L0 = 0; 
+    double L1 = 1;
+    double L2 = 1;
     float SimTime = 5.0;
     ElbowConfiguration Position = ElbowConfiguration::Up;
 };
@@ -60,9 +60,13 @@ private:
     Solution S;
   
 public:
-    // PROTOTYPES ONLY (Definitions moved to Model.cpp)
+    // Gets the model parameters.
     Parameters& GetParameters();
+
+    // Gets the workspace constraints.
     WorkspaceConstraints& GetConstraints();
+
+    // Gets the joint angles solution.
     Solution& GetSolution();
 };
 
