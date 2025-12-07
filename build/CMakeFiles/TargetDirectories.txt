@@ -1,3 +1,0 @@
-/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles/app.dir
-/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles/edit_cache.dir
-/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles/rebuild_cache.dir
