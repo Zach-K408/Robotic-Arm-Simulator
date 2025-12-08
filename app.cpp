@@ -12,7 +12,7 @@
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
-#include "header/user_input.h"
+#include "header/UserInput.h"
 #include "header/model.h"
 #include <stdio.h>
 #include <iostream>
