@@ -177,6 +177,6 @@ namespace InverseKinematics {
     // for testing
     // std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << ", " << ElbowUp.Theta0 << std::endl;
     // std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << ", " << ElbowDown.Theta0<< std::endl;
-    // bstd::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
+    // std::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
   }
 }

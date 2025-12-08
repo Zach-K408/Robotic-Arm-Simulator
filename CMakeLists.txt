@@ -1,35 +1,20 @@
 cmake_minimum_required(VERSION 3.10)
-project(RoboticArmSim)
+project(RoboticArmSimulation LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# SETUP GOOGLE TEST (DOWNLOAD AUTOMATICALLY)
-include(FetchContent)
-FetchContent_Declare(
-  googletest
-  URL https://github.com/google/googletest/archive/refs/heads/main.zip
-)
-# EXPLICITLY ADD GTEST INCLUDES
+# ---------------------- INCLUDE DIRECTORIES -------------
 include_directories(
-    ${googletest_SOURCE_DIR}/googletest/include
-)
-
-# Prevent GTest from overriding compiler settings 
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
-
-# FIND PACKAGES
-find_package(OpenGL REQUIRED)
-find_package(glfw3 3.3 REQUIRED)
-find_package(GTest)                 # for testing
-
-# INCLUDE DIRECTORIES
-include_directories(
+    ${GTEST_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/header
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/src
 )
+# ---------------------- FIND PACKAGES -------------------
+find_package(OpenGL REQUIRED)
+find_package(glfw3 3.3 REQUIRED)
+find_package(GTest)
 
 # DEFINE SHARED LOGIC
 file(GLOB CORE_SOURCES
@@ -39,87 +24,88 @@ file(GLOB CORE_SOURCES
     "src/glad.c"
 )
 
-# =========================================================
-# EXECUTABLE 1: The Main Simulator App
-# =========================================================
+# ---------------------- ADD EXECUTABLES -----------------
+# EXECUTABLE 1: Main Routine
+
+# EXECUTABLE 2: Simulation App
 add_executable(IK_TrajGen_Sim_Test 
     src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
     ${CORE_SOURCES}                     # The shared logic
 )
 
-target_link_libraries(IK_TrajGen_Sim_Test 
-    PUBLIC 
-    glfw 
-    OpenGL::GL
-    dl 
-    pthread
+# EXECUTABLE 3: User Interface App
+add_executable(App
+    App.cpp
+    src/UserInput.cpp
+    src/Model.cpp
+    imgui/imgui.cpp
+    imgui/imgui_draw.cpp
+    imgui/imgui_tables.cpp
+    imgui/imgui_widgets.cpp
+    imgui/backends/imgui_impl_glfw.cpp
+    imgui/backends/imgui_impl_opengl3.cpp
 )
 
-# =========================================================
-# EXECUTABLE 2: The IK Test 
-# =========================================================
-add_executable(IK_Test 
-    src/IK_Test.cpp                     # The specific entry point
-    ${CORE_SOURCES}                     # The shared logic
+# EXECUTABLE 4: Inverse Kinematics Test
+add_executable(test
+    src/UnitTest.cpp
+    src/InverseKinematics.cpp
+    src/Model.cpp
 )
 
-target_link_libraries(IK_Test 
-    PUBLIC 
-    glfw 
-    OpenGL::GL
-    dl 
-    pthread
-)
-
-# =========================================================
-# EXECUTABLE 3: The Trajectory Generation Test 
-# =========================================================
+# EXECUTABLE 5: Trajectory Generation Test 
 add_executable(TrajGen_Sim_Test 
     src/TrajGen_Sim_Test.cpp            # The shared logic
     ${CORE_SOURCES})                    # The shared logic
 
-# Link all required libraries (GLFW for window, OpenGL for rendering)
-target_link_libraries(TrajGen_Sim_Test
-    PUBLIC 
-    glfw 
-    OpenGL::GL
-    dl 
-    pthread
-)
-
-
-# =========================================================
-# EXECUTABLE 4: Unit Tests for IK (GTest)
-# =========================================================
-add_executable(UnitTestsIK
-    src/UnitTestsIK.cpp 
-    ${CORE_SOURCES}
-)
-
-target_link_libraries(UnitTestsIK 
-    PRIVATE 
-    gtest_main
-    glfw 
-    OpenGL::GL 
-    dl 
-    pthread
-)
-# =========================================================
-# EXECUTABLE 5: Unit Test for TrajGen (GTest)
-# =========================================================
+# EXECUTABLE 6: Unit Test for TrajGen (GTest)
 add_executable(UnitTestsTrajGen
     src/UnitTestsTrajGen.cpp
     ${CORE_SOURCES}
 )
 
-target_link_libraries(UnitTestsTrajGen 
-    PRIVATE 
-    gtest_main
-    glfw 
-    OpenGL::GL 
-    dl 
+# -------------- TARGET INCLUDE DIRECTORIES ---------------
+target_include_directories(app PRIVATE
+usr/include/GLFW
+)
+
+# ---------------- TARGET LINK LIBRARIES ------------------
+set(RENDER_LIBARIES
+    glfw
+    OpenGL::GL
+)
+
+set(TEST_LIBRARIES
+    GTest::gtest 
+    GTest::gtest_main
     pthread
 )
-    
-enable_testing()
-add_test(NAME GoogleTests COMMAND UnitTests)
+
+target_link_libraries(IKTrajGenSimTest PRIVATE 
+    ${RENDER_LIBARIES}
+    ${TEST_LIBARIES}
+    dl 
+)
+
+target_link_libraries(app PRIVATE
+    ${RENDER_LIBARIES}
+    ${TEST_LIBARIES}
+)
+
+target_link_libraries(test PRIVATE
+    ${TEST_LIBARIES}
+)
+
+target_link_libraries(UnitTestsTrajGen PRIVATE 
+    ${RENDER_LIBARIES}
+    ${TEST_LIBARIES}
+    dl 
+)
+
+# Link all required libraries (GLFW for window, OpenGL for rendering)
+target_link_libraries(TrajGenSimTest PRIVATE 
+    ${RENDER_LIBARIES}
+    ${TEST_LIBARIES}
+    dl 
+)
+

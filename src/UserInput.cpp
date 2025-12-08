@@ -6,7 +6,7 @@
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include "../header/user_input.h"
+#include "../header/UserInput.h"
 #include "../imgui/imgui.h"
 #include <gtest/gtest.h>
 

@@ -1,6 +1,5 @@
-#include "Model.h" // Ensure path matches your folder structure
+#include "Model.h"
 #include <cmath>
-#include <algorithm>
 
 /*===========================================================================
 * Method: Gets the parameters of the model.

@@ -3,9 +3,8 @@
 
 #define _USE_MATH_DEFINES
 #include <cmath>
-#include <algorithm> // for std::abs
 
-// Forward declaration
+// Forward declaration (so WorkspaceConstraints can use model)
 class Model;
 
 // Encodes the elbow up configuration as "Up" and elbow down as "Down".
@@ -41,7 +40,7 @@ struct WorkspaceConstraints {
     // Keep Update logic inline as it's useful for dynamic updates
     void Update(const Parameters &P) {
         OuterRadius = P.L1 + P.L2;
-        InnerRadius = std::abs(P.L1 - P.L2);
+        InnerRadius = P.L1 - P.L2;
     }
 };
 
