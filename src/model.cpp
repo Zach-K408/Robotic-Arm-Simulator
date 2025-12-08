@@ -1,4 +1,6 @@
-#include "../header/model.h"
+#include "Model.h" // Ensure path matches your folder structure
+#include <cmath>
+#include <algorithm>
 
 /*===========================================================================
 * Method: Gets the parameters of the model.
@@ -30,10 +32,10 @@ Solution& Model::GetSolution() {
 /*===========================================================================
 * Method: Defines the outer and inner radial constraints. (Planar)
 * Arguments: None.
-* Returns: Solution (struct).
+* Returns: None.
 */
 WorkspaceConstraints::WorkspaceConstraints(Model &model) {
     Parameters &P = model.GetParameters();
     OuterRadius = P.L1 + P.L2;
-    InnerRadius = P.L1 - P.L2;
+    InnerRadius = P.L1 - P.L2; 
 }

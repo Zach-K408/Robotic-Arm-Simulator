@@ -1,70 +1,125 @@
 cmake_minimum_required(VERSION 3.10)
-project(robotic_arm_simulator_ LANGUAGES CXX) 
+project(RoboticArmSim)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
+# SETUP GOOGLE TEST (DOWNLOAD AUTOMATICALLY)
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/heads/main.zip
+)
+# EXPLICITLY ADD GTEST INCLUDES
 include_directories(
-    ${CMAKE_SOURCE_DIR}/imgui
-    ${CMAKE_SOURCE_DIR}/src
-    ${GTEST_INCLUDE_DIRS}
-    "C:/msys64/mingw64/include"
+    ${googletest_SOURCE_DIR}/googletest/include
 )
 
-link_directories("C:/msys64/mingw64/lib")
+# Prevent GTest from overriding compiler settings 
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
 
-# User Interface
-add_executable(app
-    app.cpp
-    src/user_input.cpp
-    src/model.cpp
-    imgui/imgui.cpp
-    imgui/imgui_draw.cpp
-    imgui/imgui_tables.cpp
-    imgui/imgui_widgets.cpp
-    imgui/backends/imgui_impl_glfw.cpp
-    imgui/backends/imgui_impl_opengl3.cpp
-)
-
-# Inverse Kinematics
-add_executable(main
-    src/main.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
-)
-
-add_executable(test
-    src/unit_test.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
-)
-
-find_package(glfw3 REQUIRED)
+# FIND PACKAGES
 find_package(OpenGL REQUIRED)
-find_package(GTest REQUIRED)
+find_package(glfw3 3.3 REQUIRED)
+find_package(GTest)                 # for testing
 
-# User Interface
-target_include_directories(app PRIVATE
-usr/include/GLFW
+# INCLUDE DIRECTORIES
+include_directories(
+    ${CMAKE_SOURCE_DIR}/header
+    ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/src
 )
 
-target_link_libraries(app PRIVATE
-glfw
-OpenGL::GL
-GTest::gtest 
-GTest::gtest_main
-pthread
+# DEFINE SHARED LOGIC
+file(GLOB CORE_SOURCES
+    "src/Math/*.cpp" 
+    "src/Graphics/*.cpp"
+    "src/Model.cpp"
+    "src/glad.c"
 )
 
-# Inverse Kinematics
-target_include_directories(main PRIVATE)
+# =========================================================
+# EXECUTABLE 1: The Main Simulator App
+# =========================================================
+add_executable(IK_TrajGen_Sim_Test 
+    src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
+    ${CORE_SOURCES}                     # The shared logic
+)
 
-target_link_libraries(main PRIVATE
-GTest::gtest
-GTest::gtest_main
-pthread
+target_link_libraries(IK_TrajGen_Sim_Test 
+    PUBLIC 
+    glfw 
+    OpenGL::GL
+    dl 
+    pthread
+)
+
+# =========================================================
+# EXECUTABLE 2: The IK Test 
+# =========================================================
+add_executable(IK_Test 
+    src/IK_Test.cpp                     # The specific entry point
+    ${CORE_SOURCES}                     # The shared logic
+)
+
+target_link_libraries(IK_Test 
+    PUBLIC 
+    glfw 
+    OpenGL::GL
+    dl 
+    pthread
+)
+
+# =========================================================
+# EXECUTABLE 3: The Trajectory Generation Test 
+# =========================================================
+add_executable(TrajGen_Sim_Test 
+    src/TrajGen_Sim_Test.cpp            # The shared logic
+    ${CORE_SOURCES})                    # The shared logic
+
+# Link all required libraries (GLFW for window, OpenGL for rendering)
+target_link_libraries(TrajGen_Sim_Test
+    PUBLIC 
+    glfw 
+    OpenGL::GL
+    dl 
+    pthread
 )
 
 
+# =========================================================
+# EXECUTABLE 4: Unit Tests for IK (GTest)
+# =========================================================
+add_executable(UnitTestsIK
+    src/UnitTestsIK.cpp 
+    ${CORE_SOURCES}
+)
 
+target_link_libraries(UnitTestsIK 
+    PRIVATE 
+    gtest_main
+    glfw 
+    OpenGL::GL 
+    dl 
+    pthread
+)
+# =========================================================
+# EXECUTABLE 5: Unit Test for TrajGen (GTest)
+# =========================================================
+add_executable(UnitTestsTrajGen
+    src/UnitTestsTrajGen.cpp
+    ${CORE_SOURCES}
+)
+
+target_link_libraries(UnitTestsTrajGen 
+    PRIVATE 
+    gtest_main
+    glfw 
+    OpenGL::GL 
+    dl 
+    pthread
+)
+    
+enable_testing()
+add_test(NAME GoogleTests COMMAND UnitTests)

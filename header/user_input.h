@@ -3,7 +3,7 @@
 
 /*********************************** INCLUDES ********************************/
 #include <string>
-#include "model.h"
+#include "Model.h"
 
 /*************************************** CLASS DEFINITIONS *******************/
 namespace UserInput {
