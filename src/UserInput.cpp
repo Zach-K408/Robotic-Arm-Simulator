@@ -6,8 +6,8 @@
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include "../header/UserInput.h"
-#include "../imgui/imgui.h"
+#include "UserInput.h"
+#include "imgui/imgui.h"
 #include <gtest/gtest.h>
 
 /******************************* CLASS DEFINITIONS ***************************/

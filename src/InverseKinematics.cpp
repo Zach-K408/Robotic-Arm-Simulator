@@ -9,8 +9,8 @@
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include "../header/Model.h"
-#include "../header/InverseKinematics.h"
+#include "Model.h"
+#include "InverseKinematics.h"
 #include <cmath>
 #define NULL __null
 

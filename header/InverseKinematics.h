@@ -2,7 +2,7 @@
 #define INVERSE_KINEMATICS_H
 
 /*********************************** INCLUDES ********************************/
-#include "../header/Model.h"
+#include "Model.h"
 
 /******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {

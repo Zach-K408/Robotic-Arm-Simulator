@@ -9,11 +9,11 @@
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include "imgui.h"
+#include "imgui/imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
-#include "header/UserInput.h"
-#include "header/model.h"
+#include "UserInput.h"
+#include "Model.h"
 #include <stdio.h>
 #include <iostream>
 #include <GLFW/glfw3.h>
