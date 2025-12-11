@@ -3,11 +3,9 @@
 
 /*********************************** INCLUDES ********************************/
 #include "../header/Model.h"
-#include <iostream>
 
 /******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {
-
   class Workspace {
     private:
       Model &model;

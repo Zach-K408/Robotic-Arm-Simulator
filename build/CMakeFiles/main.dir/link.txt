@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/main.dir/src/Main.cpp.o CMakeFiles/main.dir/src/InverseKinematics.cpp.o CMakeFiles/main.dir/src/Model.cpp.o -o main  /usr/lib/x86_64-linux-gnu/libgtest.a /usr/lib/x86_64-linux-gnu/libgtest_main.a -lpthread /usr/lib/x86_64-linux-gnu/libgtest.a 
+/usr/bin/c++ CMakeFiles/Main.dir/src/Main.cpp.o CMakeFiles/Main.dir/src/InverseKinematics.cpp.o CMakeFiles/Main.dir/src/Model.cpp.o -o Main  /usr/lib/x86_64-linux-gnu/libgtest.a /usr/lib/x86_64-linux-gnu/libgtest_main.a -lpthread /usr/lib/x86_64-linux-gnu/libgtest.a 

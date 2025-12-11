@@ -1,11 +1,11 @@
 /******************************************************************************
 * File: IKTest.cpp
 * Purpose: To conduct logical tests on class methods within the 
-* InverseKinematics namespace to ensure proper function.
-* Description: The test fixture initializes a model instance for testing. The 
-* unit tests inherit from this fixture and use GoogleTest expectations to 
-* verify that the methods of the workspace and joint angle classes behave as
-* expected.
+* InverseKinematics namespace to ensure expected behaviour.
+* Description: The test fixture (IKTest) intializes a new model instance for 
+* testing. Each unit test inherits from this fixture and uses GoogleTest 
+* assertions to validate that the workspace and joint angle class methods 
+* behave consistently with expectations.
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
@@ -50,14 +50,15 @@ class IKTest : public ::testing::Test {
     // Update workspace constraints
     TestWC = TestModel.GetConstraints();
 
-    // Update workspace distance members
+    // Update distances to end-effector
     TestW.Distance();
 
     // Update model solution
     TestJ.Execute();
-
     }
 };
+
+/********************************** UNIT TESTS *****************************/
 
 /*===========================================================================
 * Test Name: Distances.
@@ -81,7 +82,6 @@ TEST_F(IKTest, Distances) {
 * can't collide with the base.
 */
 TEST_F(IKTest, LinkLengths) {
-
   EXPECT_GT(TestP.L1, TestP.L2);
 }
 
@@ -92,7 +92,6 @@ TEST_F(IKTest, LinkLengths) {
 * correct outer and inner radial boundaries.
 */
 TEST_F(IKTest, RadialBoundaries) {
-
   EXPECT_EQ(TestWC.OuterRadius, 5);
   EXPECT_EQ(TestWC.InnerRadius, 1);
 }
@@ -104,7 +103,6 @@ TEST_F(IKTest, RadialBoundaries) {
 * correct boolean value for IsReachable.
 */
 TEST_F(IKTest, Reachable) {
-
   EXPECT_EQ(TestW.Validate(), true);
 }
 
@@ -120,10 +118,10 @@ TEST_F(IKTest, Solution) {
     // Theta0 should be 45 degrees
     EXPECT_NEAR(TestModel.GetSolution().Theta0, 0.7854, 1E-4);
 
-    // Theta1 should be 58.4 degrees
+    // Theta1 should be ~58.4 degrees
     EXPECT_NEAR(TestModel.GetSolution().Theta1, 1.0195, 1E-4);
 
-    // Theta2 should be -109.5 degrees
+    // Theta2 should be ~-109.5 degrees
     EXPECT_NEAR(TestModel.GetSolution().Theta2, -1.9106, 1E-4);
 }
 
@@ -136,6 +134,5 @@ TEST_F(IKTest, Solution) {
 * assumed that the base of the robotic arm is mounted on a flat table.
 */
 TEST_F(IKTest, AngleConstraint) {
-    
     EXPECT_EQ(TestJ.IsValid(TestModel.GetSolution()), true);
 }

@@ -5,13 +5,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(main
+add_executable(Main
     src/Main.cpp
     src/InverseKinematics.cpp
     src/Model.cpp
 )
 
-add_executable(test
+add_executable(Test
     src/IKTest.cpp
     src/InverseKinematics.cpp
     src/Model.cpp
@@ -19,15 +19,15 @@ add_executable(test
 
 find_package(GTest REQUIRED)
 
-target_include_directories(main PRIVATE)
+target_include_directories(Main PRIVATE)
 
-target_link_libraries(main PRIVATE
+target_link_libraries(Main PRIVATE
 GTest::gtest
 GTest::gtest_main
 pthread
 )
 
-target_link_libraries(test PRIVATE
+target_link_libraries(Test PRIVATE
     GTest::gtest
     GTest::gtest_main
     pthread

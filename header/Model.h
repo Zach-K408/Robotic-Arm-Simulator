@@ -1,7 +1,11 @@
 #ifndef MODEL_H
 #define MODEL_H
 #define _USE_MATH_DEFINES
+
+/*********************************** INCLUDES ********************************/
 #include <cmath>
+
+/******************************* CLASS DEFINITIONS ***************************/
 
 // forward declaration (so WorkspaceConstraints can use model)
 class Model;
@@ -23,7 +27,7 @@ struct Parameters {
   ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 
-// Stores the planar constraints of the model.
+// Stores the workspace constraints of the model.
 struct WorkspaceConstraints {
   double OuterRadius = 0;
   double InnerRadius = 0;
@@ -42,7 +46,7 @@ struct Solution {
   double Theta0 = 0;
 };
 
-// Stores data about the model, including the joint angles solution.
+// Stores data about the model.
 class Model {
   private: 
     Parameters P;
