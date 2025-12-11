@@ -1,4 +1,16 @@
+/******************************************************************************
+* File: Model.cpp
+* Purpose: Stores and manages the model data of the robotic arm.
+* Description: The model class serves as the central interface for accessing
+* data used in other modules (i.e. InverseKinematics.cpp and Trajectory.cpp).
+* It encapsulates model information such as the system parameters, 
+* joint angles, and workspace constraints. 
+******************************************************************************/
+
+/*********************************** INCLUDES ********************************/
 #include "../header/Model.h"
+
+/******************************* CLASS DEFINITIONS ***************************/
 
 /*===========================================================================
 * Method: Gets the parameters of the model.

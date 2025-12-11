@@ -1,5 +1,5 @@
 /******************************************************************************
-* File: inverse_kinematics.cpp
+* File: InverseKinematics.cpp
 * Purpose: Computes the joint angles of a planar RR mechanism given a desired
 * end-effector position.
 * Description: Verifies that the given end-effector position is reachable 
@@ -95,6 +95,9 @@ namespace InverseKinematics {
     if (J.Theta1 < WC.MinTheta1) {
       return false;
     }
+    if (J.Theta1 > WC.MaxTheta1) {
+      return false;
+    }
     return true;
   }
   
@@ -184,10 +187,5 @@ namespace InverseKinematics {
           S.Theta0 = NAN;
         }
     }
-
-    // for testing
-    std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << ", " << ElbowUp.Theta0 << std::endl;
-    std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << ", " << ElbowDown.Theta0<< std::endl;
-    std::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
   }
 }
