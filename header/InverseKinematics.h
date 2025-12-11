@@ -54,6 +54,6 @@ namespace InverseKinematics {
       // Computes both elbow up and down solutions using the Compute() method.
       void Execute();
   };
-};
+}
 
 #endif

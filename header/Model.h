@@ -1,5 +1,6 @@
 #ifndef MODEL_H
 #define MODEL_H
+
 #define _USE_MATH_DEFINES
 
 /*********************************** INCLUDES ********************************/
@@ -18,37 +19,41 @@ enum class ElbowConfiguration {
 
 // Stores the parameters used in the model.
 struct Parameters {
-  double Xe = 2;
-  double Ye = 0;
-  double Ze = 2;
-  float SimTime = 5;
-  double L1 = 2;
-  double L2 = 1.5;
-  ElbowConfiguration Position = ElbowConfiguration::Up;
+    double Xe = 0;
+    double Ye = 2; // Vertical axis
+    double Ze = 0;
+    double L0 = 0; 
+    double L1 = 1;
+    double L2 = 1;
+    float SimTime = 5.0;
+    ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 
 // Stores the workspace constraints of the model.
 struct WorkspaceConstraints {
-  double OuterRadius = 0;
-  double InnerRadius = 0;
-  double MaxTheta1 = M_PI;
-  double MinTheta1 = 0;
+    double OuterRadius;
+    double InnerRadius;
+    double MaxTheta1 = M_PI;
+    double MinTheta1 = 0;
 
-  WorkspaceConstraints() = default;
+    WorkspaceConstraints() = default;
+    
+    // Declaration for the constructor defined in Model.cpp
+    WorkspaceConstraints(Model &model);
 
   WorkspaceConstraints(Parameters &P);
 };
 
 // Stores the solution of the joint angles.
 struct Solution {
-  double Theta1 = 0;
-  double Theta2 = 0;
-  double Theta0 = 0;
+    double Theta0 = 0;
+    double Theta1 = 0;
+    double Theta2 = 0;
 };
 
 // Stores data about the model.
 class Model {
-  private: 
+private: 
     Parameters P;
     Solution S;
   
