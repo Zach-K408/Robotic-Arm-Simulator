@@ -11,6 +11,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/src
 )
+
 # ---------------------- FIND PACKAGES -------------------
 find_package(OpenGL REQUIRED)
 find_package(glfw3 3.3 REQUIRED)
@@ -47,7 +48,7 @@ add_executable(App
 )
 
 # EXECUTABLE 4: Inverse Kinematics Test
-add_executable(test
+add_executable(Test
     src/UnitTest.cpp
     src/InverseKinematics.cpp
     src/Model.cpp

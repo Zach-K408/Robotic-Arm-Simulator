@@ -2,9 +2,13 @@
 #define MODEL_H
 
 #define _USE_MATH_DEFINES
+
+/*********************************** INCLUDES ********************************/
 #include <cmath>
 
-// Forward declaration (so WorkspaceConstraints can use model)
+/******************************* CLASS DEFINITIONS ***************************/
+
+// forward declaration (so WorkspaceConstraints can use model)
 class Model;
 
 // Encodes the elbow up configuration as "Up" and elbow down as "Down".
@@ -25,7 +29,7 @@ struct Parameters {
     ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 
-// Stores the planar constraints of the model.
+// Stores the workspace constraints of the model.
 struct WorkspaceConstraints {
     double OuterRadius;
     double InnerRadius;
@@ -37,36 +41,38 @@ struct WorkspaceConstraints {
     // Declaration for the constructor defined in Model.cpp
     WorkspaceConstraints(Model &model);
 
-    // Keep Update logic inline as it's useful for dynamic updates
-    void Update(const Parameters &P) {
-        OuterRadius = P.L1 + P.L2;
-        InnerRadius = P.L1 - P.L2;
-    }
+  WorkspaceConstraints(Parameters &P);
 };
 
-// Stores the solution of joint angles.
+// Stores the solution of the joint angles.
 struct Solution {
     double Theta0 = 0;
     double Theta1 = 0;
     double Theta2 = 0;
 };
 
-// Stores data about the model, including the joint angles solution.
+// Stores data about the model.
 class Model {
 private: 
     Parameters P;
-    WorkspaceConstraints WC;
     Solution S;
   
-public:
+  public:
+
     // Gets the model parameters.
     Parameters& GetParameters();
 
+    // Sets the model parameters.
+    void SetParameters(Parameters &NewP);
+
     // Gets the workspace constraints.
-    WorkspaceConstraints& GetConstraints();
+    WorkspaceConstraints GetConstraints();
 
     // Gets the joint angles solution.
     Solution& GetSolution();
+
+    // Sets the joint angles solution.
+    void SetSolution(Solution &NewS);
 };
 
 #endif

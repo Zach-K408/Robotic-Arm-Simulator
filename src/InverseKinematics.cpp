@@ -1,16 +1,17 @@
 /******************************************************************************
 * File: InverseKinematics.cpp
-* Purpose: Computes the joint angles of a planar RR mechanism given a desired
-* end-effector position.
+* Purpose: Computes the joint angles of a 3D planar RR mechanism given a 
+* desired end-effector position.
 * Description: Verifies that the given end-effector position is reachable 
-* within the defined workspace, stores joint angle solution to model.
+* within the defined workspace, then computes and stores the joint angle 
+* solution corresponding to the specified elbow configuration to the model 
+* (only if elbow configuration is valid).
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include <iostream>
-#include <cmath>
 #include "Model.h"
 #include "InverseKinematics.h"
+#include <cmath>
 #define NULL __null
 
 /******************************* CLASS DEFINITIONS ***************************/
@@ -21,8 +22,9 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  Workspace::Workspace(Model &m) : model(m), IsReachable(true), DistanceXYZ(0.0),
-                           DistanceXZ(0.0) {}
+  Workspace::Workspace(Model &m) : model(m), P(m.GetParameters()), 
+                                   WC(m.GetConstraints()), IsReachable(true),
+                                   DistanceXYZ(0.0), DistanceXZ(0.0) {}
 
   /*===========================================================================
   * Method: Stores the distance to the end-effector projected onto the XZ plane
@@ -64,8 +66,17 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: Distance (double). 
   */
-  double Workspace::GetDistance() {
+  double Workspace::GetDistanceXZ() {
     return DistanceXZ;
+  }
+
+    /*===========================================================================
+  * Method: Gets distance to end-effector in XYZ space.
+  * Arguments: None.
+  * Returns: Distance (double). 
+  */
+  double Workspace::GetDistanceXYZ() {
+    return DistanceXYZ;
   }
   
   /*===========================================================================
@@ -73,39 +84,57 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  JointAngles::JointAngles(Model &m) : model(m), K1(0.0), K2(0.0) {}
+  JointAngles::JointAngles(Model &m) : model(m), P(m.GetParameters()), 
+                                       WC(m.GetConstraints()), 
+                                       S(m.GetSolution()), K1(0.0), K2(0.0) {}
 
   /*===========================================================================
-  * Method: Checks if Theta1 is within range of workspace.
+  * Method: Checks if Theta1 is within range of workspace or contains NAN 
+  * value.
   * Arguments: Joint angles (Struct).
   * Returns: 0 if valid, otherwise 1 (Bool). 
   */
   bool JointAngles::IsValid(Solution &J) {
-    if (S.Theta1 < WC.MinTheta1) {
+    if (J.Theta1 < WC.MinTheta1) {
+      return false;
+    }
+
+    if (J.Theta1 > WC.MaxTheta1) {
+      return false;
+    }
+    
+    if (J.Theta1 == NAN) {
       return false;
     }
     return true;
   }
   
   /*===========================================================================
-  * Method: Computes joint angles Theta1 and Theta2.
+  * Method: Computes joint angles Theta0, Theta1, and Theta2. Note: Theta0 is
+  * about the base, Theta1 corresponds to linkage 1, and Theta2 corresponds to 
+  * linkage 2.
   * Arguments: Elbow configuration (Enum).
-  * Returns: Theta1 and Theta2 (Struct). 
+  * Returns: Theta0, Theta1, and Theta2 (Struct). 
   */
   Solution JointAngles::Compute(ElbowConfiguration E) {
     Workspace W(model);
     W.Distance();
     
     // Calcuate cos(Theta2)
-    double c2 = (pow(W.GetDistance(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
+    double c2 = (pow(W.GetDistanceXZ(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
                  pow(P.L2, 2)) / (2 * P.L1 * P.L2);
     if (c2 < -1 || c2 > 1) {
-      //std::cout << "Position is unreachable" << std::endl;
+      
+      // Position is unreachable. 
+      S.Theta0 = NAN;
+      S.Theta1 = NAN;
+      S.Theta2 = NAN;
+      return S;
     }
 
     // Calcuate sin(Theta2) 
     double s2 = sqrt((1 - pow(c2, 2)));
-    if (P.Position == ElbowConfiguration::Up) {
+    if (E == ElbowConfiguration::Up) {
       s2 = -s2;
     }
     
@@ -117,9 +146,9 @@ namespace InverseKinematics {
     K2 = P.L2 * s2;
     
     // Calculate Theta1
-    S.Theta1 = atan2(P.Ye, W.GetDistance()) - atan2(K2, K1);
+    S.Theta1 = atan2(P.Ye, W.GetDistanceXZ()) - atan2(K2, K1);
 
-    // Calculate Theta0 angle about vertical axis
+    // Calculate Theta0 (angle about vertical axis)
     if (std::abs(P.Xe) < 1e-9 && std::abs(P.Ze) < 1e-9) {
         S.Theta0 = 0.0;
     } else {
@@ -173,10 +202,5 @@ namespace InverseKinematics {
           S.Theta0 = NAN;
         }
     }
-
-    // for testing
-    // std::cout << ElbowUp.Theta1 << ", " << ElbowUp.Theta2 << ", " << ElbowUp.Theta0 << std::endl;
-    // std::cout << ElbowDown.Theta1 << ", " << ElbowDown.Theta2 << ", " << ElbowDown.Theta0<< std::endl;
-    // std::cout << S.Theta1 << ", " << S.Theta2 << ", " << S.Theta0 << std::endl;
   }
 }
