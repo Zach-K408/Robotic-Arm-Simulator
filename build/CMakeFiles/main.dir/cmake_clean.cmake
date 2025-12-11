@@ -1,10 +1,10 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/main.dir/src/inverse_kinematics.cpp.o"
-  "CMakeFiles/main.dir/src/inverse_kinematics.cpp.o.d"
-  "CMakeFiles/main.dir/src/main.cpp.o"
-  "CMakeFiles/main.dir/src/main.cpp.o.d"
-  "CMakeFiles/main.dir/src/model.cpp.o"
-  "CMakeFiles/main.dir/src/model.cpp.o.d"
+  "CMakeFiles/main.dir/src/InverseKinematics.cpp.o"
+  "CMakeFiles/main.dir/src/InverseKinematics.cpp.o.d"
+  "CMakeFiles/main.dir/src/Main.cpp.o"
+  "CMakeFiles/main.dir/src/Main.cpp.o.d"
+  "CMakeFiles/main.dir/src/Model.cpp.o"
+  "CMakeFiles/main.dir/src/Model.cpp.o.d"
   "main"
   "main.pdb"
 )

@@ -3,7 +3,7 @@
 #define _USE_MATH_DEFINES
 #include <cmath>
 
-// forward declaration of Model class (so WorkspaceConstraints can use model)
+// forward declaration (so WorkspaceConstraints can use model)
 class Model;
 
 // Encodes the elbow up configuration as "Up" and elbow down as "Down".
@@ -32,11 +32,10 @@ struct WorkspaceConstraints {
 
   WorkspaceConstraints() = default;
 
-  WorkspaceConstraints(Model &model);
+  WorkspaceConstraints(Parameters &P);
 };
 
-// Stores the solution of joint angles. (Change in joint angles to achieve
-// desired end-effector position)
+// Stores the solution of the joint angles.
 struct Solution {
   double Theta1 = 0;
   double Theta2 = 0;
@@ -47,18 +46,24 @@ struct Solution {
 class Model {
   private: 
     Parameters P;
-    WorkspaceConstraints WC;
     Solution S;
   
   public:
+
     // Gets the model parameters.
     Parameters& GetParameters();
 
+    // Sets the model parameters.
+    void SetParameters(Parameters &NewP);
+
     // Gets the workspace constraints.
-    WorkspaceConstraints& GetConstraints();
+    WorkspaceConstraints GetConstraints();
 
     // Gets the joint angles solution.
     Solution& GetSolution();
+
+    // Sets the joint angles solution.
+    void SetSolution(Solution &NewS);
 };
 
 #endif

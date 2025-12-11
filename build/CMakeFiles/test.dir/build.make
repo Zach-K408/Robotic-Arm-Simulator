@@ -69,60 +69,60 @@ include CMakeFiles/test.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/test.dir/flags.make
 
-CMakeFiles/test.dir/src/unit_test.cpp.o: CMakeFiles/test.dir/flags.make
-CMakeFiles/test.dir/src/unit_test.cpp.o: ../src/unit_test.cpp
-CMakeFiles/test.dir/src/unit_test.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test.dir/src/unit_test.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/unit_test.cpp.o -MF CMakeFiles/test.dir/src/unit_test.cpp.o.d -o CMakeFiles/test.dir/src/unit_test.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/unit_test.cpp"
+CMakeFiles/test.dir/src/IKTest.cpp.o: CMakeFiles/test.dir/flags.make
+CMakeFiles/test.dir/src/IKTest.cpp.o: ../src/IKTest.cpp
+CMakeFiles/test.dir/src/IKTest.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test.dir/src/IKTest.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/IKTest.cpp.o -MF CMakeFiles/test.dir/src/IKTest.cpp.o.d -o CMakeFiles/test.dir/src/IKTest.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/IKTest.cpp"
 
-CMakeFiles/test.dir/src/unit_test.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/unit_test.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/unit_test.cpp" > CMakeFiles/test.dir/src/unit_test.cpp.i
+CMakeFiles/test.dir/src/IKTest.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/IKTest.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/IKTest.cpp" > CMakeFiles/test.dir/src/IKTest.cpp.i
 
-CMakeFiles/test.dir/src/unit_test.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/unit_test.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/unit_test.cpp" -o CMakeFiles/test.dir/src/unit_test.cpp.s
+CMakeFiles/test.dir/src/IKTest.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/IKTest.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/IKTest.cpp" -o CMakeFiles/test.dir/src/IKTest.cpp.s
 
-CMakeFiles/test.dir/src/inverse_kinematics.cpp.o: CMakeFiles/test.dir/flags.make
-CMakeFiles/test.dir/src/inverse_kinematics.cpp.o: ../src/inverse_kinematics.cpp
-CMakeFiles/test.dir/src/inverse_kinematics.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/test.dir/src/inverse_kinematics.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/inverse_kinematics.cpp.o -MF CMakeFiles/test.dir/src/inverse_kinematics.cpp.o.d -o CMakeFiles/test.dir/src/inverse_kinematics.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/inverse_kinematics.cpp"
+CMakeFiles/test.dir/src/InverseKinematics.cpp.o: CMakeFiles/test.dir/flags.make
+CMakeFiles/test.dir/src/InverseKinematics.cpp.o: ../src/InverseKinematics.cpp
+CMakeFiles/test.dir/src/InverseKinematics.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/test.dir/src/InverseKinematics.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/InverseKinematics.cpp.o -MF CMakeFiles/test.dir/src/InverseKinematics.cpp.o.d -o CMakeFiles/test.dir/src/InverseKinematics.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/InverseKinematics.cpp"
 
-CMakeFiles/test.dir/src/inverse_kinematics.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/inverse_kinematics.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/inverse_kinematics.cpp" > CMakeFiles/test.dir/src/inverse_kinematics.cpp.i
+CMakeFiles/test.dir/src/InverseKinematics.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/InverseKinematics.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/InverseKinematics.cpp" > CMakeFiles/test.dir/src/InverseKinematics.cpp.i
 
-CMakeFiles/test.dir/src/inverse_kinematics.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/inverse_kinematics.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/inverse_kinematics.cpp" -o CMakeFiles/test.dir/src/inverse_kinematics.cpp.s
+CMakeFiles/test.dir/src/InverseKinematics.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/InverseKinematics.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/InverseKinematics.cpp" -o CMakeFiles/test.dir/src/InverseKinematics.cpp.s
 
-CMakeFiles/test.dir/src/model.cpp.o: CMakeFiles/test.dir/flags.make
-CMakeFiles/test.dir/src/model.cpp.o: ../src/model.cpp
-CMakeFiles/test.dir/src/model.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/test.dir/src/model.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/model.cpp.o -MF CMakeFiles/test.dir/src/model.cpp.o.d -o CMakeFiles/test.dir/src/model.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/model.cpp"
+CMakeFiles/test.dir/src/Model.cpp.o: CMakeFiles/test.dir/flags.make
+CMakeFiles/test.dir/src/Model.cpp.o: ../src/Model.cpp
+CMakeFiles/test.dir/src/Model.cpp.o: CMakeFiles/test.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/test.dir/src/Model.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test.dir/src/Model.cpp.o -MF CMakeFiles/test.dir/src/Model.cpp.o.d -o CMakeFiles/test.dir/src/Model.cpp.o -c "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/Model.cpp"
 
-CMakeFiles/test.dir/src/model.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/model.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/model.cpp" > CMakeFiles/test.dir/src/model.cpp.i
+CMakeFiles/test.dir/src/Model.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test.dir/src/Model.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/Model.cpp" > CMakeFiles/test.dir/src/Model.cpp.i
 
-CMakeFiles/test.dir/src/model.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/model.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/model.cpp" -o CMakeFiles/test.dir/src/model.cpp.s
+CMakeFiles/test.dir/src/Model.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test.dir/src/Model.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/Model.cpp" -o CMakeFiles/test.dir/src/Model.cpp.s
 
 # Object files for target test
 test_OBJECTS = \
-"CMakeFiles/test.dir/src/unit_test.cpp.o" \
-"CMakeFiles/test.dir/src/inverse_kinematics.cpp.o" \
-"CMakeFiles/test.dir/src/model.cpp.o"
+"CMakeFiles/test.dir/src/IKTest.cpp.o" \
+"CMakeFiles/test.dir/src/InverseKinematics.cpp.o" \
+"CMakeFiles/test.dir/src/Model.cpp.o"
 
 # External object files for target test
 test_EXTERNAL_OBJECTS =
 
-test: CMakeFiles/test.dir/src/unit_test.cpp.o
-test: CMakeFiles/test.dir/src/inverse_kinematics.cpp.o
-test: CMakeFiles/test.dir/src/model.cpp.o
+test: CMakeFiles/test.dir/src/IKTest.cpp.o
+test: CMakeFiles/test.dir/src/InverseKinematics.cpp.o
+test: CMakeFiles/test.dir/src/Model.cpp.o
 test: CMakeFiles/test.dir/build.make
 test: /usr/lib/x86_64-linux-gnu/libgtest.a
 test: /usr/lib/x86_64-linux-gnu/libgtest_main.a

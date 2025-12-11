@@ -1,8 +1,9 @@
-#ifndef INVERSE_KINEMATICS
-#define INVERSE_KINEMATICS
+#ifndef INVERSE_KINEMATICS_H
+#define INVERSE_KINEMATICS_H
 
 /*********************************** INCLUDES ********************************/
-#include "../header/model.h"
+#include "../header/Model.h"
+#include <iostream>
 
 /******************************* CLASS DEFINITIONS ***************************/
 namespace InverseKinematics {
@@ -10,8 +11,8 @@ namespace InverseKinematics {
   class Workspace {
     private:
       Model &model;
-      Parameters &P = model.GetParameters();
-      WorkspaceConstraints &WC = model.GetConstraints();
+      Parameters &P;
+      WorkspaceConstraints WC;
       bool IsReachable;
       double DistanceXYZ;
       double DistanceXZ;
@@ -28,15 +29,18 @@ namespace InverseKinematics {
       bool Validate();
 
       // Gets distance to end-effector projected onto XZ plane.
-      double GetDistance();
+      double GetDistanceXZ();
+
+      // Gets distance to end-effector in XYZ space.
+      double GetDistanceXYZ();
   };
   
   class JointAngles {
     private:
       Model &model;
-      Parameters &P = model.GetParameters();
-      WorkspaceConstraints &WC = model.GetConstraints();
-      Solution &S = model.GetSolution();
+      Parameters &P;
+      WorkspaceConstraints WC;
+      Solution &S;
       double K1, K2;
     
     public:

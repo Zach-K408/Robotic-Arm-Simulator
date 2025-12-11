@@ -9,8 +9,8 @@
 /*********************************** INCLUDES ********************************/
 #include <iostream>
 #include <cmath>
-#include "../header/model.h"
-#include "../header/inverse_kinematics.h"
+#include "../header/Model.h"
+#include "../header/InverseKinematics.h"
 #define NULL __null
 
 /******************************* CLASS DEFINITIONS ***************************/
@@ -21,7 +21,7 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  Workspace::Workspace(Model &m) : model(m), IsReachable(true), DistanceXYZ(0.0),
+  Workspace::Workspace(Model &m) : model(m), P(m.GetParameters()), WC(m.GetConstraints()), IsReachable(true), DistanceXYZ(0.0),
                            DistanceXZ(0.0) {}
 
   /*===========================================================================
@@ -64,8 +64,17 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: Distance (double). 
   */
-  double Workspace::GetDistance() {
+  double Workspace::GetDistanceXZ() {
     return DistanceXZ;
+  }
+
+    /*===========================================================================
+  * Method: Gets distance to end-effector in XYZ space.
+  * Arguments: None.
+  * Returns: Distance (double). 
+  */
+  double Workspace::GetDistanceXYZ() {
+    return DistanceXYZ;
   }
   
   /*===========================================================================
@@ -73,7 +82,9 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  JointAngles::JointAngles(Model &m) : model(m), K1(0.0), K2(0.0) {}
+  JointAngles::JointAngles(Model &m) : model(m), P(m.GetParameters()), 
+                                       WC(m.GetConstraints()), 
+                                       S(m.GetSolution()), K1(0.0), K2(0.0) {}
 
   /*===========================================================================
   * Method: Checks if Theta1 is within range of workspace.
@@ -81,7 +92,7 @@ namespace InverseKinematics {
   * Returns: 0 if valid, otherwise 1 (Bool). 
   */
   bool JointAngles::IsValid(Solution &J) {
-    if (S.Theta1 < WC.MinTheta1) {
+    if (J.Theta1 < WC.MinTheta1) {
       return false;
     }
     return true;
@@ -97,7 +108,7 @@ namespace InverseKinematics {
     W.Distance();
     
     // Calcuate cos(Theta2)
-    double c2 = (pow(W.GetDistance(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
+    double c2 = (pow(W.GetDistanceXZ(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
                  pow(P.L2, 2)) / (2 * P.L1 * P.L2);
     if (c2 < -1 || c2 > 1) {
       std::cout << "Position is unreachable" << std::endl;
@@ -105,7 +116,7 @@ namespace InverseKinematics {
 
     // Calcuate sin(Theta2) 
     double s2 = sqrt((1 - pow(c2, 2)));
-    if (P.Position == ElbowConfiguration::Up) {
+    if (E == ElbowConfiguration::Up) {
       s2 = -s2;
     }
     
@@ -117,7 +128,7 @@ namespace InverseKinematics {
     K2 = P.L2 * s2;
     
     // Calculate Theta1
-    S.Theta1 = atan2(P.Ye, W.GetDistance()) - atan2(K2, K1);
+    S.Theta1 = atan2(P.Ye, W.GetDistanceXZ()) - atan2(K2, K1);
 
     // Calculate Theta0 angle about vertical axis
     if (std::abs(P.Xe) < 1e-9 && std::abs(P.Ze) < 1e-9) {

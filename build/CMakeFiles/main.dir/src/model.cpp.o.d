@@ -1,7 +1,7 @@
-CMakeFiles/main.dir/src/model.cpp.o: \
- /mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester\ 1/MECH\ 524/project/robotic_arm_simulator_/src/model.cpp \
+CMakeFiles/main.dir/src/Model.cpp.o: \
+ /mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester\ 1/MECH\ 524/project/robotic_arm_simulator_/src/Model.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester\ 1/MECH\ 524/project/robotic_arm_simulator_/src/../header/model.h \
+ /mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester\ 1/MECH\ 524/project/robotic_arm_simulator_/src/../header/Model.h \
  /usr/include/c++/11/cmath \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \

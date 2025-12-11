@@ -7,8 +7,8 @@
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
-#include "../header/model.h"
-#include "../header/inverse_kinematics.h"
+#include "../header/Model.h"
+#include "../header/InverseKinematics.h"
 
 /********************************* FUNCTION DEFINITIONS **********************/
 int main() {

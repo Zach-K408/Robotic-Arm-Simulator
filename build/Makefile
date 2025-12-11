@@ -142,107 +142,107 @@ test/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/build
 .PHONY : test/fast
 
-src/inverse_kinematics.o: src/inverse_kinematics.cpp.o
-.PHONY : src/inverse_kinematics.o
+src/IKTest.o: src/IKTest.cpp.o
+.PHONY : src/IKTest.o
 
 # target to build an object file
-src/inverse_kinematics.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.o
-.PHONY : src/inverse_kinematics.cpp.o
+src/IKTest.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/IKTest.cpp.o
+.PHONY : src/IKTest.cpp.o
 
-src/inverse_kinematics.i: src/inverse_kinematics.cpp.i
-.PHONY : src/inverse_kinematics.i
+src/IKTest.i: src/IKTest.cpp.i
+.PHONY : src/IKTest.i
 
 # target to preprocess a source file
-src/inverse_kinematics.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.i
-.PHONY : src/inverse_kinematics.cpp.i
+src/IKTest.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/IKTest.cpp.i
+.PHONY : src/IKTest.cpp.i
 
-src/inverse_kinematics.s: src/inverse_kinematics.cpp.s
-.PHONY : src/inverse_kinematics.s
+src/IKTest.s: src/IKTest.cpp.s
+.PHONY : src/IKTest.s
 
 # target to generate assembly for a file
-src/inverse_kinematics.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/inverse_kinematics.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/inverse_kinematics.cpp.s
-.PHONY : src/inverse_kinematics.cpp.s
+src/IKTest.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/IKTest.cpp.s
+.PHONY : src/IKTest.cpp.s
 
-src/main.o: src/main.cpp.o
-.PHONY : src/main.o
+src/InverseKinematics.o: src/InverseKinematics.cpp.o
+.PHONY : src/InverseKinematics.o
 
 # target to build an object file
-src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.o
-.PHONY : src/main.cpp.o
+src/InverseKinematics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/InverseKinematics.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/InverseKinematics.cpp.o
+.PHONY : src/InverseKinematics.cpp.o
 
-src/main.i: src/main.cpp.i
-.PHONY : src/main.i
+src/InverseKinematics.i: src/InverseKinematics.cpp.i
+.PHONY : src/InverseKinematics.i
 
 # target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
+src/InverseKinematics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/InverseKinematics.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/InverseKinematics.cpp.i
+.PHONY : src/InverseKinematics.cpp.i
 
-src/main.s: src/main.cpp.s
-.PHONY : src/main.s
+src/InverseKinematics.s: src/InverseKinematics.cpp.s
+.PHONY : src/InverseKinematics.s
 
 # target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
+src/InverseKinematics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/InverseKinematics.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/InverseKinematics.cpp.s
+.PHONY : src/InverseKinematics.cpp.s
 
-src/model.o: src/model.cpp.o
-.PHONY : src/model.o
+src/Main.o: src/Main.cpp.o
+.PHONY : src/Main.o
 
 # target to build an object file
-src/model.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.o
-.PHONY : src/model.cpp.o
+src/Main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Main.cpp.o
+.PHONY : src/Main.cpp.o
 
-src/model.i: src/model.cpp.i
-.PHONY : src/model.i
+src/Main.i: src/Main.cpp.i
+.PHONY : src/Main.i
 
 # target to preprocess a source file
-src/model.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.i
-.PHONY : src/model.cpp.i
+src/Main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Main.cpp.i
+.PHONY : src/Main.cpp.i
 
-src/model.s: src/model.cpp.s
-.PHONY : src/model.s
+src/Main.s: src/Main.cpp.s
+.PHONY : src/Main.s
 
 # target to generate assembly for a file
-src/model.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/model.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/model.cpp.s
-.PHONY : src/model.cpp.s
+src/Main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Main.cpp.s
+.PHONY : src/Main.cpp.s
 
-src/unit_test.o: src/unit_test.cpp.o
-.PHONY : src/unit_test.o
+src/Model.o: src/Model.cpp.o
+.PHONY : src/Model.o
 
 # target to build an object file
-src/unit_test.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.o
-.PHONY : src/unit_test.cpp.o
+src/Model.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Model.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/Model.cpp.o
+.PHONY : src/Model.cpp.o
 
-src/unit_test.i: src/unit_test.cpp.i
-.PHONY : src/unit_test.i
+src/Model.i: src/Model.cpp.i
+.PHONY : src/Model.i
 
 # target to preprocess a source file
-src/unit_test.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.i
-.PHONY : src/unit_test.cpp.i
+src/Model.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Model.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/Model.cpp.i
+.PHONY : src/Model.cpp.i
 
-src/unit_test.s: src/unit_test.cpp.s
-.PHONY : src/unit_test.s
+src/Model.s: src/Model.cpp.s
+.PHONY : src/Model.s
 
 # target to generate assembly for a file
-src/unit_test.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/unit_test.cpp.s
-.PHONY : src/unit_test.cpp.s
+src/Model.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/main.dir/build.make CMakeFiles/main.dir/src/Model.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test.dir/build.make CMakeFiles/test.dir/src/Model.cpp.s
+.PHONY : src/Model.cpp.s
 
 # Help Target
 help:
@@ -254,18 +254,18 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... main"
 	@echo "... test"
-	@echo "... src/inverse_kinematics.o"
-	@echo "... src/inverse_kinematics.i"
-	@echo "... src/inverse_kinematics.s"
-	@echo "... src/main.o"
-	@echo "... src/main.i"
-	@echo "... src/main.s"
-	@echo "... src/model.o"
-	@echo "... src/model.i"
-	@echo "... src/model.s"
-	@echo "... src/unit_test.o"
-	@echo "... src/unit_test.i"
-	@echo "... src/unit_test.s"
+	@echo "... src/IKTest.o"
+	@echo "... src/IKTest.i"
+	@echo "... src/IKTest.s"
+	@echo "... src/InverseKinematics.o"
+	@echo "... src/InverseKinematics.i"
+	@echo "... src/InverseKinematics.s"
+	@echo "... src/Main.o"
+	@echo "... src/Main.i"
+	@echo "... src/Main.s"
+	@echo "... src/Model.o"
+	@echo "... src/Model.i"
+	@echo "... src/Model.s"
 .PHONY : help
 
 

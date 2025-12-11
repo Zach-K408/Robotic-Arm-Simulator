@@ -5,23 +5,17 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-include_directories("C:/msys64/mingw64/include")
-
-link_directories("C:/msys64/mingw64/lib")
-
 add_executable(main
-    src/main.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
+    src/Main.cpp
+    src/InverseKinematics.cpp
+    src/Model.cpp
 )
 
 add_executable(test
-    src/unit_test.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
+    src/IKTest.cpp
+    src/InverseKinematics.cpp
+    src/Model.cpp
 )
-
-# --------------------------------- Linux -------------------------------------
 
 find_package(GTest REQUIRED)
 

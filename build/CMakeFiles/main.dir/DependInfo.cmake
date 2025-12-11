@@ -8,9 +8,9 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/inverse_kinematics.cpp" "CMakeFiles/main.dir/src/inverse_kinematics.cpp.o" "gcc" "CMakeFiles/main.dir/src/inverse_kinematics.cpp.o.d"
-  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/main.cpp" "CMakeFiles/main.dir/src/main.cpp.o" "gcc" "CMakeFiles/main.dir/src/main.cpp.o.d"
-  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/model.cpp" "CMakeFiles/main.dir/src/model.cpp.o" "gcc" "CMakeFiles/main.dir/src/model.cpp.o.d"
+  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/InverseKinematics.cpp" "CMakeFiles/main.dir/src/InverseKinematics.cpp.o" "gcc" "CMakeFiles/main.dir/src/InverseKinematics.cpp.o.d"
+  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/Main.cpp" "CMakeFiles/main.dir/src/Main.cpp.o" "gcc" "CMakeFiles/main.dir/src/Main.cpp.o.d"
+  "/mnt/c/Users/zachk/OneDrive/Documents/university/ubcv/Semester 1/MECH 524/project/robotic_arm_simulator_/src/Model.cpp" "CMakeFiles/main.dir/src/Model.cpp.o" "gcc" "CMakeFiles/main.dir/src/Model.cpp.o.d"
   )
 
 # Targets to which this target links.

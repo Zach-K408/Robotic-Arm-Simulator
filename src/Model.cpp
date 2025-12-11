@@ -1,0 +1,56 @@
+#include "../header/Model.h"
+
+/*===========================================================================
+* Method: Gets the parameters of the model.
+* Arguments: None.
+* Returns: Parameters (struct).
+*/
+Parameters& Model::GetParameters() {
+  return P;
+}
+
+/*===========================================================================
+* Method: Sets the parameters stored in the model.
+* Arguments: New parameters (struct)
+* Returns: None.
+*/
+void Model::SetParameters(Parameters &NewP) {
+  P = NewP;
+}
+
+/*===========================================================================
+* Method: Gets the workspace constraints of the model.
+* Arguments: None.
+* Returns: Parameter dependent workspace constraints (struct).
+*/
+WorkspaceConstraints Model::GetConstraints() {
+  return WorkspaceConstraints(P);
+}
+
+/*===========================================================================
+* Method: Gets the resulting solution stored in the model.
+* Arguments: None.
+* Returns: Solution (struct).
+*/
+Solution& Model::GetSolution() {
+  return S;
+}
+
+/*===========================================================================
+* Method: Sets the solution stored in the model.
+* Arguments: New Solution (struct).
+* Returns: None.
+*/
+void Model::SetSolution(Solution &NewS) {
+  S = NewS;
+}
+
+/*===========================================================================
+* Method: Defines the outer and inner radial constraints. (Planar)
+* Arguments: None.
+* Returns: Solution (struct).
+*/
+WorkspaceConstraints::WorkspaceConstraints(Parameters &P) {
+  OuterRadius = P.L1 + P.L2;
+  InnerRadius = P.L1 - P.L2;
+}
