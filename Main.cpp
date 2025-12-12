@@ -9,7 +9,8 @@
 /*********************************** INCLUDES ********************************/
 #include "GUI.h"
 #include "Model.h"
-#include "InverseKinematics.h"
+#include "Sim.h"
+#include "glfw3.h"
 
 /********************************* FUNCTION DEFINITIONS **********************/
 
@@ -26,9 +27,7 @@ int main() {
     // Run user input window
     RunGUI(model);
 
-    // Run inverse kinematics solver
-    InverseKinematics::JointAngles J(model);
-    J.Execute();
-
+    // Clean up
+    glfwTerminate();
     return 0;
 }

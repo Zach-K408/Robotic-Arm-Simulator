@@ -11,7 +11,6 @@
 #include <vector>
 #include <cmath> 
 #include <thread>
-#include <chrono>
 #include "Sim.h"
 #include "Renderer.h"
 #include "Model.h"
@@ -34,6 +33,9 @@ void RunSimulation(Model& model) {
     }
     Math::TrajectoryGenerator Generator;
 
+    // Turn debugging axes ON or OFF
+    Simulator.SetShowAxes(false);
+    
     // Initialize Solver
     JointAngles IK_Solver(model);
     
@@ -42,8 +44,8 @@ void RunSimulation(Model& model) {
 
     // Configure Renderer Links (Map geometry to Links)
     Simulator.SetupLink(0, "Base.stl", Params.L0);
-    Simulator.SetupLink(1, "Link.stl", Params.L1);
-    Simulator.SetupLink(2, "Link.stl", Params.L2);
+    Simulator.SetupLink(1, "Link1.stl", Params.L1);
+    Simulator.SetupLink(2, "Link2.stl", Params.L2);
 
     // Define Waypoints in Cartesian Targets, (x, y, z)
     std::vector<PoseTargetXYZ> TargetsXYZ;
@@ -116,10 +118,10 @@ void RunSimulation(Model& model) {
                 
                 // Pause if final position is reached
                 if (LoopCount >= LoopSize){
-                    IsPaused = true;
-                    std::cout << "Simulation Finished. Closing Simulation in 3 seconds." << std::endl;
-                    std::this_thread::sleep_for(std::chrono::seconds(3));
-                    return;
+                    if (!IsPaused) {
+                        IsPaused = true;
+                        std::cout << "Simulation Finished." << std::endl;
+                    }
                 } else {
                     // connect start and end points to loop
                     StartConfig = EndConfig;

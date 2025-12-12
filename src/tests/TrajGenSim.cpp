@@ -17,24 +17,22 @@ int main() {
     if (!Simulator.Init()) return -1;
     Math::TrajectoryGenerator Generator;
 
+    // Turn debugging axes ON or OFF
+    Simulator.SetShowAxes(true);
+    
     // Create Model
     Model RobotModel;
 
     // Initialize Solver with Model
     JointAngles IK_Solver(RobotModel);
-    
-    // Get Parameters reference
-    auto& Params = RobotModel.GetParameters();
 
-    // Configure Robot Dimensions
-    Params.L0 = 0.0; // Base Height Offset
-    Params.L1 = 1.0;  // Link 1 Length
-    Params.L2 = 1.0;  // Link 2 Length
+    // Get Parameters Accessor
+    auto& Params = RobotModel.GetParameters();
 
     // Configure Renderer Links 
     Simulator.SetupLink(0, "Base.stl", Params.L0);
-    Simulator.SetupLink(1, "Link.stl", Params.L1);
-    Simulator.SetupLink(2, "Link.stl", Params.L2);
+    Simulator.SetupLink(1, "Link1.stl", Params.L1);
+    Simulator.SetupLink(2, "Link2.stl", Params.L2);
 
     // FOR TESTING WITH ANGLES IN DEG
     

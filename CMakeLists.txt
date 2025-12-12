@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(RoboticArmSimulation LANGUAGES CXX)
+project(RoboticArmSimulation LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,33 +10,32 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/include/imgui
-    ${GTEST_INCLUDE_DIRS}
 )
 
 # ---------------------- FIND PACKAGES -------------------
 # Perfer newer OpenGL when available.
 cmake_policy(SET CMP0072 NEW)
-
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(GTest)
+find_package(Threads)
 
-# DEFINE SHARED LOGIC
-#file(GLOB CORE_SOURCES
-#    "src/Math/*.cpp" 
-#    "src/Graphics/*.cpp"
-#    "src/Model.cpp"
-#    "src/glad.c"
-#)
+# ---------------------- SOURCE MANAGEMENT -----------------------
+# Get ALL cpp files in src/ (recursively)
+file(GLOB_RECURSE ALL_SRC_CPP "src/*.cpp")
 
-# ---------------------- ADD EXECUTABLES -----------------
-# EXECUTABLE 1: Main Robotic Arm Simulation
-add_executable(Main
-    Main.cpp
-    src/GUI.cpp
-    src/UserInput.cpp
-    src/Model.cpp
-    src/InverseKinematics.cpp
+# Get ONLY the Test files
+file(GLOB_RECURSE TEST_SOURCES "src/Tests/*.cpp")
+
+# Create the "Shared Logic" list
+set(SHARED_SOURCES ${ALL_SRC_CPP})
+list(REMOVE_ITEM SHARED_SOURCES ${TEST_SOURCES})
+
+# Add GLAD (C file) to shared logic
+list(APPEND SHARED_SOURCES "${CMAKE_SOURCE_DIR}/src/glad.c")
+
+# Define ImGui Sources manually (as they are in include/)
+set(IMGUI_SOURCES
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui.cpp
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui_draw.cpp
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui_tables.cpp
@@ -45,35 +44,75 @@ add_executable(Main
     ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_opengl3.cpp
 )
 
-# EXECUTABLE 4: Inverse Kinematics Test
-add_executable(IKTest
-    src/tests/IKTest.cpp
-    src/InverseKinematics.cpp
-    src/Model.cpp
+# ---------------------- EXECUTABLES -----------------
+# EXECUTABLE 1: Main Robotic Arm Simulation
+add_executable(Main
+    Main.cpp
+    ${SHARED_SOURCES}
+    ${IMGUI_SOURCES}
 )
 
-# EXECUTABLE 2: Simulation App
-#add_executable(IK_TrajGen_Sim_Test 
-#    src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
-#    ${CORE_SOURCES}                     # The shared logic
-#)
+target_link_libraries(Main PUBLIC
+    glfw
+    OpenGL::GL
+    dl
+    Threads::Threads
+)
+#[=[
+# EXECUTABLE 2: Inverse Kinematics Test
+if(GTest_FOUND)
+    enable_testing()
+    
+    add_executable(IKTest
+        src/Tests/IKTest.cpp
+        ${SHARED_SOURCES}
+    )
 
-# EXECUTABLE 5: Trajectory Generation Test 
-#add_executable(TrajGen_Sim_Test 
-#    src/TrajGen_Sim_Test.cpp            # The shared logic
-#    ${CORE_SOURCES})                    # The shared logic
+    # Link GTest and standard libs
+    target_link_libraries(IKTest PUBLIC
+        GTest::gtest
+        GTest::gtest_main
+        glfw
+        OpenGL::GL
+        dl
+        Threads::Threads
+    )
+endif()
+]=]
 
-# EXECUTABLE 6: Unit Test for TrajGen (GTest)
-#add_executable(UnitTestsTrajGen
-#    src/UnitTestsTrajGen.cpp
-#    ${CORE_SOURCES}
-#)
+# EXECUTABLE 3: Unit Test Trajectory Generation (GTest)
+add_executable(UnitTestTrajGen
+    src/Tests/UnitTestTrajGen.cpp
+    ${SHARED_SOURCES}
+    ${IMGUI_SOURCES}
+)
+target_link_libraries(UnitTestTrajGen PUBLIC 
+    glfw 
+    OpenGL::GL 
+    dl 
+    Threads::Threads
+    GTest::gtest        
+    GTest::gtest_main
+)        
 
+# EXECUTABLE 4: Main Robotic Arm Simulation Without GUI
+add_executable(TrajGenSim
+    src/Tests/TrajGenSim.cpp
+    ${SHARED_SOURCES}
+    ${IMGUI_SOURCES}
+)
+
+target_link_libraries(TrajGenSim PUBLIC
+    glfw
+    OpenGL::GL
+    dl
+    Threads::Threads
+)
 # -------------- TARGET INCLUDE DIRECTORIES ---------------
 target_include_directories(Main PRIVATE
     ${CMAKE_SOURCE_DIR}/include/GLFW
 )
-
+#[=[
 # ---------------- TARGET LINK LIBRARIES ------------------
 set(RENDER_LIBRARIES
     glfw
@@ -112,4 +151,6 @@ target_link_libraries(IKTest PRIVATE
 #    ${TEST_LIBRARIES}
 #    dl 
 #)
-
+]=]
+enable_testing()
+add_test(NAME GoogleTests COMMAND UnitTests)

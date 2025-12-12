@@ -18,16 +18,8 @@ make -j$(nproc)
 
 # Check if compile succeeded
 if [ $? -eq 0 ]; then
-  echo "=== Build Successful. Launching UnitTestsIK... ==="
-  ./UnitTestsIK
-else
-  echo "=== Build Failed! Check errors above. ==="
-fi
-
-# Check if compile succeeded
-if [ $? -eq 0 ]; then
-  echo "=== Build Successful. Launching UnitTestsTrajGen... ==="
-  ./UnitTestsTrajGen
+  echo "=== Build Successful. Launching Main... ==="
+  ./Main
 else
   echo "=== Build Failed! Check errors above. ==="
 fi

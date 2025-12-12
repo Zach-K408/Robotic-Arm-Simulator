@@ -16,7 +16,7 @@
 namespace Mech524   {
     namespace Graphics  {
 
-        Renderer::Renderer() : MWindow(nullptr), LastTime(0.0), NbFrames(0){
+        Renderer::Renderer() : MWindow(nullptr), LastTime(0.0), NbFrames(0), ShowAxes(true){
             Parts.resize(6);
             for(auto& p : Parts)p.IsActive = false;
         }
@@ -40,7 +40,7 @@ namespace Mech524   {
             "uniform vec4 u_Color;\n"
             "void main()\n"
             "{\n"
-            "   FragColor = vec4(0.62f, 0.15f, 0.15f, 1.0f);\n" //Color red
+            "   FragColor = u_Color;\n" 
             "}\n\0";
 
         /*===========================================================================
@@ -174,7 +174,7 @@ namespace Mech524   {
 
             // Setup Camera
             glm::mat4 View = glm::lookAt(
-                glm::vec3(3.0f, 1.5f, 3.0f), // Camera position 
+                glm::vec3(5.0f, 2.0f, 5.0f), // Camera position 
                 glm::vec3(0.0f, 1.0f, 0.0f), // Camera direction
                 glm::vec3(0.0f, 1.0f, 0.0f)  // Vector for which way is up
             );
@@ -195,10 +195,12 @@ namespace Mech524   {
             }
 
             // Draw Axes 
-            // draw the axes at the origin of this part to see where it is pivoting
-            glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);      // X Axis
-            glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);      // Y Axis
-            glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2);      // Z Axis
+            if (ShowAxes) {
+                // Draw the axes at the origin of this part to see where it is pivoting
+                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);      // X Axis
+                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);      // Y Axis
+                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2);      // Z Axis
+            }
 
             // Drawing the Link 1 that is STATIC (ID 1) 
             glm::mat4 ModelLink1 = ModelBase;
@@ -216,10 +218,13 @@ namespace Mech524   {
                 glBindVertexArray(Parts[1].VAO);
                 glDrawArrays(GL_TRIANGLES, 0, Parts[1].VertexCount);
 
-                // Draw Axes at Link 1 Pivot
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2); 
+                // Draw Axes 
+                if (ShowAxes) {
+                    // Draw Axes at Link 1 Pivot
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2);
+                } 
             }
             
             // Drawing the Link 2 that is STATIC (ID 2) 
@@ -235,10 +240,13 @@ namespace Mech524   {
                 glBindVertexArray(Parts[2].VAO);
                 glDrawArrays(GL_TRIANGLES, 0, Parts[2].VertexCount);
 
-                // Draw Axes at Link 2 Pivot
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
-                glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2); 
+                // Draw Axes 
+                if (ShowAxes) {
+                    // Draw Axes at Link 2 Pivot
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 0, 2);
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 2, 2);
+                    glBindVertexArray(DebugVAO); glDrawArrays(GL_LINES, 4, 2); 
+                }
             }
 
             // FPS counter loop
@@ -266,13 +274,28 @@ namespace Mech524   {
             glfwPollEvents();
         }
 
-        // checks if the simulation is still open
+        /*===========================================================================
+        * Method: IsOpen
+        * Description: Checks if the window should keep running.
+        */
         bool Renderer::IsOpen(){
+            // If MWindow is null, we are already closed!
+            if (MWindow == nullptr) {
+                return false;
+            }
             return !glfwWindowShouldClose(MWindow);
         }
 
+        /*===========================================================================
+        * Method:       Close
+        * Description:  Terminates GLFW and cleans up.
+        */
         void Renderer::Close(){
-            glfwTerminate();
+            // Only terminate if we haven't already
+            if (MWindow != nullptr) {
+                glfwDestroyWindow(MWindow); // Clean up the window specifically
+                MWindow = nullptr;          // Flag that we are closed
+            }
         }
 
         // Helper function to print Shader errors
@@ -383,6 +406,13 @@ namespace Mech524   {
             // Clean up
             glBindVertexArray(0);
         }   
+        /*===========================================================================
+        * Method:       SetShowAxes
+        * Description:  Toggles the visibility of the debug coordinate frames.
+        */
+        void Renderer::SetShowAxes(bool show) {
+            ShowAxes = show;
+        }
 
     } // namespace Graphics
 } // namespace Mech524
