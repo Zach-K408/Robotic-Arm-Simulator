@@ -1,70 +1,115 @@
 cmake_minimum_required(VERSION 3.10)
-project(robotic_arm_simulator_ LANGUAGES CXX) 
+project(RoboticArmSimulation LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
 
+# ---------------------- INCLUDE DIRECTORIES -------------
 include_directories(
-    ${CMAKE_SOURCE_DIR}/imgui
+    ${CMAKE_SOURCE_DIR}/header
+    ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/include/imgui
     ${GTEST_INCLUDE_DIRS}
-    "C:/msys64/mingw64/include"
 )
 
-link_directories("C:/msys64/mingw64/lib")
-
-# User Interface
-add_executable(app
-    app.cpp
-    src/user_input.cpp
-    src/model.cpp
-    imgui/imgui.cpp
-    imgui/imgui_draw.cpp
-    imgui/imgui_tables.cpp
-    imgui/imgui_widgets.cpp
-    imgui/backends/imgui_impl_glfw.cpp
-    imgui/backends/imgui_impl_opengl3.cpp
-)
-
-# Inverse Kinematics
-add_executable(main
-    src/main.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
-)
-
-add_executable(test
-    src/unit_test.cpp
-    src/inverse_kinematics.cpp
-    src/model.cpp
-)
+# ---------------------- FIND PACKAGES -------------------
+# Perfer newer OpenGL when available.
+cmake_policy(SET CMP0072 NEW)
 
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
-find_package(GTest REQUIRED)
+find_package(GTest)
 
-# User Interface
-target_include_directories(app PRIVATE
-usr/include/GLFW
+# DEFINE SHARED LOGIC
+#file(GLOB CORE_SOURCES
+#    "src/Math/*.cpp" 
+#    "src/Graphics/*.cpp"
+#    "src/Model.cpp"
+#    "src/glad.c"
+#)
+
+# ---------------------- ADD EXECUTABLES -----------------
+# EXECUTABLE 1: Main Robotic Arm Simulation
+add_executable(Main
+    Main.cpp
+    src/GUI.cpp
+    src/UserInput.cpp
+    src/Model.cpp
+    src/InverseKinematics.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_draw.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_tables.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_widgets.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_glfw.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_opengl3.cpp
 )
 
-target_link_libraries(app PRIVATE
-glfw
-OpenGL::GL
-GTest::gtest 
-GTest::gtest_main
-pthread
+# EXECUTABLE 4: Inverse Kinematics Test
+add_executable(IKTest
+    src/tests/IKTest.cpp
+    src/InverseKinematics.cpp
+    src/Model.cpp
 )
 
-# Inverse Kinematics
-target_include_directories(main PRIVATE)
+# EXECUTABLE 2: Simulation App
+#add_executable(IK_TrajGen_Sim_Test 
+#    src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
+#    ${CORE_SOURCES}                     # The shared logic
+#)
 
-target_link_libraries(main PRIVATE
-GTest::gtest
-GTest::gtest_main
-pthread
+# EXECUTABLE 5: Trajectory Generation Test 
+#add_executable(TrajGen_Sim_Test 
+#    src/TrajGen_Sim_Test.cpp            # The shared logic
+#    ${CORE_SOURCES})                    # The shared logic
+
+# EXECUTABLE 6: Unit Test for TrajGen (GTest)
+#add_executable(UnitTestsTrajGen
+#    src/UnitTestsTrajGen.cpp
+#    ${CORE_SOURCES}
+#)
+
+# -------------- TARGET INCLUDE DIRECTORIES ---------------
+target_include_directories(Main PRIVATE
+    ${CMAKE_SOURCE_DIR}/include/GLFW
 )
 
+# ---------------- TARGET LINK LIBRARIES ------------------
+set(RENDER_LIBRARIES
+    glfw
+    OpenGL::GL
+)
 
+set(TEST_LIBRARIES
+    GTest::gtest 
+    GTest::gtest_main
+    pthread
+)
+
+target_link_libraries(Main PRIVATE
+    ${RENDER_LIBRARIES}
+)
+
+target_link_libraries(IKTest PRIVATE
+    ${TEST_LIBRARIES}
+)
+
+#target_link_libraries(IKTrajGenSimTest PRIVATE 
+#    ${RENDER_LIBRARIES}
+#    ${TEST_LIBRARIES}
+#    dl 
+#)
+
+#target_link_libraries(UnitTestsTrajGen PRIVATE 
+#    ${RENDER_LIBRARIES}
+#    ${TEST_LIBRARIES}
+#    dl 
+#)
+
+# Link all required libraries (GLFW for window, OpenGL for rendering)
+#target_link_libraries(TrajGenSimTest PRIVATE 
+#    ${RENDER_LIBRARIES}
+#    ${TEST_LIBRARIES}
+#    dl 
+#)
 

@@ -1,53 +1,83 @@
-#include "Model.h" // Ensure path matches your folder structure
-#include <cmath>
-#include <algorithm>
+/******************************************************************************
+* File: Model.cpp
+* Purpose: Stores and manages the model data of the robotic arm.
+* Description: The model class serves as the central interface for accessing
+* data used in other modules (i.e. InverseKinematics.cpp and Trajectory.cpp).
+* It encapsulates model information such as the system parameters, 
+* joint angles, and workspace constraints. 
+******************************************************************************/
+
+/*********************************** INCLUDES ********************************/
+#include "Model.h"
+
+/******************************* CLASS DEFINITIONS ***************************/
 
 /*===========================================================================
-* Method:       Gets the parameters of the model.
-* Arguments:    None.
-* Returns:      Parameters (struct).
+* Method: Gets the parameters of the model.
+* Arguments: None.
+* Returns: Parameters (struct).
 */
 Parameters& Model::GetParameters() {
-    return P;
+  return P;
 }
 
 /*===========================================================================
-* Method:       Sets the model parameters.
+* Method: Sets the parameters stored in the model.
+* Arguments: New parameters (struct)
+* Returns: None.
 */
 void Model::SetParameters(Parameters &NewP) {
-    P = NewP;
-    UpdateConstraints(); // Update L1/L2 math if params change
+  P = NewP;
 }
 
 /*===========================================================================
-* Method:       Gets the workspace constraints of the model.
-* Arguments:    None.
-* Returns:      Workspace constraints (struct).
-*/
-WorkspaceConstraints& Model::GetConstraints() {
-    return WC;
-}
-
-/*===========================================================================
-* Method:       Defines the outer and inner radial constraints.
+* Method: Updates the workspace constraints of the model.
+* Arguments: None.
+* Returns: None.
 */
 void Model::UpdateConstraints() {
-    // Calculates the constraints based on L1 and L2
-    WC.OuterRadius = P.L1 + P.L2;
-    WC.InnerRadius = std::abs(P.L1 - P.L2); 
+  
+  // Update workspace constraints everytime GetConstraints() is called to 
+  // ensure that they are consistent with current parameters.
+  WC.OuterRadius = P.L1 + P.L2;
+  WC.InnerRadius = P.L1 - P.L2;
 }
 
 /*===========================================================================
-* Method: Gets the resulting solution given the model.
+* Method: Gets the workspace constraints of the model.
+* Arguments: None.
+* Returns: Parameter dependent workspace constraints (struct).
+*/
+WorkspaceConstraints& Model::GetConstraints() {
+  UpdateConstraints();
+  return WC;
+}
+
+/*===========================================================================
+* Method: Gets the resulting solution stored in the model.
+* Arguments: None.
+* Returns: Solution (struct).
 */
 Solution& Model::GetSolution() {
-    return S;
+  return S;
 }
 
 /*===========================================================================
-* Method: Sets the joint angles solution.
-* (REQUIRED because it is declared in Model.h and used in InverseKinematics)
+* Method: Sets the solution stored in the model.
+* Arguments: New Solution (struct).
+* Returns: None.
 */
 void Model::SetSolution(Solution &NewS) {
-    S = NewS;
+  S = NewS;
 }
+
+/*===========================================================================
+* Method: Defines the outer and inner radial constraints. (Planar)
+* Arguments: None.
+* Returns: Solution (struct).
+
+WorkspaceConstraints::WorkspaceConstraints(Parameters &P) {
+  OuterRadius = P.L1 + P.L2;
+  InnerRadius = P.L1 - P.L2;
+}
+*/
