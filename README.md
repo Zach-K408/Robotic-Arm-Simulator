@@ -36,47 +36,33 @@ Insert image of simulation with labeled axes <>
 
 ## How to Run
 
-Inorder to run the project main you must have  
+To run the robotic arm simulation follow the procedure below corresponding to the operating system in use. Please note that if you are using an OS other than Linux/WSL you will have to modify the CMakeList.txt, so CMake can find the correct dependencies on your computer. The build requires that you have a C++ compatible compiler of version C++17 or later, a version of CMake 3.10 or later, and a GLFW version 3.3 or later.
 
-Download ImGui from https://github.com/ocornut/imgui (master branch) and place the required files into the following directory structure:
+The ImGui dependencies have been retrieved from https://github.com/ocornut/imgui (master branch) and placed in `./include/imgui`.
 
-```
-project/
-├── imgui/
-    ├── imgui.h
-    ├── imgui.cpp
-    ├── imgui_draw.cpp
-    ├── imgui_widgets.cpp
-    ├── imgui_tables.cpp
-    ├── imgui_internal.h
-    ├── imstb_rectpack.h
-    ├── imstb_textedit.h
-    ├── imstb_truetype.h
-    ├── backends/
-        ├── imgui_impl_glfw.cpp
-        ├── imgui_impl_glfw.h
-        ├── imgui_impl_opengl3.cpp
-        ├── imgui_impl_opengl3.h
-        ├── imgui_impl_opengl3_loader.h
-```
 ### Linux
 Install `g++` from GNU Compiler Collection: 
 ```
 sudo apt update
 sudo apt install g++
+g++ --version
 ```
 Install CMake:
 ```
 sudo apt install cmake
+cmake --version
 ```
 Install GLFW:
 ```
 sudo apt install libglfw3-dev
+apt show libglfw3-dev
 ```
 Install OpenGL3:
 ```
 sudo apt install libgl1-mesa-dev
 sudo apt install mesa-utils
+apt show libgl1-mesa-dev
+apt show mesa-utils
 ```
 Inside the project root directory, open a command window and run:
 ```
@@ -85,11 +71,11 @@ cd build
 cmake ..
 make 
 ```
-<p>Note: only run `mkdir build` if build folder doesn't exist. </p>
+Note: only run `mkdir build` if build folder doesn't exist. If you need to remove the build folder you can run `rm -rf build`.
 
-If your executable is named "app", run:
+Now to launch the main executable, run:
 ```
-./app.exe
+./Main
 ```
 
 ### Windows
@@ -102,7 +88,7 @@ Install `g++` from MinWG:
 5. Select "Finish".
 6. Add the MinGW-w64 toolchain by running the following command:
 ```
-pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
+pacman -S --needed base-devel mingw-w64-x86_64-toolchain
 ```
 7. Add the path of MinGW `bin` folder to your `PATH` environment variable.
     - In the Start menu, search for "environment".
@@ -114,6 +100,8 @@ pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
     C:\msys64\mingw64\bin
     ```
     - Select "OK". 
+
+Note: Make sure the environment in use (i.e. VSCode) can find the compiler.
 
 Install CMake:
 
@@ -129,9 +117,14 @@ Install GLFW:
 1. Download pre-compiled binaries from https://www.glfw.org/download.html.
 2. Store in a convient locations such as:
 ```
-C:\glfw
+C:\GLFW
 ```
-3. Include path to lib-mingw-w64 and GLFW in your build file.
+3. Ensure CMake can find the required GLFW libraries.
+```
+glfw-3.4.bin.WIN64\lib-mingw-w64
+```
+
+Note: OpenGL is already installed on modern Windows OS.
 
 Open command line and run:
 ```
@@ -141,33 +134,39 @@ cmake -G "MinGW Makefiles" ..
 mingw32-make
 ```
 
-To launch application named "app" run:
+Note: only run `mkdir build` if build folder doesn't exist. If you need to remove the build folder you can run `rm -rf build`.
+
+To launch main executable, run:
 ```
-./app.exe
+./Main.exe
 ```
 ### MacOS
 
-Install `g++` from Command-Line Tools:
+Install C++ compatible compiler (Clang) from Command Line Tools:
 ```
 xcode-select --install
+clang++ --version
 ```
-Install Homebrew:
 
+Install Homebrew:
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew --version
 ```
 
 Install CMake:
-
 ```
 brew install cmake
+cmake --version
 ```
 
 Install GLFW:
-
 ```
 brew install glfw
+glfwinfo
 ```
+
+Note: OpenGL is already installed on modern MacOS.
 
 Inside the project root directory, open a command window and run:
 ```
@@ -176,11 +175,11 @@ cd build
 cmake ..
 make 
 ```
-<p>Note: only run `mkdir build` if build folder doesn't exist. </p>
+Note: only run `mkdir build` if build folder doesn't exist. If you need to remove the build folder you can run `rm -rf build`.
 
-If your executable is named "app", run:
+To launch main executable, run:
 ```
-./app.exe
+./Main
 ```
 
 ## Dependencies
@@ -189,58 +188,14 @@ If your executable is named "app", run:
 - A compiler supporting version C++17 or later is required.
 - CMake version 3.10 or later is required.
 - GLFW version 3.3 or later is required.
-- OpenGL version 3.0 or later is required.
-- ImGui files from https://github.com/ocornut/imgui master branch:
-    - imgui.h
-    - imgui.cpp
-    - imgui_draw.cpp
-    - imgui_widgets.cpp
-    - imgui_tables.cpp
-    - imgui_internal.h
-    - imstb_rectpack.h
-    - imstb_textedit.h
-    - imstb_truetype.h
-    - imgui_impl_glfw.cpp
-    - imgui_impl_glfw.h
-    - imgui_impl_opengl3.cpp
-    - imgui_impl_opengl3.h
-    - imgui_impl_opengl3_loader.h
+- OpenGL version 3.0 or later is recommended.
 
 ### Runtime
 - `<iostream>` 
 - `<stdio>`
-- `<string>` 
 - `<cmath>`
 
-# Inverse Kinematics Solver
-
-This program solves the joint angles of a two-link RR mechanism for a desired end-effector position in 3D space using a closed-form algebraic solution. The mechanism is allowed to rotate about the vertical base-aligned Y-axis, while each revolute joint is constrained to rotate only about an axis perpendicular to the plane defined by the two links.
-
-The workspace class defines the reachable X,Y,Z positions of the end-effector, as defined in figure #. The inverse kinematics class verifies whether the computed joint angles place the mechanism outside this workspace, evaluates both possible solutions (elbow-up and elbow-down), and stores the user-requested configuration only if it is valid.
-
-Note: It is assumed that link 1 (L1) is greater than link 2 (L2) or else the second link can collide with the base.
-# Objectives
-- Inverse kinematic solver for two-linked RR mechanism.
-- Tragectory generator
-- Graphical user-interface
-- Graphical simulator
-
-# Styling
-- Pascal Naming Convention (i.e. FirstName).
-- Space above each comment section or line.
-- Max line length of 80 characters.
-- Header for include statements, class and function definitions. 
-
-# How to Compile the programs Using CMakeList
-1. Open Git bash in the prject folder
-2. Go to build folder:
-    - cd build
-3. Configure the project:
-    - cmake ..
-4. Compile the code:
-    - make
-
-# How to install CMake & OpenGL and run the simulator
+# Optional: Automatically Install G++, CMake and OpenGL,  and Run a Simulator (Linux/WSL only)
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
     - bash SetupEnv.sh
 2. To compile and run the simulation with IK + TrajGen + Simulation:
