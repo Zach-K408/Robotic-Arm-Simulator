@@ -17,8 +17,11 @@ enum class ElbowConfiguration {
 // Stores the parameters used in the model.
 struct Parameters {
   double Xe = 0;
-  double Ye = 2;
+  double Ye = 3;
   double Ze = 0;
+  double Xs = 0;
+  double Ys = 3;
+  double Zs = 0;
   double L1 = 2;
   double L2 = 1;
   float SimTime = 5.0;
