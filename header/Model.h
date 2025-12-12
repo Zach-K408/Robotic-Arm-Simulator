@@ -2,13 +2,11 @@
 #define MODEL_H
 
 /*********************************** INCLUDES ********************************/
+#include "Model.h"
 #include <cmath>
 #define _USE_MATH_DEFINES
 
 /******************************* CLASS DEFINITIONS ***************************/
-
-// forward declaration (so WorkspaceConstraints can use model)
-class Model;
 
 // Encodes the elbow up configuration as "Up" and elbow down as "Down".
 enum class ElbowConfiguration {

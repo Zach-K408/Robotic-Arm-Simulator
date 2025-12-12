@@ -1,5 +1,5 @@
 /******************************************************************************
-* File: App.cpp
+* File: GUI.cpp
 * Purpose: Setup and run main application window for user input.
 * Description: Initializes GLFW with error callback. Selects version of 
 * OpenGL/GLSL. Creates the main application window. Initializes ImGui and the 
@@ -10,8 +10,8 @@
 
 /*********************************** INCLUDES ********************************/
 #include "imgui/imgui.h"
-#include "backends/imgui_impl_glfw.h"
-#include "backends/imgui_impl_opengl3.h"
+#include "imgui/backends/imgui_impl_glfw.h"
+#include "imgui/backends/imgui_impl_opengl3.h"
 #include "UserInput.h"
 #include "Model.h"
 #include <stdio.h>
@@ -38,9 +38,9 @@ static void glfw_error_callback(int error, const char* description) {
 * (user_input.h) class. Enters loop for event handling and rendering. Cleans up
 * ImGui and GLFW resources.
 * Arguments: None.
-* Returns: 0 on success, 1 on fail (int).
+* Returns: None.
 */
-int main() {   
+int RunGUI(Model &model) {   
     
   // Print error message and exit if GLFW initialization fails.
   glfwSetErrorCallback(glfw_error_callback);
@@ -114,9 +114,6 @@ int main() {
   ImGui_ImplOpenGL3_Init(glsl_version);
   ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
-  // Instantiate model class (only instantiate once)
-  Model model;
-
   // Instantiate window class
   UserInput::Window W(model);
 
@@ -181,8 +178,8 @@ int main() {
   glfwTerminate();
 
   std::cout << "Xe = " << model.GetParameters().Xe << std::endl;
-  std::cout << "Xe = " << model.GetParameters().SimTime << std::endl;
-  std::cout << "Xe = " << static_cast<int>(model.GetParameters().Position)
+  std::cout << "Time = " << model.GetParameters().SimTime << std::endl;
+  std::cout << "Config = " << static_cast<int>(model.GetParameters().Position)
   << std::endl;
 
   return 0;

@@ -6,18 +6,24 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # ---------------------- INCLUDE DIRECTORIES -------------
 include_directories(
-    ${GTEST_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/header
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/include/imgui
+    ${GTEST_INCLUDE_DIRS}
 )
 
 # ---------------------- FIND PACKAGES -------------------
 # Perfer newer OpenGL when available.
 cmake_policy(SET CMP0072 NEW)
 
+# Tell CMake where to find glfw
+#set(GLFW3_DIR "/usr/lib/x86_64-linux-gnu/cmake/glfw3")
+#set(GLFW_LIB "/usr/lib/x86_64-linux-gnu/libglfw.so")
+#set(GLFW_INCLUDE "/usr/include")
+
+find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
-find_package(glfw3 3.3 REQUIRED)
 find_package(GTest)
 
 # DEFINE SHARED LOGIC
@@ -30,7 +36,18 @@ find_package(GTest)
 
 # ---------------------- ADD EXECUTABLES -----------------
 # EXECUTABLE 1: Main Routine
-
+add_executable(Main
+    Main.cpp
+    src/GUI.cpp
+    src/UserInput.cpp
+    src/Model.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_draw.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_tables.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/imgui_widgets.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_glfw.cpp
+    ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_opengl3.cpp
+)
 
 # EXECUTABLE 2: Simulation App
 #add_executable(IK_TrajGen_Sim_Test 
@@ -38,22 +55,8 @@ find_package(GTest)
 #    ${CORE_SOURCES}                     # The shared logic
 #)
 
-
-# EXECUTABLE 3: User Interface App
-#add_executable(App
-#    App.cpp
-#    src/UserInput.cpp
-#    src/Model.cpp
-#    imgui/imgui.cpp
-#    imgui/imgui_draw.cpp
-#    imgui/imgui_tables.cpp
-#    imgui/imgui_widgets.cpp
-#    imgui/backends/imgui_impl_glfw.cpp
-#    imgui/backends/imgui_impl_opengl3.cpp
-#)
-
 # EXECUTABLE 4: Inverse Kinematics Test
-add_executable(Test
+add_executable(IKTest
     src/tests/IKTest.cpp
     src/InverseKinematics.cpp
     src/Model.cpp
@@ -71,12 +74,12 @@ add_executable(Test
 #)
 
 # -------------- TARGET INCLUDE DIRECTORIES ---------------
-#target_include_directories(App PRIVATE
-#usr/include/GLFW
-#)
+target_include_directories(Main PRIVATE
+    ${CMAKE_SOURCE_DIR}/include/GLFW
+)
 
 # ---------------- TARGET LINK LIBRARIES ------------------
-set(RENDER_LIBARIES
+set(RENDER_LIBRARIES
     glfw
     OpenGL::GL
 )
@@ -93,13 +96,12 @@ set(TEST_LIBRARIES
 #    dl 
 #)
 
-#target_link_libraries(App PRIVATE
-#    ${RENDER_LIBRARIES}
-#    ${TEST_LIBRARIES}
-#)
-
-target_link_libraries(Test PRIVATE
+target_link_libraries(IKTest PRIVATE
     ${TEST_LIBRARIES}
+)
+
+target_link_libraries(Main PRIVATE
+    ${RENDER_LIBRARIES}
 )
 
 #target_link_libraries(UnitTestsTrajGen PRIVATE 
