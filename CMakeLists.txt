@@ -17,11 +17,6 @@ include_directories(
 # Perfer newer OpenGL when available.
 cmake_policy(SET CMP0072 NEW)
 
-# Tell CMake where to find glfw
-#set(GLFW3_DIR "/usr/lib/x86_64-linux-gnu/cmake/glfw3")
-#set(GLFW_LIB "/usr/lib/x86_64-linux-gnu/libglfw.so")
-#set(GLFW_INCLUDE "/usr/include")
-
 find_package(glfw3 REQUIRED)
 find_package(OpenGL REQUIRED)
 find_package(GTest)
@@ -35,12 +30,13 @@ find_package(GTest)
 #)
 
 # ---------------------- ADD EXECUTABLES -----------------
-# EXECUTABLE 1: Main Routine
+# EXECUTABLE 1: Main Robotic Arm Simulation
 add_executable(Main
     Main.cpp
     src/GUI.cpp
     src/UserInput.cpp
     src/Model.cpp
+    src/InverseKinematics.cpp
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui.cpp
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui_draw.cpp
     ${CMAKE_SOURCE_DIR}/include/imgui/imgui_tables.cpp
@@ -49,18 +45,18 @@ add_executable(Main
     ${CMAKE_SOURCE_DIR}/include/imgui/backends/imgui_impl_opengl3.cpp
 )
 
-# EXECUTABLE 2: Simulation App
-#add_executable(IK_TrajGen_Sim_Test 
-#    src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
-#    ${CORE_SOURCES}                     # The shared logic
-#)
-
 # EXECUTABLE 4: Inverse Kinematics Test
 add_executable(IKTest
     src/tests/IKTest.cpp
     src/InverseKinematics.cpp
     src/Model.cpp
 )
+
+# EXECUTABLE 2: Simulation App
+#add_executable(IK_TrajGen_Sim_Test 
+#    src/IK_TrajGen_Sim_Test.cpp         # The specific entry point
+#    ${CORE_SOURCES}                     # The shared logic
+#)
 
 # EXECUTABLE 5: Trajectory Generation Test 
 #add_executable(TrajGen_Sim_Test 
@@ -90,19 +86,19 @@ set(TEST_LIBRARIES
     pthread
 )
 
-#target_link_libraries(IKTrajGenSimTest PRIVATE 
-#    ${RENDER_LIBRARIES}
-#    ${TEST_LIBRARIES}
-#    dl 
-#)
+target_link_libraries(Main PRIVATE
+    ${RENDER_LIBRARIES}
+)
 
 target_link_libraries(IKTest PRIVATE
     ${TEST_LIBRARIES}
 )
 
-target_link_libraries(Main PRIVATE
-    ${RENDER_LIBRARIES}
-)
+#target_link_libraries(IKTrajGenSimTest PRIVATE 
+#    ${RENDER_LIBRARIES}
+#    ${TEST_LIBRARIES}
+#    dl 
+#)
 
 #target_link_libraries(UnitTestsTrajGen PRIVATE 
 #    ${RENDER_LIBRARIES}
