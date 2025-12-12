@@ -1,8 +1,36 @@
-# User Interface
+# Robotic Arm Simulation
 
-## About the Program
-This program provides an interface for users to control the model and simulation parameters of a two-linked RR mechanism.
+## About the Repository
+This repository simulates the inverse kinematics of a planar two-linked RR mechanism embedded 3D space by allowing rotation about the vertical axis that coincides with the base. The project consists of four main components: a graphical user interface (GUI) for specifying model and simulation parameters, a inverse kinematics (IK) module for solving the corresponding joint angles, a trajectory generation module for intepolating the path between two pose states, and a simulation module for visualizing the resulting motion. Additionally, the frameworks used are: ImGui for widget support, GLFW for window and context creation, and OpenGL for rendering.
+
+### Graphical User Interface
+This module provides an interface for users to control the model and simulation parameters of a two-linked RR mechanism.
 The user has the option to choose the desired end-effector location (X,Y,Z), the simulation time, and desired elbow configuration either up or down. The entered values are saved to the Model and used in the inverse kinematics, trajectory generation, and simulation programs.
+
+<p align="center">
+  <img src="./assets/images/GUI.jpg" alt="Figure 1">
+</p>
+
+*Figure 1: Graphical user interface (GUI) for model and simulation parameter selection.*
+
+Note: GUI.cpp bases off of example code from: https://github.com/ocornut/imgui/blob/master/examples/example_glfw_opengl3/main.cpp.
+
+### Inverse Kinematics
+This module solves the joint angles of a two-link RR mechanism for a desired end-effector position in 3D space using a closed-form algebraic solution. The mechanism is allowed to rotate about the vertical base-aligned Y-axis, while each revolute joint is constrained to rotate only about an axis perpendicular to the plane defined by the two links.
+
+<p align="center">
+  <img src="./assets/images/IK.png" alt="Figure 1">
+</p>
+
+*Figure 2: Illusration of the two-link RR mechanism coplanar with the X-Y plane.*
+
+Note: The default value of link 1 (L1) is intentionally greater than link 2 (L2) to prevent the second link from colliding with the base (point "O" in figure 2).
+
+The workspace class defines the reachable X,Y,Z positions of the end-effector. The joint angles class verifies whether the computed joint angles place the mechanism outside this workspace, evaluates both possible solutions (elbow-up and elbow-down), and stores the user-requested configuration only if it is valid.
+
+### Trajectory Generation
+
+### Simulation
 
 Insert image of simulation with labeled axes <>
 
