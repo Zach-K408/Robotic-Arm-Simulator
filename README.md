@@ -1,4 +1,4 @@
-# Robotic Arm Simulation
+# Robotic Arm Simulator
 
 ## About the Repository
 This repository simulates the inverse kinematics of a planar two-linked RR mechanism embedded 3D space by allowing rotation about the vertical axis that coincides with the base. The project consists of four main components: a graphical user interface (GUI) for specifying model and simulation parameters, a inverse kinematics (IK) module for solving the corresponding joint angles, a trajectory generation module for intepolating the path between two pose states, and a simulation module for visualizing the resulting motion. Additionally, the frameworks used are: ImGui for widget support, GLFW for window and context creation, and OpenGL for rendering.
@@ -22,7 +22,7 @@ This module solves the joint angles of a two-link RR mechanism for a desired end
   <img src="./assets/images/IK.png" alt="Figure 1">
 </p>
 
-*Figure 2: Illusration of the two-link RR mechanism coplanar with the X-Y plane.*
+*Figure 2: Illusration of the two-link RR mechanism coplanar with the X-Y plane. Retrieved from: https://www.daslhub.org/unlv/wiki/doku.php?id=2_link_kinematics.*
 
 Note: The default value of link 1 (L1) is intentionally greater than link 2 (L2) to prevent the second link from colliding with the base (point "O" in figure 2).
 
@@ -35,6 +35,9 @@ The workspace class defines the reachable X,Y,Z positions of the end-effector. T
 Insert image of simulation with labeled axes <>
 
 ## How to Run
+
+Inorder to run the project main you must have  
+
 Download ImGui from https://github.com/ocornut/imgui (master branch) and place the required files into the following directory structure:
 
 ```
