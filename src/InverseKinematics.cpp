@@ -12,6 +12,7 @@
 #include "Model.h"
 #include "InverseKinematics.h"
 #include <cmath>
+#include <iostream>
 #define NULL __null
 
 /******************************* CLASS DEFINITIONS ***************************/
@@ -22,8 +23,8 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  Workspace::Workspace(Model &m) : model(m), P(m.GetParameters()), 
-                                   WC(m.GetConstraints()), IsReachable(true),
+  Workspace::Workspace(Model &m) : model(m), P(m.GetParameters()), WC(m.GetConstraints()),
+                                   IsReachable(true),
                                    DistanceXYZ(0.0), DistanceXZ(0.0) {}
 
   /*===========================================================================
@@ -47,6 +48,17 @@ namespace InverseKinematics {
   * Returns: 0 if reachable, otherwise 1 (Bool). 
   */
   bool Workspace::Validate() {
+
+    // Ensure IsReachable is intially set to true.
+    IsReachable = true;
+
+    // Update workspace constraints
+    model.UpdateConstraints();
+
+    std::cout << DistanceXYZ << std::endl;
+    std::cout << WC.OuterRadius << std::endl;
+    std::cout << WC.InnerRadius << std::endl;
+    
     if (DistanceXYZ > WC.OuterRadius) {
 
       // Selected position is too far and outside workspace.
@@ -84,8 +96,7 @@ namespace InverseKinematics {
   * Arguments: None.
   * Returns: None. 
   */
-  JointAngles::JointAngles(Model &m) : model(m), P(m.GetParameters()), 
-                                       WC(m.GetConstraints()), 
+  JointAngles::JointAngles(Model &m) : model(m), P(m.GetParameters()), WC(m.GetConstraints()),
                                        S(m.GetSolution()), K1(0.0), K2(0.0) {}
 
   /*===========================================================================
@@ -95,6 +106,10 @@ namespace InverseKinematics {
   * Returns: 0 if valid, otherwise 1 (Bool). 
   */
   bool JointAngles::IsValid(Solution &J) {
+
+    // Update workspace constraints
+    model.UpdateConstraints();
+
     if (J.Theta1 < WC.MinTheta1) {
       return false;
     }
@@ -117,6 +132,7 @@ namespace InverseKinematics {
   * Returns: Theta0, Theta1, and Theta2 (Struct). 
   */
   Solution JointAngles::Compute(ElbowConfiguration E) {
+    model.UpdateConstraints();
     Workspace W(model);
     W.Distance();
     

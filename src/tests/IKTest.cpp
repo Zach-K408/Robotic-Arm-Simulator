@@ -17,17 +17,19 @@ class IKTest : public ::testing::Test {
   protected:
     Model TestModel;
     Parameters TestP;
-    WorkspaceConstraints TestWC;
-    InverseKinematics::Workspace TestW;
+    WorkspaceConstraints& TestWC;
     InverseKinematics::JointAngles TestJ;
+    InverseKinematics::Workspace TestW;
 
     /*===========================================================================
     * Constructor: Default constructor that initializes the Workspace and 
-    * JointAngles objects with the testing model. 
+    * JointAngles objects with the testing model. Note: TestWC, TestJ, and TestW
+    * are binded to the TestModel instance, so changes to the TestModel are
+    * automatically reflected.
     * Arguments: None.
     * Returns: None.
     */
-    IKTest() : TestW(TestModel), TestJ(TestModel) {};
+    IKTest() : TestWC(TestModel.GetConstraints()), TestW(TestModel), TestJ(TestModel) {};
 
     /*===========================================================================
     * Method: Initializes a new model instance for testing. GoogleTest 
@@ -48,8 +50,8 @@ class IKTest : public ::testing::Test {
     TestModel.SetParameters(TestP);
 
     // Update workspace constraints
-    TestWC = TestModel.GetConstraints();
-
+    TestModel.UpdateConstraints();
+    
     // Update distances to end-effector
     TestW.Distance();
 

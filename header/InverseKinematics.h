@@ -10,7 +10,7 @@ namespace InverseKinematics {
     private:
       Model &model;
       Parameters &P;
-      WorkspaceConstraints WC;
+      WorkspaceConstraints &WC;
       bool IsReachable;
       double DistanceXYZ;
       double DistanceXZ;
@@ -37,7 +37,7 @@ namespace InverseKinematics {
     private:
       Model &model;
       Parameters &P;
-      WorkspaceConstraints WC;
+      WorkspaceConstraints &WC;
       Solution &S;
       double K1, K2;
     

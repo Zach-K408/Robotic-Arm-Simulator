@@ -5,6 +5,7 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "C:/msys64/mingw64/include",
+                "C:/msys64/mingw64/lib",
                 "C:/googletest/googletest/include"
             ],
             "defines": [

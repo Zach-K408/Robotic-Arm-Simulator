@@ -1,5 +1,5 @@
 /******************************************************************************
-* File: app.cpp
+* File: App.cpp
 * Purpose: Setup and run main application window for user input.
 * Description: Initializes GLFW with error callback. Selects version of 
 * OpenGL/GLSL. Creates the main application window. Initializes ImGui and the 
