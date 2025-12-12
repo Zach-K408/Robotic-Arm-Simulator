@@ -2,8 +2,12 @@
 #define USER_INPUT
 
 /*********************************** INCLUDES ********************************/
-#include <string>
 #include "Model.h"
+
+/****************************** FUNCTION DEFINITIONS *************************/
+
+// Converts an Enum to constant char pointer. 
+const char* EnumToString(ElbowConfiguration E);
 
 /*************************************** CLASS DEFINITIONS *******************/
 namespace UserInput {
@@ -71,6 +75,23 @@ namespace UserInput {
 
       // Method that adds an simulation widget to the main window.
       void Add() override;
+
+      // Method that provides feedback about the configuration widget to the
+      // user on the main window.
+      void Feedback() override;
+  };
+  
+  class Start : public Object {
+    private:
+      bool submitted;
+
+    public:
+      // Constructor that intializes a Configuration object and calls the base
+      // class constructor.
+      Start(Model &m) : Object(m), submitted(false) {};
+
+      // Method that adds a start button to the main window.
+      void Add() override;
   };
 
   class Window {
@@ -80,12 +101,13 @@ namespace UserInput {
       EndEffector E; 
       Simulation S;
       Configuration C;
+      Start SS;
       Model &model;
     
     public:
       // Constructor that intializes a window object, a reference to the model,
       // and the objects used to add widgets to the main window.
-      Window(Model& m) : model(m), E(m), S(m), C(m) {};
+      Window(Model& m) : model(m), E(m), S(m), C(m), SS(m) {};
       
       // Method that calls class methods to add widgets to the main window.
       void Run();

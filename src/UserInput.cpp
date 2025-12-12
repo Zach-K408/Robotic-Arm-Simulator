@@ -2,13 +2,34 @@
 * File: user_input.cpp
 * Purpose: Implement ImGui-based widgets for the main window application.
 * Description: Creates widgets for end-effector position, simulation time,
-* elbow configuration, and stores values in Model.
+* elbow configuration, starting simulation, and stores values in Model.
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
 #include "UserInput.h"
 #include "imgui/imgui.h"
 #include <gtest/gtest.h>
+
+/****************************** FUNCTION DEFINITIONS *************************/
+
+/*===========================================================================
+* Method: Converts an Enum to constant char pointer.  
+* Arguments: ElbowConfiguration (Enum).
+* Returns: Up, Down, or Invalid if no cases match (const char*).
+*/
+const char* EnumToString(ElbowConfiguration E)
+{
+  switch (E) {
+    case ElbowConfiguration::Up:
+      return "Up";
+
+    case ElbowConfiguration::Down:
+      return "Down";
+
+    default: 
+      return "Invaild";
+  }
+}
 
 /******************************* CLASS DEFINITIONS ***************************/
 
@@ -38,7 +59,8 @@ void UserInput::Object::AlignRight(const char *Text) {
 }
 
 /*===========================================================================
-* Method: Adds input boxes for entering an end-effector position.
+* Method: Adds input boxes for entering an end-effector position and stores 
+* values in model.
 * Arguments: None.
 * Returns: None.
 */
@@ -56,8 +78,7 @@ void UserInput::EndEffector::Add() {
 }  
 
 /*===========================================================================
-* Method: Prints entered end-effector position to main window and stores in
-* model.
+* Method: Prints entered end-effector position to main window.
 * Arguments: None.
 * Returns: None.
 */
@@ -72,7 +93,8 @@ void UserInput::EndEffector::Feedback() {
 }
 
 /*===========================================================================
-* Method: Adds a slider for entering simulation time.
+* Method: Adds a slider for entering simulation time and stores value in
+* model.
 * Arguments: None.
 * Returns: None.
 */
@@ -88,15 +110,14 @@ void UserInput::Simulation::Add() {
 }
 
 /*===========================================================================
-* Method: Prints entered simulation time to main window and stores in
-* model.
+* Method: Prints entered simulation time to main window.
 * Arguments: None.
 * Returns: None.
 */
 void UserInput::Simulation::Feedback() {
   Parameters &P = model.GetParameters();
   if (submitted) {
-    ImGui::Text("Set Simulation Time:");
+    ImGui::Text("Simulation Time Set to:");
     ImGui::Text("t = %.2f", P.SimTime);
   }
 }
@@ -113,7 +134,6 @@ void UserInput::Configuration::Add() {
   ImGui::SameLine();
   ImGui::Dummy(ImVec2(5, 5));
   ImGui::SameLine(); 
-
   if (ElbowUp)
   {
       ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.8f, 0.2f, 1.0f));
@@ -131,6 +151,34 @@ void UserInput::Configuration::Add() {
       ElbowUp = !ElbowUp;
 
   ImGui::PopStyleColor(2);
+}
+
+/*===========================================================================
+* Method: Prints selected elbow configuration to main window.
+* Arguments: None.
+* Returns: None.
+*/
+void UserInput::Configuration::Feedback() {
+  Parameters &P = model.GetParameters();
+  if (ElbowUp) {
+    ImGui::Text("Elbow Configuration Set to:");
+    ImGui::Text("%s", EnumToString(P.Position));
+  } else {
+    ImGui::Text("Elbow Configuration Set to:");
+    ImGui::Text("%s", EnumToString(P.Position));
+  }
+}
+
+/*===========================================================================
+* Method: Adds a button for starting the simulation window.
+* Arguments: None.
+* Returns: None.
+*/
+void UserInput::Start::Add() {
+  if (ImGui::Button("Start Simulation##Start")) {
+    submitted = true;
+    // call the simulation function.
+  }
 }
 
 /*===========================================================================
@@ -165,6 +213,16 @@ void UserInput::Window::Run() {
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       C.Add();
+
+      ImGui::Dummy(ImVec2(0,10));
+      ImGui::TableNextRow();
+      ImGui::TableNextColumn();
+      C.Feedback();
+
+      ImGui::Dummy(ImVec2(0,10));
+      ImGui::TableNextRow();
+      ImGui::TableNextColumn();
+      SS.Add();
 
       ImGui::EndTable();
   }
