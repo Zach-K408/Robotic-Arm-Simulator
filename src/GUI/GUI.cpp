@@ -15,7 +15,6 @@
 #include "UserInput.h"
 #include "Model.h"
 #include <stdio.h>
-#include <iostream>
 #include <GLFW/glfw3.h>
 
 /***************************** FUNCTION DEFINITIONS **************************/
@@ -176,11 +175,6 @@ int RunGUI(Model &model) {
   // Cleanup GLFW resources
   glfwDestroyWindow(window);
   glfwTerminate();
-
-  std::cout << "Xe = " << model.GetParameters().Xe << std::endl;
-  std::cout << "Time = " << model.GetParameters().SimTime << std::endl;
-  std::cout << "Config = " << static_cast<int>(model.GetParameters().Position)
-  << std::endl;
 
   return 0;
 }
