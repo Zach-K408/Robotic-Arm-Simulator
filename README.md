@@ -201,6 +201,7 @@ To launch main executable, run:
 - `<iostream>` 
 - `<stdio>`
 - `<cmath>`
+- `<algorithm>`
 
 ## Optional: Automatically Install G++, CMake and OpenGL,  and Run a Simulator (Linux/WSL only)
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
