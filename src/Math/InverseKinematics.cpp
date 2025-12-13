@@ -12,6 +12,7 @@
 #include "Model.h"
 #include "InverseKinematics.h"
 #include <cmath>
+#include <algorithm>
 #include <iostream>
 #define NULL __null
 
@@ -135,14 +136,10 @@ namespace InverseKinematics {
     // Calcuate cos(Theta2)
     double c2 = (pow(W.GetDistanceXZ(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
                  pow(P.L2, 2)) / (2 * P.L1 * P.L2);
-    if (c2 < -1.1 || c2 > 1.1) {
-      
-      // Position is unreachable. 
-      S.Theta0 = NAN;
-      S.Theta1 = NAN;
-      S.Theta2 = NAN;
-      return S;
-    }
+
+    // If cos(Theta2) is outside the range -1 to 1 due to numerical error,
+    // clamp to 1 or -1 for numerical stability.
+    c2 = std::clamp(c2, -1.0, 1.0);
 
     // Calcuate sin(Theta2) 
     double s2 = sqrt((1 - pow(c2, 2)));

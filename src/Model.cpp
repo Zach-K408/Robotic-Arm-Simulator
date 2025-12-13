@@ -31,14 +31,15 @@ void Model::SetParameters(Parameters &NewP) {
 }
 
 /*===========================================================================
-* Method: Updates the workspace constraints of the model.
+* Method: Updates the workspace constraints of the model everytime 
+* GetConstraints() is called to ensure that they are consistent with current
+* model parameters.
 * Arguments: None.
 * Returns: None.
 */
 void Model::UpdateConstraints() {
-  
-  // Update workspace constraints everytime GetConstraints() is called to 
-  // ensure that they are consistent with current parameters.
+
+  // Defines the outer and inner radial constraints. (Planar)
   WC.OuterRadius = P.L1 + P.L2;
   WC.InnerRadius = P.L1 - P.L2;
 }
@@ -69,14 +70,4 @@ Solution& Model::GetSolution() {
 */
 void Model::SetSolution(Solution &NewS) {
   S = NewS;
-}
-
-/*===========================================================================
-* Method: Defines the outer and inner radial constraints. (Planar)
-* Arguments: None.
-* Returns: Solution (struct).
-*/
-WorkspaceConstraints::WorkspaceConstraints(Parameters &P) {
-  OuterRadius = P.L1 + P.L2;
-  InnerRadius = P.L1 - P.L2;
 }

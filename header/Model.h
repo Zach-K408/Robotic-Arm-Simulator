@@ -35,10 +35,6 @@ struct WorkspaceConstraints {
   double InnerRadius = 0;
   double MaxTheta1 = M_PI;
   double MinTheta1 = 0;
-
-  WorkspaceConstraints() = default;
-
-  WorkspaceConstraints(Parameters &P);
 };
 
 // Stores the solution of the joint angles.
