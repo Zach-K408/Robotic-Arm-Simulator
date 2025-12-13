@@ -2,8 +2,8 @@
 #define MODEL_H
 
 /*********************************** INCLUDES ********************************/
-#include "Model.h"
 #include <cmath>
+#include <math.h>
 #define _USE_MATH_DEFINES
 
 /******************************* CLASS DEFINITIONS ***************************/
@@ -16,15 +16,16 @@ enum class ElbowConfiguration {
 
 // Stores the parameters used in the model.
 struct Parameters {
-  double Xe = 0;
-  double Ye = 3;
+  double Xe = 3;
+  double Ye = 0;
   double Ze = 0;
   double Xs = 0;
   double Ys = 3;
   double Zs = 0;
   double L1 = 2;
   double L2 = 1;
-  float SimTime = 5.0;
+  double L0 = 0;
+  float SimTime = 3.0;
   ElbowConfiguration Position = ElbowConfiguration::Up;
 };
 

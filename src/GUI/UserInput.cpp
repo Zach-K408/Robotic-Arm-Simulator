@@ -7,6 +7,7 @@
 
 /*********************************** INCLUDES ********************************/
 #include "UserInput.h"
+#include "Sim.h"
 #include "imgui/imgui.h"
 #include <gtest/gtest.h>
 
@@ -177,7 +178,9 @@ void UserInput::Configuration::Feedback() {
 void UserInput::Start::Add() {
   if (ImGui::Button("Start Simulation##Start")) {
     submitted = true;
-    // call the simulation function.
+    
+    // Run simulation window
+    RunSimulation(model);
   }
 }
 

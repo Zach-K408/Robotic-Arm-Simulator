@@ -35,6 +35,10 @@ namespace Mech524   {
             Renderer();
             ~Renderer();
 
+            // This prevents the compiler from making accidental copies of the Renderer
+            Renderer(const Renderer&) = delete;
+            Renderer& operator=(const Renderer&) = delete;
+
             /*===========================================================================
             * Method: Initializes GLFW, GLAD, and creates the window.
             * Arguments: None.
@@ -57,20 +61,28 @@ namespace Mech524   {
             bool IsOpen();
 
             /*===========================================================================
-            * Method: Cleans up OpenGL resources and terminates GLFW.
-            * Arguments: None.
-            * Returns: None. 
+            * Method:       Cleans up OpenGL resources and terminates GLFW.
+            * Arguments:    None.
+            * Returns:      None. 
             */
             void Close();
 
             /*===========================================================================
-            * Method: Configures a specific link with an STL file and length.
-            * Arguments: ID (Index), FileName (String), Length (Float).
-            * Returns: None. 
+            * Method:       Configures a specific link with an STL file and length.
+            * Arguments:    ID (Index), FileName (String), Length (Float).
+            * Returns:      None. 
             */
             void SetupLink(int ID, std::string FileName, float Length);
+            /*===========================================================================
+            * Method:       SetShowAxes
+            * Description:  Toggles the visibility of the debug coordinate frames.
+            * Arguments:    show (bool) - True to enable, False to disable.
+            * Returns:      None. 
+            */
+            void SetShowAxes(bool show);
 
         private:
+            // Sizing of the simulation window
             GLFWwindow* MWindow;
             const int WindowWidth = 1200;
             const int WindowHeight = 720;
@@ -103,6 +115,9 @@ namespace Mech524   {
             * Returns: None. 
             */
             void DrawDebugAxes(const glm::mat4& ModelMatrix, const glm::mat4& View, const glm::mat4& Projection); 
+
+            // To store the state (on/off) of the debugging axis
+            bool ShowAxes;
         };
     } // namespace Graphics
 } // namespace Mech524

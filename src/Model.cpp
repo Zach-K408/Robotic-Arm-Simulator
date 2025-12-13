@@ -75,9 +75,8 @@ void Model::SetSolution(Solution &NewS) {
 * Method: Defines the outer and inner radial constraints. (Planar)
 * Arguments: None.
 * Returns: Solution (struct).
-
+*/
 WorkspaceConstraints::WorkspaceConstraints(Parameters &P) {
   OuterRadius = P.L1 + P.L2;
   InnerRadius = P.L1 - P.L2;
 }
-*/
