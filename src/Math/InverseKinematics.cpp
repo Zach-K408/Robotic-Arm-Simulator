@@ -54,10 +54,6 @@ namespace InverseKinematics {
 
     // Update workspace constraints
     model.UpdateConstraints();
-
-    std::cout << DistanceXYZ << std::endl;
-    std::cout << WC.OuterRadius << std::endl;
-    std::cout << WC.InnerRadius << std::endl;
     
     if (DistanceXYZ > WC.OuterRadius) {
 
@@ -139,7 +135,7 @@ namespace InverseKinematics {
     // Calcuate cos(Theta2)
     double c2 = (pow(W.GetDistanceXZ(), 2) + pow(P.Ye, 2) - pow(P.L1, 2) - 
                  pow(P.L2, 2)) / (2 * P.L1 * P.L2);
-    if (c2 < -1 || c2 > 1) {
+    if (c2 < -1.1 || c2 > 1.1) {
       
       // Position is unreachable. 
       S.Theta0 = NAN;
