@@ -26,7 +26,7 @@ int main() {
 
     // Runs user input window which initiates simulation when "Start Simulation"
     // is pressed.
-    RunGUI(model);
+    RunApp(model);
 
     // Clean up.
     glfwTerminate();

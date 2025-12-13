@@ -34,12 +34,13 @@ static void glfw_error_callback(int error, const char* description) {
 * Function: Initializes GLFW with error callback. Selects version of 
 * OpenGL/GLSL. Creates the main application window. Initializes ImGui and the 
 * GLFW/OpenGL backends. Instantiates the Model (model.h) and Window 
-* (user_input.h) class. Enters loop for event handling and rendering. Cleans up
-* ImGui and GLFW resources.
-* Arguments: None.
-* Returns: None.
+* (user_input.h) class. Enters loop for event handling and rendering. Calls 
+* RunSim() when "Start Simulation" button is pressed. Cleans up ImGui and GLFW
+* resources.
+* Arguments: model (Model).
+* Returns: 0 on success and 1 on failure (int).
 */
-int RunGUI(Model &model) {   
+int RunApp(Model &model) {   
     
   // Print error message and exit if GLFW initialization fails.
   glfwSetErrorCallback(glfw_error_callback);
