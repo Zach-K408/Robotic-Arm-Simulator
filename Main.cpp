@@ -21,13 +21,15 @@
 */
 int main() {
 
-    // Instantiate model class
+    // Instantiate model class.
     Model model;
 
-    // Run user input window
+    // Runs user input window which initates simulation when "Start Simulation"
+    // is pressed.
     RunGUI(model);
 
-    // Clean up
+    // Clean up.
     glfwTerminate();
+    
     return 0;
 }

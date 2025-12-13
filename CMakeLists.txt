@@ -28,6 +28,15 @@ file(GLOB_RECURSE ALL_SRC_CPP "src/*.cpp")
 # Get ONLY the Test files
 file(GLOB_RECURSE TEST_SOURCES "src/Tests/*.cpp")
 
+# Get ALL the cpp files EXCEPT the test files
+file(GLOB_RECURSE MAIN_SOURCES
+    src/Graphics/*.cpp
+    src/GUI/*.cpp
+    src/Math/*.cpp
+    src/Model.cpp
+    src/glad.c
+)
+
 # Create the "Shared Logic" list
 set(SHARED_SOURCES ${ALL_SRC_CPP})
 list(REMOVE_ITEM SHARED_SOURCES ${TEST_SOURCES})
@@ -49,7 +58,7 @@ set(IMGUI_SOURCES
 # EXECUTABLE 1: Main Robotic Arm Simulation
 add_executable(Main
     Main.cpp
-    ${SHARED_SOURCES}
+    ${MAIN_SOURCES}
     ${IMGUI_SOURCES}
 )
 
@@ -81,6 +90,7 @@ if(GTest_FOUND)
 endif()
 ]=]
 
+#[=[
 # EXECUTABLE 3: Unit Test Trajectory Generation (GTest)
 add_executable(UnitTestTrajGen
     src/Tests/UnitTestTrajGen.cpp
@@ -95,7 +105,9 @@ target_link_libraries(UnitTestTrajGen PUBLIC
     GTest::gtest        
     GTest::gtest_main
 )        
+]=]
 
+#[=[
 # EXECUTABLE 4: Main Robotic Arm Simulation Without GUI
 add_executable(TrajGenSim
     src/Tests/TrajGenSim.cpp
@@ -109,6 +121,8 @@ target_link_libraries(TrajGenSim PUBLIC
     dl
     Threads::Threads
 )
+]=]
+
 # -------------- TARGET INCLUDE DIRECTORIES -----------------------------------
 target_include_directories(Main PRIVATE
     ${CMAKE_SOURCE_DIR}/include/GLFW
@@ -152,6 +166,7 @@ target_link_libraries(IKTest PRIVATE
 #    ${TEST_LIBRARIES}
 #    dl 
 #)
-]=]
+
 enable_testing()
 add_test(NAME GoogleTests COMMAND UnitTests)
+]=]

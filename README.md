@@ -185,10 +185,10 @@ To launch main executable, run:
 ## Class Heirarcy Diagram
 
 <p align="center">
-  <img src="./assets/images/ClassHeirarcyDiagram.png" alt="Figure 3">
+  <img src="./assets/images/ClassHierarcyDiagram.png" alt="Figure 3">
 </p>
 
-*Figure 3: UML Class Heirarcy Diagram.*
+*Figure 3: UML Class Hierarcy Diagram.*
 ## Dependencies
 
 ### Build

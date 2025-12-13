@@ -37,6 +37,8 @@ struct WorkspaceConstraints {
   double MinTheta1 = 0;
 
   WorkspaceConstraints() = default;
+
+  WorkspaceConstraints(Parameters &P);
 };
 
 // Stores the solution of the joint angles.
