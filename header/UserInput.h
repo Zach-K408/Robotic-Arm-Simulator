@@ -96,8 +96,6 @@ namespace UserInput {
 
   class Window {
     private:
-      double width;
-      double height;
       EndEffector E; 
       Simulation S;
       Configuration C;

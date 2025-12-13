@@ -19,7 +19,7 @@ Note: GUI.cpp bases off of example code from: https://github.com/ocornut/imgui/b
 This module solves the joint angles of a two-link RR mechanism for a desired end-effector position in 3D space using a closed-form algebraic solution. The mechanism is allowed to rotate about the vertical base-aligned Y-axis, while each revolute joint is constrained to rotate only about an axis perpendicular to the plane defined by the two links.
 
 <p align="center">
-  <img src="./assets/images/IK.png" alt="Figure 1">
+  <img src="./assets/images/IK.png" alt="Figure 2">
 </p>
 
 *Figure 2: Illusration of the two-link RR mechanism coplanar with the X-Y plane. Retrieved from: https://www.daslhub.org/unlv/wiki/doku.php?id=2_link_kinematics.*
@@ -182,6 +182,13 @@ To launch main executable, run:
 ./Main
 ```
 
+## Class Heirarcy Diagram
+
+<p align="center">
+  <img src="./assets/images/ClassHeirarcyDiagram.png" alt="Figure 3">
+</p>
+
+*Figure 3: UML Class Heirarcy Diagram.*
 ## Dependencies
 
 ### Build
@@ -195,7 +202,7 @@ To launch main executable, run:
 - `<stdio>`
 - `<cmath>`
 
-# Optional: Automatically Install G++, CMake and OpenGL,  and Run a Simulator (Linux/WSL only)
+## Optional: Automatically Install G++, CMake and OpenGL,  and Run a Simulator (Linux/WSL only)
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
     - bash SetupEnv.sh
 2. To compile and run the simulation with IK + TrajGen + Simulation:
