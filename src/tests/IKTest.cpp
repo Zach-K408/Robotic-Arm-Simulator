@@ -20,6 +20,7 @@ class IKTest : public ::testing::Test {
     WorkspaceConstraints& TestWC;
     InverseKinematics::JointAngles TestJ;
     InverseKinematics::Workspace TestW;
+    double LinkClearance = 0.1;
 
     /*===========================================================================
     * Constructor: Default constructor that initializes the Workspace and 
@@ -84,7 +85,7 @@ TEST_F(IKTest, Distances) {
 * can't collide with the base.
 */
 TEST_F(IKTest, LinkLengths) {
-  EXPECT_GT(TestP.L1, TestP.L2);
+  EXPECT_GT(TestP.L1, TestP.L2 + LinkClearance);
 }
 
 /*===========================================================================
