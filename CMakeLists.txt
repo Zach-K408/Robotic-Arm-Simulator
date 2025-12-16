@@ -68,14 +68,14 @@ target_link_libraries(Main PUBLIC
     dl
     Threads::Threads
 )
-#[=[
 # EXECUTABLE 2: Inverse Kinematics Test
 if(GTest_FOUND)
     enable_testing()
     
     add_executable(IKTest
-        src/Tests/IKTest.cpp
-        ${SHARED_SOURCES}
+        src/tests/IKTest.cpp
+        src/Math/InverseKinematics.cpp
+        src/Model.cpp
     )
 
     # Link GTest and standard libs
@@ -88,7 +88,6 @@ if(GTest_FOUND)
         Threads::Threads
     )
 endif()
-]=]
 
 #[=[
 # EXECUTABLE 3: Unit Test Trajectory Generation (GTest)

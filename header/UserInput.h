@@ -17,16 +17,18 @@ namespace UserInput {
       Model &model;
 
     public:
-      // Constructor that intializes class object and reference to model.
+      // Constructor that intializes class object and reference to model 
+      // instance.
       Object(Model &m) : model(m) {};
 
       // Virtual method to add a widget to the main window.
       virtual void Add() {};
 
-      // Virtual method to feedback a widget to the main window.
+      // Virtual method to display a feedback message to the main window.
       virtual void Feedback() {};
 
-      // Method to align an item to the right with the previous line.
+      // Method that aligns an item with the rightmost position of the previous
+      // line.
       void AlignRight(const char *Text);
   };
 
@@ -39,11 +41,10 @@ namespace UserInput {
       // class constructor.
       EndEffector(Model &m) : Object(m), submitted(false) {};
 
-      // Method that adds an end-effector widget to the main window.
+      // Method that adds an input form for end-effector position.
       void Add() override;   
 
-      // Method that provides feedback about the end-effector widget to the 
-      // user on the main window.
+      // Method that provides feedback about the entered end-effector position.
       void Feedback() override;
   };
 
@@ -56,11 +57,11 @@ namespace UserInput {
       // class constructor.
       Simulation(Model &m) : Object(m), submitted(false) {};
 
-      // Method that adds an simulation widget to the main window.
+      // Method that adds a slider for simulation time input.
       void Add() override;
 
-      // Method that provides feedback about the simulation widget to the user
-      // on the main window.
+      // Method that provides feedback about the entered selected simulation 
+      // time.
       void Feedback() override;
   };
 
@@ -73,11 +74,10 @@ namespace UserInput {
       // class constructor.
       Configuration(Model &m) : Object(m), ElbowUp(true) {};
 
-      // Method that adds an simulation widget to the main window.
+      // Method that adds a button to select elbow configuration.
       void Add() override;
 
-      // Method that provides feedback about the configuration widget to the
-      // user on the main window.
+      // Method that prints the currently selected elbow configurations.
       void Feedback() override;
   };
   
@@ -86,11 +86,11 @@ namespace UserInput {
       bool submitted;
 
     public:
-      // Constructor that intializes a Configuration object and calls the base
+      // Constructor that intializes a Start object and calls the base
       // class constructor.
       Start(Model &m) : Object(m), submitted(false) {};
 
-      // Method that adds a start button to the main window.
+      // Method that adds a start simulation button.
       void Add() override;
   };
 
@@ -103,8 +103,8 @@ namespace UserInput {
       Model &model;
     
     public:
-      // Constructor that intializes a window object, a reference to the model,
-      // and the objects used to add widgets to the main window.
+      // Constructor that intializes a window object, a reference to the model
+      // instance, and the objects used to add widgets to the main window.
       Window(Model& m) : model(m), E(m), S(m), C(m), SS(m) {};
       
       // Method that calls class methods to add widgets to the main window.

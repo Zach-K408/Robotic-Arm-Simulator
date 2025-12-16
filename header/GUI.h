@@ -4,7 +4,7 @@
 /*********************************** INCLUDES ********************************/
 #include "Model.h"
 
-/******************************* FUNCTION DEFINITIONS ***************************/
+/******************************* FUNCTION DEFINITIONS ************************/
 
 // Runs GUI application, and simulation application when "Start Simulation" 
 // button is pressed.

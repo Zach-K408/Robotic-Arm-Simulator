@@ -3,9 +3,8 @@
 * Purpose: Setup and run main application window for user input.
 * Description: Initializes GLFW with error callback. Selects version of 
 * OpenGL/GLSL. Creates the main application window. Initializes ImGui and the 
-* GLFW/OpenGL backends. Instantiates the Model (model.h) and Window 
-* (user_input.h) class. Enters loop for event handling and rendering. Cleans up 
-* ImGui and GLFW resources.
+* GLFW/OpenGL backends. Instantiates Window (UserInput.h) class. Enters loop
+* for event handling and rendering. Cleans up ImGui and GLFW resources.
 ******************************************************************************/
 
 /*********************************** INCLUDES ********************************/
@@ -33,10 +32,9 @@ static void glfw_error_callback(int error, const char* description) {
 /*=============================================================================
 * Function: Initializes GLFW with error callback. Selects version of 
 * OpenGL/GLSL. Creates the main application window. Initializes ImGui and the 
-* GLFW/OpenGL backends. Instantiates the Model (model.h) and Window 
-* (user_input.h) class. Enters loop for event handling and rendering. Calls 
-* RunSim() when "Start Simulation" button is pressed. Cleans up ImGui and GLFW
-* resources.
+* GLFW/OpenGL backends. Instantiates the Window (UserInput.h) class. Enters 
+* loop for event handling and rendering. Calls RunSim() when "Start Simulation"
+* button is pressed. Cleans up ImGui and GLFW resources.
 * Arguments: model (Model).
 * Returns: 0 on success and 1 on failure (int).
 */
@@ -48,24 +46,24 @@ int RunApp(Model &model) {
     return 1;
   };
  
-// Select the OpenGL/GLSL versions.
+// Select the appropraite OpenGL/GLSL version.
 #if defined(IMGUI_IMPL_OPENGL_ES2)
 
-  // GL ES 2.0 + GLSL 100 (WebGL 1.0)
+  // GL ES 2.0 + GLSL 100 (WebGL 1.0).
   const char* glsl_version = "#version 100";
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
   glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API);
 #elif defined(IMGUI_IMPL_OPENGL_ES3)
 
-  // GL ES 3.0 + GLSL 300 es (WebGL 2.0)
+  // GL ES 3.0 + GLSL 300 es (WebGL 2.0).
   const char* glsl_version = "#version 300 es";
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
   glfwWindowHint(GLFW_CLIENT_API, GLFW_OPENGL_ES_API);
 #elif defined(__APPLE__)
 
-  // GL 3.2 + GLSL 150
+  // GL 3.2 + GLSL 150.
   const char* glsl_version = "#version 150";
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 2);
@@ -73,7 +71,7 @@ int RunApp(Model &model) {
   glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);            
 #else
 
-  // GL 3.0 + GLSL 130
+  // GL 3.0 + GLSL 130.
   const char* glsl_version = "#version 130";
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);         
@@ -91,49 +89,49 @@ int RunApp(Model &model) {
   }
   glfwMakeContextCurrent(window);
     
-  // Enable vsync 
+  // Enable vsync.
   glfwSwapInterval(1);
     
-  // Verify versions 
+  // Verify versions.
   IMGUI_CHECKVERSION();
 
-  // Initialize Dear ImGui State
+  // Initialize Dear ImGui state.
   ImGui::CreateContext();
 
-  // Initialize Dear ImGui I/O Structure
+  // Initialize Dear ImGui I/O structure.
   ImGuiIO& io = ImGui::GetIO(); (void)io;
 
-  // Enable keyboard controls
+  // Enable keyboard controls.
   io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
   // Set ImGui background style to dark.
   ImGui::StyleColorsDark();
 
-  // Setup Platform/Renderer backends
+  // Setup platform/renderer backends.
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init(glsl_version);
   ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
-  // Instantiate window class
+  // Instantiate the window class with the model.
   UserInput::Window W(model);
 
   while (!glfwWindowShouldClose(window)) {
         
-    // Process window and input events
+    // Process window and input events.
     glfwPollEvents();
 
-    // If window is minimized, reduce frame rate.
+    // If window is minimized, reduce the frame rate.
     if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0) {
       ImGui_ImplGlfw_Sleep(10);
       continue;
     }
 
-    // Start the Dear ImGui frame
+    // Start the Dear ImGui frame.
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    // Format ImGui window
+    // Format ImGui window.
     ImGuiWindowFlags flags =
       ImGuiWindowFlags_NoTitleBar |
       ImGuiWindowFlags_NoResize |
@@ -142,29 +140,40 @@ int RunApp(Model &model) {
       ImGuiWindowFlags_NoBringToFrontOnFocus |
       ImGuiWindowFlags_NoNavFocus;
 
-    // Set ImGui window to full screen
+    // Set ImGui window to full screen.
     ImGui::SetNextWindowPos(ImVec2(0, 0));
     ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
 
     // Create ImGui window with format flags.
     ImGui::Begin("FullScreenWindow", nullptr, flags);
 
-    // Render custom input window 
+    // Render custom input window. 
     W.Run();
 
-    // Close ImGui window
+    // Close ImGui window.
     ImGui::End();
 
-    // Render draw items
+    // Create draw list.
     ImGui::Render();
+
+    // Get frame buffer size.
     int display_w, display_h;
     glfwGetFramebufferSize(window, &display_w, &display_h);
+
+    // Define viewport.
     glViewport(0, 0, display_w, display_h);
+
+    // Set background colour.
     glClearColor(clear_color.x * clear_color.w, clear_color.y * clear_color.w,
                  clear_color.z * clear_color.w, clear_color.w);
-    glClear(GL_COLOR_BUFFER_BIT);
-    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
+    // Clear frame buffer.
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Render draw list with OpenGL.
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    
+    // Show rendered frame.
     glfwSwapBuffers(window);
   }
 

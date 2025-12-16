@@ -26,10 +26,10 @@ namespace InverseKinematics {
       // Verifies whether the end-effector position is within workspace.
       bool Validate();
 
-      // Gets distance to end-effector projected onto XZ plane.
+      // Gets the distance to end-effector projected onto XZ plane.
       double GetDistanceXZ();
 
-      // Gets distance to end-effector in XYZ space.
+      // Gets the distance to end-effector in XYZ space.
       double GetDistanceXYZ();
   };
   
@@ -48,10 +48,11 @@ namespace InverseKinematics {
       // Checks if Theta1 is within range of workspace.
       bool IsValid(Solution &J);
       
-      // Computes joint angles Theta1 and Theta2.
+      // Computes joint angles Theta0, Theta1, and Theta2.
       Solution Compute(ElbowConfiguration E);
 
-      // Computes both elbow up and down solutions using the Compute() method.
+      // Computes both the elbow up and down solutions using the Compute()
+      // method.
       void Execute();
   };
 }

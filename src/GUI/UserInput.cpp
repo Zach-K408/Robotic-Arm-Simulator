@@ -1,5 +1,5 @@
 /******************************************************************************
-* File: user_input.cpp
+* File: UserInput.cpp
 * Purpose: Implement ImGui-based widgets for the main window application.
 * Description: Creates widgets for end-effector position, simulation time,
 * elbow configuration, starting simulation, and stores values in Model.
@@ -9,12 +9,11 @@
 #include "UserInput.h"
 #include "Sim.h"
 #include "imgui/imgui.h"
-#include <gtest/gtest.h>
 
 /****************************** FUNCTION DEFINITIONS *************************/
 
-/*===========================================================================
-* Method: Converts an Enum to constant char pointer.  
+/*=============================================================================
+* Method: Converts an Enum to readable text (constant char pointer).  
 * Arguments: ElbowConfiguration (Enum).
 * Returns: Up, Down, or Invalid if no cases match (const char*).
 */
@@ -42,26 +41,28 @@ const char* EnumToString(ElbowConfiguration E)
 */
 void UserInput::Object::AlignRight(const char *Text) {
 
-  // get right most position of object in the previous line.
+  // Get the right most position of the object in the previous line.
   float Right = ImGui::GetItemRectMax().x;
   ImGui::Dummy(ImVec2(0,5));
 
-  // Get the position of the cursor in X relative to the origin
+  // Get the position of the cursor in X relative to the origin.
   float Current = ImGui::GetCursorPosX();
 
-  // Get the distance away from right most target position
+  // Get the distance away from the right most target position.
   float Offset = Right - ImGui::GetCursorScreenPos().x;
 
-  // Get the width of the text plus extra padding
-  float Width = ImGui::CalcTextSize(Text).x + ImGui::GetStyle().FramePadding.x * 2;
+  // Get the width of the text plus extra padding.
+  float Width = ImGui::CalcTextSize(Text).x + ImGui::GetStyle().FramePadding.x
+                * 2;
   
-  // Set cursor position to the target position minus the width of the text plus padding.
+  // Set cursor position to the target position minus the width of the text
+  // plus padding.
   ImGui::SetCursorPosX(Offset + Current - Width);
 }
 
-/*===========================================================================
-* Method: Adds input boxes for entering an end-effector position and stores 
-* values in model.
+/*=============================================================================
+* Method: Adds input boxes for entering an end-effector position and stores the
+* values in the model instance.
 * Arguments: None.
 * Returns: None.
 */
@@ -78,8 +79,8 @@ void UserInput::EndEffector::Add() {
   }
 }  
 
-/*===========================================================================
-* Method: Prints entered end-effector position to main window.
+/*=============================================================================
+* Method: Prints the entered end-effector position to the main window.
 * Arguments: None.
 * Returns: None.
 */
@@ -93,9 +94,9 @@ void UserInput::EndEffector::Feedback() {
   }
 }
 
-/*===========================================================================
-* Method: Adds a slider for entering simulation time and stores value in
-* model.
+/*=============================================================================
+* Method: Adds a slider for entering simulation time and stores the value in
+* the model instance.
 * Arguments: None.
 * Returns: None.
 */
@@ -110,8 +111,8 @@ void UserInput::Simulation::Add() {
   }
 }
 
-/*===========================================================================
-* Method: Prints entered simulation time to main window.
+/*=============================================================================
+* Method: Prints the entered simulation time to the main window.
 * Arguments: None.
 * Returns: None.
 */
@@ -123,9 +124,9 @@ void UserInput::Simulation::Feedback() {
   }
 }
 
-/*===========================================================================
+/*=============================================================================
 * Method: Adds a button for configuring the solution as elbow up or down. 
-* Selected position is store in model.
+* The selected position is store in the model instance.
 * Arguments: None.
 * Returns: None.
 */
@@ -138,13 +139,15 @@ void UserInput::Configuration::Add() {
   if (ElbowUp)
   {
       ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.8f, 0.2f, 1.0f));
-      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.3f, 0.9f, 0.3f, 1.0f));
+      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.3f, 0.9f, 0.3f, 
+                                                           1.0f));
       P.Position = ElbowConfiguration::Up;
   }
   else
   {
       ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.4f, 0.9f, 1.0f));
-      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.3f, 0.5f, 1.0f, 1.0f));
+      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.3f, 0.5f, 1.0f,
+                                                           1.0f));
       P.Position = ElbowConfiguration::Down;
   }
 
@@ -154,8 +157,9 @@ void UserInput::Configuration::Add() {
   ImGui::PopStyleColor(2);
 }
 
-/*===========================================================================
-* Method: Prints selected elbow configuration to main window.
+/*=============================================================================
+* Method: Displays the currently selected elbow configuration to the main 
+* window.
 * Arguments: None.
 * Returns: None.
 */
@@ -170,8 +174,9 @@ void UserInput::Configuration::Feedback() {
   }
 }
 
-/*===========================================================================
-* Method: Adds a button for starting the simulation window.
+/*=============================================================================
+* Method: Adds a button for starting the simulation window. Activated when
+* pressed.
 * Arguments: None.
 * Returns: None.
 */
@@ -179,49 +184,56 @@ void UserInput::Start::Add() {
   if (ImGui::Button("Start Simulation##Start")) {
     submitted = true;
     
-    // Run simulation window
+    // Run the simulation window
     RunSimulation(model);
   }
 }
 
-/*===========================================================================
-* Method: Formats objects within a table and calls class methods add widgets
-* to the main window.
-* Arguments: Window item (const char*).
+/*=============================================================================
+* Method: Formats the objects within a table and calls the class methods to add 
+* widgets to the main window.
+* Arguments: None.
 * Returns: None.
 */
 void UserInput::Window::Run() {
   if (ImGui::BeginTable("MainTable", 1,
       ImGuiTableFlags_SizingStretchProp |
       ImGuiTableFlags_NoBordersInBody))
-  {
+  {   
+      // Add end-effector input form.
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       E.Add();
 
+      // Add submission confirmation for end-effector input. 
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       E.Feedback();
 
+      // Add simulation time input form.
       ImGui::Dummy(ImVec2(0,10));
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       S.Add();
 
+      // Add submission confirmation for simulation selection.
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       S.Feedback();
       
+      // Add input form for elbow configuration.
       ImGui::Dummy(ImVec2(0,10));
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       C.Add();
 
+      // Add confirmation message for elbow configuration.
       ImGui::Dummy(ImVec2(0,10));
       ImGui::TableNextRow();
       ImGui::TableNextColumn();
       C.Feedback();
 
+      // Add start simulation button.
       ImGui::Dummy(ImVec2(0,10));
       ImGui::TableNextRow();
       ImGui::TableNextColumn();

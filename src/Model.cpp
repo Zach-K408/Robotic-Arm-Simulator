@@ -15,7 +15,7 @@
 /*===========================================================================
 * Method: Gets the parameters of the model.
 * Arguments: None.
-* Returns: Parameters (struct).
+* Returns: Parameters (Parameters).
 */
 Parameters& Model::GetParameters() {
   return P;
@@ -23,7 +23,7 @@ Parameters& Model::GetParameters() {
 
 /*===========================================================================
 * Method: Sets the parameters stored in the model.
-* Arguments: New parameters (struct)
+* Arguments: New parameters (Parameters)
 * Returns: None.
 */
 void Model::SetParameters(Parameters &NewP) {
@@ -47,7 +47,7 @@ void Model::UpdateConstraints() {
 /*===========================================================================
 * Method: Gets the workspace constraints of the model.
 * Arguments: None.
-* Returns: Parameter dependent workspace constraints (struct).
+* Returns: Parameter dependent workspace constraints (WorkspaceConstraints).
 */
 WorkspaceConstraints& Model::GetConstraints() {
   UpdateConstraints();
@@ -55,17 +55,17 @@ WorkspaceConstraints& Model::GetConstraints() {
 }
 
 /*===========================================================================
-* Method: Gets the resulting solution stored in the model.
+* Method: Gets the joint angles solution stored in the model.
 * Arguments: None.
-* Returns: Solution (struct).
+* Returns: Joint angles solution (Solution).
 */
 Solution& Model::GetSolution() {
   return S;
 }
 
 /*===========================================================================
-* Method: Sets the solution stored in the model.
-* Arguments: New Solution (struct).
+* Method: Sets the joint angles solution stored in the model.
+* Arguments: New joint angles (Solution).
 * Returns: None.
 */
 void Model::SetSolution(Solution &NewS) {
