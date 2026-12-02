@@ -1,7 +1,7 @@
 # Robotic Arm Simulator
 
 ## About the Repository
-This repository simulates the inverse kinematics of a planar two-linked RR mechanism embedded 3D space by allowing rotation about the vertical axis that coincides with the base. The project consists of four main components: a graphical user interface (GUI) for specifying model and simulation parameters, a inverse kinematics (IK) module for solving the corresponding joint angles, a trajectory generation module for intepolating the path between two pose states, and a simulation module for visualizing the resulting motion. Additionally, the frameworks used are: ImGui for widget support, GLFW for window and context creation, and OpenGL for rendering.
+This repository simulates the inverse kinematics of a planar two-linked RR mechanism embedded 3D space by allowing rotation about the vertical axis that coincides with the base. The project consists of four main components: a graphical user interface (GUI) for specifying model and simulation parameters, a inverse kinematics (IK) module for solving the corresponding joint angles, a trajectory generation module for interpolating the path between two pose states, and a simulation module for visualizing the resulting motion. Additionally, the frameworks used are: ImGui for widget support, GLFW for window and context creation, and OpenGL for rendering.
 
 ### Graphical User Interface
 This module provides an interface for users to control the model and simulation parameters of a two-linked RR mechanism.
@@ -22,17 +22,46 @@ This module solves the joint angles of a two-link RR mechanism for a desired end
   <img src="./assets/images/IK.png" alt="Figure 2">
 </p>
 
-*Figure 2: Illusration of the two-link RR mechanism coplanar with the X-Y plane. Retrieved from: https://www.daslhub.org/unlv/wiki/doku.php?id=2_link_kinematics.*
+*Figure 2: Illustration of the two-link RR mechanism coplanar with the X-Y plane. Retrieved from: https://www.daslhub.org/unlv/wiki/doku.php?id=2_link_kinematics.*
 
 Note: The default value of link 1 (L1) is intentionally greater than link 2 (L2) to prevent the second link from colliding with the base (point "O" in figure 2).
 
 The workspace class defines the reachable X,Y,Z positions of the end-effector. The joint angles class verifies whether the computed joint angles place the mechanism outside this workspace, evaluates both possible solutions (elbow-up and elbow-down), and stores the user-requested configuration only if it is valid.
 
 ### Trajectory Generation
+This module is responsible for creating a smooth and continuous motion profile between two position in angles, from the current to the desired target position.
+
+  - Cubic Interpolation: Used to calculate coefficients for the cubic polynomials q(t) = a_0 + a_2*t^2 + a_3*t^3, to interpolate joint angles over a chosen duration.
+  - Boundary constraints: Both at the start and the end, the velocity is set to 0 to ensure stability and smooth stopping for each new trajectory.
+  - TrajectoryPoint: A discrete vector of TrajectoryPoint object containing position, velocity and acceleration at each time step dt.
 
 ### Simulation
+The simulation module acts as the central coordinator for the runtime environment.
 
-Insert image of simulation with labeled axes <>
+  - Time Management: keeps the simulation running smoothly in real-time.
+  - Motion: it updates the arm's position at every frame using the calculated trajectory from the Trajectory Generation module.
+
+<p align="center">
+  <img src="./assets/images/TrajGenSimDebugAxisRecording.gif" alt="TrajGenSimDebugAxisRecording">
+</p>
+*Figure 3: Shows a demo of the simulation with the debugging axis added.*
+
+## Renderer
+
+This engine draws the robotic arm in 3D space using the OpenGL library.
+
+  - Graphics: built on OPenGL 3.3 for high-performance
+  - 3D loader: uses a custom parser to load STL files to construct the arm.
+  - Shaders: handles the math requirest to position and color the 3D models.
+  - Debug Axes: Renders coordinate frames at every joint to verify that the math matches the 3D models.
+
+## Main app display:
+
+<p align="center">
+  <img src="./assets/images/Main.png" alt="Main">
+</p>
+
+*Figure 4: This is the Main app
 
 ## How to Run
 
@@ -73,9 +102,12 @@ make
 ```
 Note: only run `mkdir build` if build folder doesn't exist. If you need to remove the build folder you can run `rm -rf build`.
 
-Now to launch the main executable, run:
+Now to launch the executables, run:
 ```
 ./Main
+./TrajGenSimDebugAxis
+./UnitTestTrajGen
+./IKTest
 ```
 
 ### Windows
@@ -139,6 +171,9 @@ Note: only run `mkdir build` if build folder doesn't exist. If you need to remov
 To launch main executable, run:
 ```
 ./Main.exe
+./TrajGenSimDebugAxis.exe
+./UnitTestTrajGen.exe
+./IKTest.exe
 ```
 ### MacOS
 
@@ -180,9 +215,12 @@ Note: only run `mkdir build` if build folder doesn't exist. If you need to remov
 To launch main executable, run:
 ```
 ./Main
+./TrajGenSimDebugAxis
+./UnitTestTrajGen
+./IKTest
 ```
 
-## Class Heirarcy Diagram
+## Class Hierarchy Diagram
 
 <p align="center">
   <img src="./assets/images/ClassHierarcyDiagram.png" alt="Figure 3">
@@ -203,14 +241,14 @@ To launch main executable, run:
 - `<cmath>`
 - `<algorithm>`
 
-## Optional: Automatically Install G++, CMake and OpenGL,  and Run a Simulator (Linux/WSL only)
+## (Optional) Automatically Install G++, CMake and OpenGL, and Run a Simulator (Linux/WSL only)
 1. To download and install build tools (CMake, Make, G++) and install graphics drivers (OpenGL, GLFW) (in the main repository):
     - bash SetupEnv.sh
-2. To compile and run the simulation with IK + TrajGen + Simulation:
-    - bash Run_IK_TrajGen_Sim_Test.sh
-    To compile and run the simulation with IK only:
-    - bash Run_IK_Test.sh
-    To compile and run the simulation with Trajectory Generation + Simulation:
-    - bash Run_TrajGen_Sim_Test.sh
-    To compile and run the unit tests:
-    - bash Run_Unit_Tests.sh
+2. To compile and run the Simulation + Inverse Kinematics + Trajjectory Generation + GUI:
+    - bash RunMain.sh
+    To compile and run the unit test for Inverse Kinematics:
+    - bash RunUnitTestIK.sh
+    To compile and run the Simulation with Trajectory Generation + Simulation + Debugging Axis:
+    - bash RunTrajGenSimDebugAxis.sh
+    To compile and run the unit test Trajectory Generation:
+    - bash RunUnitTestTrajGen.sh
